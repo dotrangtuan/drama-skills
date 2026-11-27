@@ -5,15 +5,17 @@
 <h1 align="center">Drama Skills</h1>
 
 <p align="center">
-  <b>面向编剧、漫剧工作室和编导的 AI 短剧创作工作流：十二个技能，从一个点子或一部原著做到分集剧本、分镜、图片/视频提示词和成片。</b>
+  <b>Quy trình sáng tác phim ngắn AI dành cho biên kịch, studio truyện tranh chuyển động (motion comic) và đạo diễn: 12 kỹ năng giúp đi từ một ý tưởng hoặc nguyên tác thành kịch bản phân tập, storyboard, prompt ảnh/video và phim thành phẩm.</b>
 </p>
 
 <p align="center">
-  <a href="https://zenstory.ai/zh/drama-skills"><b>项目主页</b></a>
+  <a href="https://zenstory.ai/zh/drama-skills"><b>Trang chủ dự án</b></a>
   &nbsp;·&nbsp;
-  <a href="#安装"><b>安装</b></a>
+  <a href="#cài-đặt"><b>Cài đặt</b></a>
   &nbsp;·&nbsp;
-  <a href="#看看它的输出"><b>看看它的输出</b></a>
+  <a href="#xem-thử-đầu-ra"><b>Xem thử đầu ra</b></a>
+  &nbsp;·&nbsp;
+  <a href="README_ZH.md"><b>中文</b></a>
   &nbsp;·&nbsp;
   <a href="README_EN.md"><b>English</b></a>
 </p>
@@ -28,48 +30,48 @@
 </p>
 
 <p align="center">
-  <a href="https://t.me/+CZmsmvWIhb4zZTNl"><img alt="Telegram 交流群" src="https://img.shields.io/badge/Telegram%20%E4%BA%A4%E6%B5%81%E7%BE%A4-26A5E4?style=for-the-badge&logo=telegram&logoColor=white"></a>
+  <a href="https://t.me/+CZmsmvWIhb4zZTNl"><img alt="Nhóm Telegram" src="https://img.shields.io/badge/Telegram%20Group-26A5E4?style=for-the-badge&logo=telegram&logoColor=white"></a>
 </p>
 
 https://github.com/user-attachments/assets/640db65d-bd57-4924-83de-9c5852c1db26
 
-上面这段 68 秒竖屏样片是《让你管账号》第 1 集开头：由一部 20 章小说改编，拆成 20 镜逐镜生成后剪成成片，字幕、系统面板与音效在剪辑阶段叠加。视频生成成本约 40 元。
+Đoạn video mẫu dọc 68 giây trên là phần mở đầu tập 1 của *《让你管账号》* (Bảo Cậu Quản Lý Tài Khoản): được chuyển thể từ tiểu thuyết 20 chương, chia thành 20 cảnh (shot), tạo từng cảnh rồi dựng thành phim hoàn chỉnh; phụ đề, bảng hệ thống và hiệu ứng âm thanh được lồng ở giai đoạn dựng phim. Chi phí tạo video khoảng 40 RMB.
 
-### 更多样片：打戏、群戏、水墨漫剧
+### Thêm video mẫu: cảnh đánh đấm, cảnh quần chúng, truyện tranh thủy mặc
 
 https://github.com/user-attachments/assets/f67e2e04-52e7-42a9-a4a0-e2864ff0f51e
 
-## 这是什么
+## Đây là gì
 
-Drama Skills 覆盖 AI 短剧与漫剧从点子或原著到成片的全流程：**原著分析 → 分集剧本 → 视觉设定 → 图片提示词与分镜 → 视频提示词 → 确认后生产 → 剪辑成片 → 审查**。它以 12 个技能的形式装进你常用的编程 Agent（Claude Code、Codex、Antigravity 及其他支持 Agent Skill 规范的环境），直接使用当前 Agent 的模型写作。
+Drama Skills bao phủ toàn bộ quy trình làm phim ngắn AI và truyện tranh chuyển động từ ý tưởng hoặc nguyên tác đến thành phẩm: **Phân tích nguyên tác → Kịch bản phân tập → Thiết lập hình ảnh → Prompt ảnh & Storyboard → Prompt video → Sản xuất sau khi xác nhận → Dựng phim thành phẩm → Kiểm duyệt**. Bộ công cụ được đóng gói thành 12 kỹ năng (skills) cài vào các Coding Agent quen dùng (Claude Code, Codex, Antigravity và các môi trường hỗ trợ chuẩn Agent Skill khác), sử dụng trực tiếp mô hình của Agent hiện tại để viết.
 
-这套技能脱胎于我们漫剧工作室的日常产线：2025 年以来累计做过上千个 AI 短剧和漫剧项目，近 8 万行代码的一体化图形工具跟不上模型迭代后，我们把工程做法和提示词经验提炼成这套技能，改用 Agent CLI 加纯文本文件管项目，内部工具只留排队生成。
+Bộ kỹ năng này được đúc kết từ dây chuyền sản xuất hằng ngày tại studio truyện tranh chuyển động của chúng tôi: từ năm 2025 đến nay đã thực hiện hơn một nghìn dự án phim ngắn AI và motion comic. Khi công cụ đồ họa tích hợp gần 80.000 dòng code không theo kịp tốc độ cập nhật của các mô hình, chúng tôi đã chắt lọc kinh nghiệm kỹ thuật và kinh nghiệm viết prompt thành bộ kỹ năng này, chuyển sang quản lý dự án bằng Agent CLI kết hợp với các file văn bản thuần túy, còn công cụ nội bộ chỉ giữ lại phần xếp hàng tạo media.
 
-- **五份 Markdown 记录创作决定** — 按阶段维护 `剧本.md`、`视觉设定.md`、`分镜.md`、`图片提示词.md`、`视频提示词.md`，剪辑时加一份 `剪辑单.md`；只做部分阶段就交付对应文档。
-- **白纸黑字防跨镜穿帮** — 跨镜不变的穿着造型写成可原样贴入提示词的固定短语（连戏锁与锁定词），每镜首帧写明出场设定，检查脚本自动核对跨文档引用。
-- **先看预览、确认后再花钱生成** — 图片、视频（支持单镜与 `GROUP-*` 多镜合生）、配音和配乐任务均支持整批预览，在文件里列清数量、内容、参考图与参数，明确确认后再批量调用外部接口；平台密钥留在项目外，文档与前置技能不绑定特定平台。
-- **成片剪辑也在套件里** — 剪辑技能逐段写明入出点取舍，字幕逐字取自剧本，统一响度后导出成片；检查与测量脚本只列核对结果和实测数据，不替人做创作判断。
+- **Năm tài liệu Markdown lưu giữ mọi quyết định sáng tác** — Duy trì theo từng giai đoạn các file `剧本.md` (Kịch bản), `视觉设定.md` (Thiết lập hình ảnh), `分镜.md` (Storyboard), `图片提示词.md` (Prompt ảnh), `视频提示词.md` (Prompt video), và khi dựng phim sẽ thêm `剪辑单.md` (Danh sách dựng); nếu chỉ làm một số giai đoạn thì chỉ bàn giao các tài liệu tương ứng.
+- **Giấy trắng mực đen chống lỗi sai raccord (liên kết cảnh)** — Trang phục và tạo hình giữ nguyên qua nhiều cảnh được viết thành cụm từ cố định có thể dán nguyên văn vào prompt (khóa liên cảnh / continuity lock và từ khóa cố định), khung hình đầu mỗi cảnh ghi rõ thiết lập nhân vật xuất hiện, và script kiểm tra sẽ tự động đối chiếu tham chiếu chéo giữa các tài liệu.
+- **Xem trước rồi mới xác nhận chi tiền tạo media** — Các tác vụ tạo ảnh, video (hỗ trợ cả từng cảnh đơn lẻ và tạo gộp nhiều cảnh `GROUP-*`), lồng tiếng và nhạc nền đều hỗ trợ xem trước toàn bộ lô, liệt kê rõ số lượng, nội dung, ảnh tham chiếu và thông số trong file; chỉ sau khi xác nhận rõ ràng mới gọi hàng loạt API bên ngoài. Khóa API của nền tảng được giữ ngoài dự án, tài liệu và các kỹ năng tiền kỳ không bị ràng buộc với bất kỳ nền tảng cụ thể nào.
+- **Dựng phim thành phẩm cũng nằm sẵn trong bộ công cụ** — Kỹ năng dựng phim ghi rõ lý do chọn điểm vào/điểm ra (in/out point) cho từng đoạn, phụ đề lấy từng chữ từ kịch bản, chuẩn hóa độ lớn âm thanh (loudness) rồi xuất thành phẩm; các script kiểm tra và đo lường chỉ liệt kê kết quả đối chiếu và số liệu thực đo, không tự ý quyết định thay con người về mặt sáng tạo.
 
-> **创作指导层与自动化脚本的边界**：各技能中的创作方法、剧本/分镜/提示词规范与审查视角不绑定语言、画幅或目录布局，可以直接用于任意语言或已有项目；本地自动化脚本（跨文档检查、创作台、生产交接与剪辑渲染）目前面向标准中文项目结构，要求使用上述五份中文文档与 `剪辑单.md` 的约定文件名及中文 Markdown 字段。
+> **Ranh giới giữa tầng hướng dẫn sáng tác và script tự động hóa**: Phương pháp sáng tác, quy chuẩn kịch bản/storyboard/prompt và góc nhìn kiểm duyệt trong từng kỹ năng không bị ràng buộc bởi ngôn ngữ, tỷ lệ khung hình hay cấu trúc thư mục, có thể áp dụng trực tiếp cho mọi ngôn ngữ hoặc dự án sẵn có. Các script tự động hóa cục bộ (kiểm tra chéo tài liệu, bàn làm việc sáng tác, bàn giao sản xuất và render dựng phim) hiện hướng tới cấu trúc dự án tiếng Trung tiêu chuẩn, yêu cầu sử dụng đúng tên file quy ước của 5 tài liệu tiếng Trung trên cùng `剪辑单.md` và các trường Markdown tiếng Trung.
 
-## 安装
+## Cài đặt
 
-前提：已在用 Claude Code、Codex、Antigravity 或其他支持 Agent Skill 规范的编程 Agent，终端可执行 `npx`（Node.js）。
+Điều kiện tiên quyết: Đã sử dụng Claude Code, Codex, Antigravity hoặc các Coding Agent hỗ trợ chuẩn Agent Skill, và terminal có thể chạy `npx` (Node.js).
 
 ```bash
 npx skills add zenstory-ai/drama-skills -y -g
 ```
 
-`-g` 为全局安装，去掉则只装到当前目录；**更新时重跑同一条命令即可**。带脚本的 7 个技能需要 **Python 3.9 或更高版本**（其余 5 个纯知识文档技能零运行依赖），`short-drama-edit`（剪辑成片）与 `short-drama-breakdown`（对标视频测量/反推）另需安装 `ffmpeg` / `ffprobe`；启用可选 Remotion 复杂画面文字面板或动态字幕叠层时另需 `Node.js` / `npm` / `npx`（纯普通字卡场景支持 `--screen-text-mode` 降级至 `ffmpeg` 直出，无需安装 Node/Remotion）。
+`-g` là cài đặt toàn cục (global), bỏ cờ này sẽ chỉ cài vào thư mục hiện tại; **khi cần cập nhật chỉ cần chạy lại đúng lệnh này**. 7 kỹ năng có kèm script yêu cầu **Python 3.9 trở lên** (5 kỹ năng tài liệu kiến thức thuần túy còn lại không có phụ thuộc runtime). `short-drama-edit` (dựng phim thành phẩm) và `short-drama-breakdown` (đo lường/phân tích ngược video tham chiếu) cần cài thêm `ffmpeg` / `ffprobe`; khi bật tùy chọn bảng chữ phức tạp bằng Remotion hoặc lớp phụ đề động thì cần thêm `Node.js` / `npm` / `npx` (với cảnh thẻ chữ thông thường, có hỗ trợ `--screen-text-mode` để hạ xuống xuất trực tiếp bằng `ffmpeg` mà không cần cài Node/Remotion).
 
-支持直接导入 GitHub 仓库的平台（如 WorkBuddy，见社区整理的[完整用法](https://zhuanlan.zhihu.com/p/2088046501696222384)），也可以直接对 Agent 说：
+Với các nền tảng hỗ trợ import trực tiếp kho GitHub (như WorkBuddy, xem [hướng dẫn đầy đủ](https://zhuanlan.zhihu.com/p/2088046501696222384) do cộng đồng tổng hợp), bạn cũng có thể nói trực tiếp với Agent:
 
 ```
-安装这些技能 https://github.com/zenstory-ai/drama-skills
+Cài đặt các kỹ năng này https://github.com/zenstory-ai/drama-skills
 ```
 
 <details>
-<summary>手动软链安装（可安装全部，也可只链需要的技能）</summary>
+<summary>Cài đặt thủ công bằng symlink (có thể cài toàn bộ hoặc chỉ liên kết những kỹ năng cần dùng)</summary>
 
 ```bash
 git clone https://github.com/zenstory-ai/drama-skills.git && cd drama-skills
@@ -86,96 +88,96 @@ for skill in skills/*; do
   ln -s "$PWD/$skill" "${CODEX_HOME:-$HOME/.codex}/skills/$(basename "$skill")"
 done
 
-# Antigravity（CLI / IDE / App，全局安装）
+# Antigravity (CLI / IDE / App, cài đặt toàn cục)
 mkdir -p "$HOME/.gemini/config/skills"
 for skill in skills/*; do
   ln -s "$PWD/$skill" "$HOME/.gemini/config/skills/$(basename "$skill")"
 done
 ```
 
-每个技能目录都可独立安装；只用某一项能力时软链对应目录即可。`short-drama` 负责项目初始化、阶段调度与本地创作台。如果只想在单个项目里启用，Antigravity 也支持把所需技能链接到项目根目录的 `.agents/skills/`（在 Antigravity 里直接打开本仓库副本时，`.agents/skills.json` 会自动加载全部 12 个技能）；在 Antigravity CLI（`agy`）中新增链接后运行 `/skills reload` 即可生效。
+Mỗi thư mục kỹ năng đều có thể cài đặt độc lập; nếu chỉ dùng một năng lực nào đó thì chỉ cần tạo symlink tới thư mục tương ứng. `short-drama` phụ trách khởi tạo dự án, điều phối giai đoạn và bàn làm việc cục bộ (dashboard). Nếu chỉ muốn bật trong một dự án đơn lẻ, Antigravity cũng hỗ trợ liên kết các kỹ năng cần thiết vào `.agents/skills/` ở thư mục gốc dự án (khi mở trực tiếp bản sao của repo này trong Antigravity, `.agents/skills.json` sẽ tự động nạp toàn bộ 12 kỹ năng); trong Antigravity CLI (`agy`), sau khi thêm liên kết chỉ cần chạy `/skills reload` để áp dụng.
 
 </details>
 
-也可在 [ClawHub](https://clawhub.ai/) 中查找安装（清单见 [`.clawhub/publish.json`](.clawhub/publish.json)）。技能本身统一使用宿主中立的技能名（如 `short-drama`、`short-drama-write`），调用前缀随运行环境而变：Claude Code 与 Antigravity 用 `/short-drama`，Codex 用 `$short-drama`，其他支持 Agent Skill 规范的环境直接用技能名或自然语言描述任务；下文示例统一以 `$` 为例，按所用宿主替换或省略前缀即可。
+Bạn cũng có thể tìm và cài đặt trên [ClawHub](https://clawhub.ai/) (xem danh sách tại [`.clawhub/publish.json`](.clawhub/publish.json)). Bản thân các kỹ năng dùng tên thống nhất, độc lập với nền tảng (như `short-drama`, `short-drama-write`), tiền tố gọi lệnh thay đổi tùy môi trường chạy: Claude Code và Antigravity dùng `/short-drama`, Codex dùng `$short-drama`, các môi trường hỗ trợ chuẩn Agent Skill khác dùng trực tiếp tên kỹ năng hoặc mô tả tác vụ bằng ngôn ngữ tự nhiên; các ví dụ bên dưới thống nhất dùng `$`, bạn chỉ cần thay thế hoặc bỏ tiền tố tùy theo công cụ đang dùng.
 
-> 版本变更见 [CHANGELOG.md](CHANGELOG.md) 与 [Releases](https://github.com/zenstory-ai/drama-skills/releases)；旧项目升级见[「升级到新版本后要做什么」](#升级到新版本后要做什么)。
+> Xem lịch sử thay đổi phiên bản tại [CHANGELOG.md](CHANGELOG.md) và [Releases](https://github.com/zenstory-ai/drama-skills/releases); xem hướng dẫn nâng cấp dự án cũ tại [「Cần làm gì sau khi nâng cấp lên phiên bản mới」](#cần-làm-gì-sau-khi-nâng-cấp-lên-phiên-bản-mới).
 
-## 快速开始
+## Bắt đầu nhanh
 
-按实际项目修改下面的请求即可发送给 Agent：
+Sửa lại các yêu cầu bên dưới theo dự án thực tế của bạn rồi gửi cho Agent:
 
 ```
-# 0. 有原著时（可选）：先抽样快评，再决定要不要整本拆
-用 $short-drama-novel-analyze 快评 输入/这本小说.txt，先告诉我值不值得拆
+# 0. Khi có nguyên tác (tùy chọn): đánh giá nhanh bằng cách lấy mẫu trước, rồi mới quyết định có tách cả cuốn không
+Dùng $short-drama-novel-analyze đánh giá nhanh 输入/这本小说.txt, cho tôi biết trước là có đáng chuyển thể/tách không
 
-# 有对标剧或参考视频时（可选）：拆解节奏差距，或把成片视频反推成剧本与制作文档
-用 $short-drama-breakdown 拆解 输入/对标/ 里的标杆剧并对照本项目节奏差距（也可直接把视频反推成标准《剧本.md》）
+# Khi có phim đối chiếu hoặc video tham chiếu (tùy chọn): phân tích chênh lệch nhịp độ, hoặc dịch ngược video thành phẩm thành kịch bản và tài liệu sản xuất
+Dùng $short-drama-breakdown phân tích phim chuẩn trong 输入/对标/ và đối chiếu chênh lệch nhịp độ với dự án này (cũng có thể dịch ngược trực tiếp video thành 《剧本.md》 chuẩn)
 
-# 已有多集完整剧本时（可选）：先识别分集边界，逐集读取并续做分集大纲
-用 $short-drama-develop 从 输入/剧本完整版.txt 生成分集大纲；先识别分集方式，不要整稿塞进上下文
+# Khi đã có kịch bản đầy đủ nhiều tập (tùy chọn): nhận diện ranh giới phân tập trước, đọc từng tập và làm tiếp đề cương phân tập
+Dùng $short-drama-develop tạo đề cương phân tập từ 输入/剧本完整版.txt; nhận diện cách chia tập trước, đừng nhồi toàn bộ bản thảo vào context
 
-# 1. 新建项目
-用 $short-drama 初始化一个都市打脸题材的短剧项目，竖屏 9:16
+# 1. Tạo dự án mới
+Dùng $short-drama khởi tạo một dự án phim ngắn thể loại đô thị vả mặt, khung hình dọc 9:16
 
-# 2. 写第一集
-用 $short-drama-write 写第 1 集：外卖员在高档餐厅被经理羞辱，亮出集团董事身份
+# 2. Viết tập 1
+Dùng $short-drama-write viết tập 1: anh giao hàng bị quản lý sỉ nhục ở nhà hàng sang trọng, liền lộ thân phận chủ tịch hội đồng quản trị tập đoàn
 
-# 3. 整理视觉设定，写提示词与分镜（可在同一条请求内连续完成）
-用 $short-drama-assets 从第 1 集整理人物、场景和道具设定
-需要统一全剧画风时，可选用 $short-drama 做视觉定调（Lookdev）
-用 $short-drama-image-prompts 为已定稿的人物、场景和道具写参考图提示词
-用 $short-drama-storyboard 给第 1 集拆分镜并写首帧提示词
-用 $short-drama-video-prompts 把分镜逐镜写成视频提示词（同场相邻短镜可按需合并为 GROUP-* 多镜合生分组）
-# 指定目标视频模型并要求跨镜一致时，一并说明参考图绑定方式：
-用 $short-drama-video-prompts 按 MiniMax H3 写第 1 集视频提示词；先在项目里找已有角色图、场景图、道具图和本镜起始帧绑成参考，缺哪张列出来，不要改成文生视频
-# 参考图在外部界面出、不进项目时，让技能写出逐镜挂图计划：
-用 $short-drama-video-prompts 按 MiniMax H3 写第 1 集视频提示词；参考图我自己挂，逐镜写清挂哪几张、什么顺序、每张管什么
+# 3. Tổng hợp thiết lập hình ảnh, viết prompt và storyboard (có thể làm liên tiếp trong cùng một yêu cầu)
+Dùng $short-drama-assets tổng hợp thiết lập nhân vật, bối cảnh và đạo cụ từ tập 1
+Khi cần thống nhất phong cách hình ảnh toàn phim, có thể tùy chọn dùng $short-drama để định tông hình ảnh (Lookdev)
+Dùng $short-drama-image-prompts viết prompt ảnh tham chiếu cho các nhân vật, bối cảnh và đạo cụ đã chốt
+Dùng $short-drama-storyboard chia cảnh cho tập 1 và viết prompt khung hình đầu (first-frame)
+Dùng $short-drama-video-prompts viết storyboard từng cảnh thành prompt video (các cảnh ngắn liền kề cùng bối cảnh có thể gộp thành nhóm tạo gộp GROUP-* nếu cần)
+# Khi chỉ định mô hình tạo video mục tiêu và yêu cầu nhất quán xuyên cảnh, nêu rõ cách gắn ảnh tham chiếu:
+Dùng $short-drama-video-prompts viết prompt video tập 1 theo MiniMax H3; tìm sẵn ảnh nhân vật, bối cảnh, đạo cụ và khung hình đầu của cảnh này trong dự án để gắn làm tham chiếu, thiếu tấm nào thì liệt kê ra, không tự đổi sang text-to-video
+# Khi ảnh tham chiếu được tạo ở giao diện ngoài và không đưa vào dự án, yêu cầu kỹ năng viết kế hoạch gắn ảnh từng cảnh:
+Dùng $short-drama-video-prompts viết prompt video tập 1 theo MiniMax H3; ảnh tham chiếu tôi tự gắn, viết rõ từng cảnh gắn những tấm nào, thứ tự ra sao, mỗi tấm phụ trách phần nào
 
-# 4. 明确确认后投产（支持单条或整批确认与断点续跑）
-用 $short-drama-produce 批量预览第 1 集已定稿的图片、视频（含 GROUP-* 合生分组）、配音或配乐任务；等我确认后再执行
+# 4. Đưa vào sản xuất sau khi xác nhận rõ ràng (hỗ trợ xác nhận đơn lẻ hoặc cả lô và chạy tiếp từ điểm dừng)
+Dùng $short-drama-produce xem trước hàng loạt các tác vụ ảnh, video (gồm cả nhóm gộp GROUP-*), lồng tiếng hoặc nhạc nền đã chốt của tập 1; đợi tôi xác nhận rồi mới thực thi
 
-# 5. 剪成成片
-用 $short-drama-edit 把第 1 集已生成的镜头剪成成片，逐段写清入出点理由
+# 5. Dựng thành phim hoàn chỉnh
+Dùng $short-drama-edit dựng các cảnh đã tạo của tập 1 thành phim hoàn chỉnh, ghi rõ lý do chọn điểm vào/ra cho từng đoạn
 
-# 6. 按需审查
-用 $short-drama-review 审查第 1 集的剧本与提示词
+# 6. Kiểm duyệt theo nhu cầu
+Dùng $short-drama-review kiểm duyệt kịch bản và prompt của tập 1
 ```
 
-从小说原著起步、首轮只交文字稿时：
+Khi bắt đầu từ nguyên tác tiểu thuyết và vòng đầu tiên chỉ cần bàn giao bản thảo chữ:
 
-> 读一下 `输入/故事.txt`，先理出不能改的关键设定、人物动机和前期要藏住的悬念，再给出一套分集方案（别直接拿章节数当集数）。这轮只写第 1 集剧本，并挑三个关键镜头写清起止动作、手部姿态、持物和视线方向；先只交文字稿，不生图、生视频或配音。
+> Đọc qua `输入/故事.txt`, lọc ra trước các thiết lập cốt lõi không thể sửa, động cơ nhân vật và những điểm bí ẩn cần giấu ở giai đoạn đầu, sau đó đưa ra một phương án chia tập (đừng lấy trực tiếp số chương làm số tập). Vòng này chỉ viết kịch bản tập 1, và chọn ba cảnh then chốt để viết rõ động tác bắt đầu/kết thúc, tư thế tay, vật cầm trên tay và hướng nhìn; trước mắt chỉ giao bản thảo chữ, chưa tạo ảnh, tạo video hay lồng tiếng.
 
-## 看看它的输出
+## Xem thử đầu ra
 
-下面节选来自仓库样例与实测运行，省略处标为「……」。原著快评回填对照、设定兑现表、剪辑实测与模型摸底记录见[真实产出节选](docs/real-outputs.md)。
+Các đoạn trích dưới đây lấy từ ví dụ trong repo và các lần chạy thử thực tế, phần lược bỏ được ký hiệu là `……`. Xem thêm đối chiếu đánh giá nhanh nguyên tác, bảng hiện thực hóa thiết lập, kết quả đo dựng phim và ghi chép thử nghiệm mô hình tại [Trích đoạn đầu ra thực tế](docs/real-outputs.md).
 
-### 一集写出来是什么样
+### Một tập viết ra trông như thế nào
 
-公开样例 [《让你管账号》EP001](examples/creator-first/EP001/) 中，同一个镜头在四份文档里各管一层。剧本只写戏剧动作与对白：
+Trong ví dụ công khai [《让你管账号》EP001](examples/creator-first/EP001/), cùng một cảnh sẽ được quản lý theo từng lớp trên bốn tài liệu. Kịch bản chỉ viết hành động kịch và lời thoại:
 
 ```markdown
-[OS] 其他军团的人：火箭军？四个号，加起来四个粉吧。
+[OS] Người của quân đoàn khác: Quân đoàn Tên Lửa á? Bốn tài khoản, cộng lại chắc được bốn người theo dõi nhỉ.
 
-笔记本的扬声器里一片哄笑。桌后，周薄森对着屏幕坐得笔直，脸绷着。桌前，江晨双手撑着桌沿，猛地回神。
+Trong loa laptop vang lên một tràng cười nhạo. Sau bàn làm việc, Chu Bạc Sâm ngồi thẳng lưng nhìn chằm chằm vào màn hình, mặt căng cứng. Trước bàn, Giang Thần chống hai tay lên mép bàn, bỗng sực tỉnh.
 ```
 
-`视觉设定.md` 给跨镜不变的穿着加上「连戏锁」，「锁定词」是可原样贴入提示词的固定短语：
+`视觉设定.md` (Thiết lập hình ảnh) gắn "khóa liên cảnh" cho trang phục không đổi xuyên suốt các cảnh, "từ khóa cố định" là cụm từ có thể dán nguyên văn vào prompt:
 
 ```markdown
-- 连戏锁：LOCK-JIANGCHEN-DRESS《江晨松枝绿常服》（镜头：SHOT-EP001-002、SHOT-EP001-003、SHOT-EP001-007、……；
-  图片提示词项：IMG-JIANGCHEN-SHEET）· 锁定词：pine-green lapel service jacket
+- 连戏锁 (Khóa liên cảnh)：LOCK-JIANGCHEN-DRESS《江晨松枝绿常服》(Trang phục thường ngày xanh lá thông của Giang Thần)（镜头：SHOT-EP001-002、SHOT-EP001-003、SHOT-EP001-007、……；
+  图片提示词项：IMG-JIANGCHEN-SHEET）· 锁定词 (Từ khóa cố định)：pine-green lapel service jacket
 ```
 
-`分镜.md` 写明这一镜的起止画面与运镜动机；「首帧提示词」只画开场定格，原样带入锁定词：
+`分镜.md` (Storyboard) ghi rõ khung hình đầu/cuối và động cơ chuyển máy của cảnh này; "prompt khung hình đầu" chỉ vẽ khoảnh khắc mở đầu, mang nguyên văn từ khóa cố định vào:
 
 ```markdown
-## SHOT-EP001-002 · 四个号，四个粉
-- 运镜：缓推，哄笑声最响时开始，越过笔记本背面推向桌后，停在周薄森绷紧的脸；这阵笑是冲他去的。
-- 起点：周薄森面对笔记本坐得笔直，右手搭在茶杯旁；江晨双手掌心朝下撑在玻璃桌沿，眼神涣散。
-- 终点：画面停在周薄森绷紧的脸与屏幕冷光；江晨仍撑着桌沿，留在画右边缘。
+## SHOT-EP001-002 · 四个号，四个粉 (Bốn tài khoản, bốn người theo dõi)
+- 运镜 (Chuyển máy)：Đẩy máy chậm (dolly in), bắt đầu lúc tiếng cười nhạo lớn nhất, lướt qua mặt sau laptop đẩy về phía sau bàn, dừng ở khuôn mặt căng cứng của Chu Bạc Sâm; tràng cười này nhắm thẳng vào anh ta.
+- 起点 (Điểm đầu)：Chu Bạc Sâm ngồi thẳng lưng đối diện laptop, tay phải đặt cạnh cốc trà; Giang Thần úp hai lòng bàn tay chống lên mép bàn kính, ánh mắt lơ đãng.
+- 终点 (Điểm cuối)：Khung hình dừng ở gương mặt căng cứng của Chu Bạc Sâm và ánh sáng lạnh từ màn hình; Giang Thần vẫn chống tay lên mép bàn, giữ ở rìa phải khung hình.
 
-### 首帧提示词
+### 首帧提示词 (Prompt khung hình đầu)
 > 9:16 vertical two-person medium shot in a present-day army arts-troupe office, framed at chest height: Jiangchen, a lean
 > young man in a pine-green lapel service jacket, stands mid-ground on frame right …… with both palms flat on the glass and a
 > dazed, unfocused look; Zhoubosen, a broad square-faced middle-aged officer, sits bolt upright behind the desk …… facing a
@@ -183,54 +185,54 @@ done
 > coaster; …… no text, no logo.
 ```
 
-`视频提示词.md` 只写起点到终点之间的动作推进与运镜，整段复制进生成界面就能用：
+`视频提示词.md` (Prompt video) chỉ viết diễn biến hành động và chuyển máy từ điểm đầu đến điểm cuối, copy cả đoạn dán vào giao diện tạo video là dùng được ngay:
 
 ```markdown
 ## MOTION-EP001-002 · 四个号，四个粉
-### 可复制提示词
+### 可复制提示词 (Prompt có thể sao chép)
 > …… Laughter keeps pouring out of the laptop's small speaker. The seated officer's jaw tightens and his back straightens a
 > little more. The young man blinks once and his eyes snap into focus. At the loudest point of the laughter, the camera moves
 > steadily forward past the back of the laptop and stops when the seated officer's tight face fills the middle of the frame,
 > the young man remaining at the right edge. ……
 ```
 
-四份原文：[`剧本.md`](examples/creator-first/EP001/剧本.md) · [`视觉设定.md`](examples/creator-first/EP001/视觉设定.md) · [`分镜.md`](examples/creator-first/EP001/分镜.md) · [`视频提示词.md`](examples/creator-first/EP001/视频提示词.md)。
+Bốn bản gốc: [`剧本.md`](examples/creator-first/EP001/剧本.md) · [`视觉设定.md`](examples/creator-first/EP001/视觉设定.md) · [`分镜.md`](examples/creator-first/EP001/分镜.md) · [`视频提示词.md`](examples/creator-first/EP001/视频提示词.md).
 
-### 漏项和不一致会自动报错
+### Thiếu mục và sai lệch sẽ tự động báo lỗi
 
-`creator_markdown_check.py` 遵循**软门禁原则**：只有 100% 确定性的机械与安全问题（跨文档 ID 悬空、路径缺失、时长不等、槽位语法错误）才输出阻断级 `ERROR`，启发式事项仅输出 `WARNING` 提醒 Agent 复核。把样例故意改坏两处——把 SHOT-002「出场设定」里的「周薄森」写错成「周博森」、把 MOTION-003 的时长从 2 秒改成 3 秒——报错会直接指出问题镜头与修法：
+`creator_markdown_check.py` tuân theo **nguyên tắc cổng mềm (soft-gate)**: chỉ những lỗi máy móc và an toàn chắc chắn 100% (ID tham chiếu chéo bị treo, thiếu đường dẫn, lệch thời lượng, sai cú pháp slot) mới xuất ra `ERROR` ở mức chặn; các vấn đề mang tính gợi ý/heuristic chỉ xuất `WARNING` để nhắc Agent rà soát lại. Thử cố tình sửa sai hai chỗ trong file mẫu — viết nhầm "周薄森" trong mục "出场设定" của SHOT-002 thành "周博森", và đổi thời lượng của MOTION-003 từ 2 giây thành 3 giây — hệ thống sẽ báo lỗi chỉ thẳng vào cảnh có vấn đề và cách sửa:
 
 ```text
 ERROR: SHOT-EP001-002: 出场设定指向不存在的《视觉设定.md》条目: 人物「周博森」
 ERROR: SHOT-EP001-003: 分镜时长 2 秒与视频提示词 3 秒不一致；视频提示词时长必须与分镜一致
 ```
 
-## 十二个技能
+## Mười hai kỹ năng
 
-各阶段按需调用：只出文字稿时写到目标阶段即可交付，任意现有文稿都可单独送审；静态漫剧可从首帧图片与配音直接进入生产和剪辑。
+Gọi theo nhu cầu từng giai đoạn: nếu chỉ xuất bản thảo chữ thì viết đến giai đoạn mục tiêu rồi bàn giao, bất kỳ bản thảo sẵn có nào cũng có thể gửi kiểm duyệt riêng; truyện tranh tĩnh có thể đi thẳng từ ảnh khung hình đầu và lồng tiếng vào khâu sản xuất và dựng phim.
 
 ```mermaid
 flowchart LR
     classDef phase fill:#e8f4fd,color:#1a1a2e,stroke:#4a9be8,stroke-width:1px
     classDef final fill:#fce4ec,color:#333,stroke:#e57373,stroke-width:1px
 
-    nva["原著分析<br/>$short-drama-novel-analyze"]:::phase
-    brk["对标拆解<br/>$short-drama-breakdown"]:::phase
-    dev["故事开发<br/>$short-drama-develop"]:::phase
-    write["分集剧本<br/>$short-drama-write"]:::phase
-    assets["视觉设定<br/>$short-drama-assets"]:::phase
-    img["图片提示词<br/>$short-drama-image-prompts"]:::phase
-    sb["分镜/首帧<br/>$short-drama-storyboard"]:::phase
-    vid["视频提示词<br/>$short-drama-video-prompts"]:::phase
-    prod["确认后生产<br/>$short-drama-produce"]:::phase
-    cut["剪辑成片<br/>$short-drama-edit"]:::phase
-    rev["审查<br/>$short-drama-review"]:::final
-    pkg["成片与交付包"]:::final
+    nva["Phân tích nguyên tác<br/>$short-drama-novel-analyze"]:::phase
+    brk["Phân tích đối chiếu<br/>$short-drama-breakdown"]:::phase
+    dev["Phát triển câu chuyện<br/>$short-drama-develop"]:::phase
+    write["Kịch bản phân tập<br/>$short-drama-write"]:::phase
+    assets["Thiết lập hình ảnh<br/>$short-drama-assets"]:::phase
+    img["Prompt ảnh<br/>$short-drama-image-prompts"]:::phase
+    sb["Storyboard / Khung đầu<br/>$short-drama-storyboard"]:::phase
+    vid["Prompt video<br/>$short-drama-video-prompts"]:::phase
+    prod["Sản xuất sau xác nhận<br/>$short-drama-produce"]:::phase
+    cut["Dựng phim thành phẩm<br/>$short-drama-edit"]:::phase
+    rev["Kiểm duyệt<br/>$short-drama-review"]:::final
+    pkg["Thành phẩm & Gói bàn giao"]:::final
 
-    nva -.有原著时.-> dev
-    brk -.有对标剧时.-> dev
-    cut -.成片对照.-> brk
-    dev -.可选.-> write --> assets
+    nva -.Khi có nguyên tác.-> dev
+    brk -.Khi có phim đối chiếu.-> dev
+    cut -.Đối chiếu thành phẩm.-> brk
+    dev -.Tùy chọn.-> write --> assets
     assets --> img
     assets --> sb --> vid
     img --> prod
@@ -238,70 +240,70 @@ flowchart LR
     prod --> cut --> rev --> pkg
 ```
 
-| 技能 | 职责 |
+| Kỹ năng | Nhiệm vụ |
 |---|---|
-| `short-drama` | 项目初始化、阶段调度、视觉定调（Lookdev）与本地创作台 |
-| `short-drama-novel-analyze` | 长篇原著抽样快评、章节索引、逐章梳理、脉络节奏分析与分集建议 |
-| `short-drama-develop` | 原著改编、多集整稿切分与续拆、核心矛盾设定、分集大纲、导演阐述与题材钩子手册 |
-| `short-drama-write` | 单集剧情目标、因果节点、可拍分集剧本与片场制作稿格式 |
-| `short-drama-assets` | 人物与换装造型、场景与机位朝向、道具状态变化、角色声线及跨镜连戏锁 |
-| `short-drama-image-prompts` | 视觉定调风格帧、角色/场景/道具参考图提示词与局部改图说明 |
-| `short-drama-storyboard` | 场次站位调度与多机位比选、剧本逐句落镜、起止画面与首尾帧提示词 |
-| `short-drama-video-prompts` | 单镜动作推进、多人调度与视线转移、运镜、声音、`GROUP-*` 多镜合生、补拍说明及跨镜配乐表 |
-| `short-drama-produce` | 单条或整批预览图片/视频（含 `GROUP-*` 合生分组）/配音/配乐任务，明确确认后批量调用接口生成并支持断点续跑；内置支持 Seedance、OpenAI GPT Image、MiniMax H3 / Speech / Music |
-| `short-drama-edit` | 挑选单镜或 `GROUP-*` 合生素材可用区间、写明入出点取舍、核对台词、烧录字幕并统一响度，生成剪辑单与成片 |
-| `short-drama-breakdown` | 按集长、镜长、对白密度、开场与集尾拆解对标剧并比对本项目差距；支持将参考剧集反推为剧本、设定与提示词 |
-| `short-drama-review` | 结构与剧情审查；结合实拍出片效果排查设定与提示词偏差并给出修订建议 |
+| `short-drama` | Khởi tạo dự án, điều phối giai đoạn, định tông hình ảnh (Lookdev) và bàn làm việc cục bộ |
+| `short-drama-novel-analyze` | Đánh giá nhanh bằng lấy mẫu nguyên tác dài kỳ, lập chỉ mục chương, rà soát từng chương, phân tích mạch truyện/nhịp độ và đề xuất chia tập |
+| `short-drama-develop` | Chuyển thể nguyên tác, tách và làm tiếp toàn bộ bản thảo nhiều tập, thiết lập mâu thuẫn cốt lõi, đề cương phân tập, lời đạo diễn và sổ tay hook theo thể loại |
+| `short-drama-write` | Mục tiêu cốt truyện từng tập, các nút nhân quả, kịch bản phân tập quay được và định dạng bản thảo sản xuất tại trường quay |
+| `short-drama-assets` | Nhân vật & thay đổi trang phục, bối cảnh & hướng đặt máy, biến đổi trạng thái đạo cụ, chất giọng nhân vật và khóa liên cảnh xuyên suốt |
+| `short-drama-image-prompts` | Khung hình phong cách định tông (Lookdev), prompt ảnh tham chiếu nhân vật/bối cảnh/đạo cụ và hướng dẫn chỉnh sửa cục bộ (inpainting/edit) |
+| `short-drama-storyboard` | Điều phối vị trí đứng theo phân cảnh & chọn góc máy, chuyển từng câu kịch bản thành cảnh quay, mô tả đầu/cuối và prompt khung hình đầu/cuối |
+| `short-drama-video-prompts` | Diễn biến hành động từng cảnh, điều phối nhiều người & chuyển hướng nhìn, chuyển máy, âm thanh, tạo gộp nhiều cảnh `GROUP-*`, hướng dẫn quay bù và bảng nhạc nền xuyên cảnh |
+| `short-drama-produce` | Xem trước đơn lẻ hoặc cả lô các tác vụ ảnh/video (gồm nhóm gộp `GROUP-*`)/lồng tiếng/nhạc nền, gọi API tạo hàng loạt sau khi xác nhận rõ ràng và hỗ trợ chạy tiếp từ điểm dừng; tích hợp sẵn Seedance, OpenAI GPT Image, MiniMax H3 / Speech / Music |
+| `short-drama-edit` | Chọn khoảng dùng được từ cảnh đơn hoặc tư liệu gộp `GROUP-*`, ghi rõ lý do chọn điểm vào/ra, đối chiếu lời thoại, burn phụ đề cứng và chuẩn hóa độ lớn âm thanh, tạo danh sách dựng và phim thành phẩm |
+| `short-drama-breakdown` | Phân tích phim đối chiếu theo thời lượng tập, thời lượng cảnh, mật độ thoại, mở đầu và kết tập rồi so sánh độ lệch với dự án hiện tại; hỗ trợ dịch ngược video tham chiếu thành kịch bản, thiết lập và prompt |
+| `short-drama-review` | Kiểm duyệt cấu trúc và cốt truyện; đối chiếu với thành phẩm quay/tạo thực tế để rà soát sai lệch thiết lập và prompt rồi đưa ra đề xuất chỉnh sửa |
 
-## 本地短剧创作台
+## Bàn làm việc phim ngắn cục bộ
 
-在 Agent 里一句话启动（Claude Code 与 Antigravity 如下，Codex 写作 `$short-drama dashboard`）：
+Khởi chạy bằng một câu trong Agent (Claude Code và Antigravity như bên dưới, Codex viết là `$short-drama dashboard`):
 
 ```
 /short-drama dashboard
 ```
 
-<img src="docs/assets/dashboard-zh.png" alt="短剧创作台的分镜视图：阶段栏、对照节奏目标的四个指标、按时长与景别着色的节奏条和镜头卡" width="680">
+<img src="docs/assets/dashboard-zh.png" alt="Giao diện storyboard của bàn làm việc phim ngắn: thanh giai đoạn, bốn chỉ số đối chiếu mục tiêu nhịp độ, thanh nhịp độ tô màu theo thời lượng và cỡ cảnh cùng các thẻ cảnh quay" width="680">
 
-原生支持 macOS、Linux、WSL 与 Windows。创作台默认在后台独立运行（`--detach`），会话期间链接持续有效；可用 `--status` 查看当前地址，`--stop` 关闭服务。服务仅监听本机，项目内容不上传。
+Hỗ trợ nguyên bản macOS, Linux, WSL và Windows. Bàn làm việc mặc định chạy ngầm độc lập (`--detach`), đường dẫn giữ nguyên hiệu lực trong suốt phiên làm việc; có thể dùng `--status` để xem địa chỉ hiện tại và `--stop` để tắt dịch vụ. Dịch vụ chỉ lắng nghe trên máy cục bộ, nội dung dự án không bị tải lên mạng.
 
-完稿后可用 `project_tool.py export <project> --out <项目外目录>` 导出交付包，把每集现有的五份创作文档、`剪辑单.md` 与 `制作成果/` 汇总成带清单和校验和的目录（只交文本时加 `--no-media`），并可用 `project_tool.py verify <导出目录>` 复核导出清单与文件校验和。
+Sau khi hoàn tất, có thể dùng `project_tool.py export <project> --out <thư mục ngoài dự án>` để xuất gói bàn giao, gom 5 tài liệu sáng tác hiện có của mỗi tập, `剪辑单.md` và `制作成果/` (Thành phẩm sản xuất) thành một thư mục kèm manifest và checksum (thêm `--no-media` nếu chỉ bàn giao văn bản), và dùng `project_tool.py verify <thư mục đã xuất>` để kiểm tra lại manifest xuất và checksum của các file.
 
-## 常见问题
+## Câu hỏi thường gặp
 
-### 参考图在外部工具里生成、不放进项目目录，还能写图生视频提示词吗？
+### Ảnh tham chiếu được tạo ở công cụ bên ngoài, không bỏ vào thư mục dự án thì có viết được prompt image-to-video không?
 
-可以，这正是默认方式。项目里没有现成图片时，分镜会按出场人物、场景、道具和起始帧生成逐镜挂图计划，视频提示词照常按图生视频写出，并标明每镜挂哪几张图、按什么顺序挂、每张管什么；只有让套件直接调用接口生成时才需要把实图放进项目。详见[漫剧创作全流程指引](docs/comic-drama-workflow.md)。
+Được, đây chính là cách làm mặc định. Khi trong dự án chưa có ảnh sẵn, storyboard sẽ tạo kế hoạch gắn ảnh từng cảnh dựa trên nhân vật, bối cảnh, đạo cụ xuất hiện và khung hình đầu; prompt video vẫn viết theo chuẩn image-to-video như bình thường, ghi rõ mỗi cảnh gắn những tấm ảnh nào, theo thứ tự nào và mỗi tấm phụ trách phần nào. Chỉ khi muốn bộ công cụ gọi API tạo trực tiếp thì mới cần đặt ảnh thật vào trong dự án. Xem chi tiết tại [Hướng dẫn toàn bộ quy trình sáng tác truyện tranh chuyển động](docs/comic-drama-workflow.md).
 
-### 视频生成提交后中断了，需要重投吗？
+### Nếu quá trình tạo video bị gián đoạn sau khi đã gửi lệnh thì có cần gửi lại không?
 
-先找回原任务，避免重复扣费。内置生成接口拿到平台任务 ID 后会立即保存到本地；中断后先让 `$short-drama-produce` 运行 `audit` 定位未完结任务，再用 `collect` 取回已有结果。确认原任务已在平台侧失败且无结果可取后，再重新预览确认重投。详见[确认后生产](skills/short-drama-produce/SKILL.md)。
+Hãy tìm lại tác vụ cũ trước để tránh bị trừ tiền hai lần. Interface tạo media tích hợp sẵn sẽ lưu ngay ID tác vụ của nền tảng về máy cục bộ ngay khi nhận được; sau khi bị gián đoạn, hãy yêu cầu `$short-drama-produce` chạy `audit` để định vị các tác vụ chưa hoàn thành, rồi dùng `collect` để lấy lại kết quả đã có. Chỉ sau khi xác nhận tác vụ cũ đã thất bại ở phía nền tảng và không thể lấy kết quả thì mới xem trước, xác nhận và gửi lại. Xem chi tiết tại [Sản xuất sau khi xác nhận](skills/short-drama-produce/SKILL.md).
 
-### 需要本地 GPU 吗？生图和生视频怎么计费？
+### Có cần GPU cục bộ không? Tạo ảnh và tạo video tính phí thế nào?
 
-不需要 GPU。剧本、分镜和提示词由你正在用的编程 Agent 模型完成，本地脚本负责索引、校验、任务交接与剪辑渲染（剪辑成片需本机装有 `ffmpeg` / `ffprobe`）。媒体生成使用你在项目外配置的平台密钥调用外部接口，按对应平台计费，每批任务都须预览确认后才执行。
+Không cần GPU. Kịch bản, storyboard và prompt do chính mô hình Coding Agent bạn đang dùng thực hiện; các script cục bộ chỉ phụ trách lập chỉ mục, kiểm tra hợp lệ, bàn giao tác vụ và render dựng phim (dựng phim thành phẩm cần máy cài sẵn `ffmpeg` / `ffprobe`). Việc tạo media sử dụng khóa API nền tảng bạn cấu hình bên ngoài dự án để gọi API tương ứng, tính phí theo nền tảng đó, và mỗi lô tác vụ đều phải được xem trước và xác nhận rồi mới thực thi.
 
-### 静态漫剧（关键帧切换 + 配音）也要写视频提示词吗？
+### Truyện tranh tĩnh (chuyển cảnh keyframe + lồng tiếng) có cần viết prompt video không?
 
-不用。分镜首帧与图片提示词可直接进入生产预览与配音剪辑，跳过视频提示词环节。完整串法见[漫剧创作全流程指引](docs/comic-drama-workflow.md)。
+Không cần. Khung hình đầu của storyboard và prompt ảnh có thể đi thẳng vào khâu xem trước sản xuất và dựng lồng tiếng, bỏ qua bước prompt video. Xem cách nối quy trình đầy đủ tại [Hướng dẫn toàn bộ quy trình sáng tác truyện tranh chuyển động](docs/comic-drama-workflow.md).
 
-### 升级到新版本后要做什么？
+### Cần làm gì sau khi nâng cấp lên phiên bản mới?
 
-重跑同一条安装命令即可更新技能。若旧项目跨越了字段或校验规则调整，按 [CHANGELOG.md](CHANGELOG.md) 中的升级说明修改文档后，对每集跑一次 `creator_markdown_check.py`（已剪辑剧集再跑一次 `edit_tool.py check`）核对即可。
+Chạy lại đúng lệnh cài đặt ban đầu để cập nhật kỹ năng. Nếu dự án cũ đi qua các thay đổi về trường dữ liệu hoặc quy tắc kiểm tra, hãy sửa lại tài liệu theo hướng dẫn nâng cấp trong [CHANGELOG.md](CHANGELOG.md), sau đó chạy `creator_markdown_check.py` cho từng tập (với các tập đã dựng phim thì chạy thêm `edit_tool.py check`) để đối chiếu là xong.
 
-## 致谢
+## Lời cảm ơn
 
 <https://linux.do>
 
-## ZenStory AI 项目
+## Các dự án của ZenStory AI
 
-本项目由 [ZenStory AI](https://zenstory.ai/zh) 维护——一套开源的 AI 故事创作、改编与制作工具（GitHub 组织：[zenstory-ai](https://github.com/zenstory-ai)）。同组织项目：
+Dự án này được duy trì bởi [ZenStory AI](https://zenstory.ai/zh) — bộ công cụ mã nguồn mở phục vụ sáng tác, chuyển thể và sản xuất nội dung AI (Tổ chức GitHub: [zenstory-ai](https://github.com/zenstory-ai)). Các dự án cùng tổ chức:
 
-| 项目 | 用途 |
+| Dự án | Công dụng |
 | --- | --- |
-| [oh-story-claudecode](https://github.com/zenstory-ai/oh-story-claudecode) | 网文写作技能包：扫榜、拆文、大纲细纲、长短篇写作、伏笔追踪、去 AI 味与封面生成 |
-| [drama-skills](https://github.com/zenstory-ai/drama-skills) | AI 短剧与漫剧制作技能包：原著与对标拆解、剧本、视觉设定、分镜、生图/生视频提示词、确认后生产与剪辑成片（本仓库） |
-| [novel-to-game](https://github.com/zenstory-ai/novel-to-game) | 小说改游戏技能包：通读拆书、玩法与美术设计、代码构建与盲玩验收，支持网页、互动影游与微信/抖音/TapTap 小游戏 |
-| [video-recap-skills](https://github.com/zenstory-ai/video-recap-skills) | AI 视频解说技能包：自动切镜、看画面写解说词、配音混音合成硬字幕成片，并可导出剪映 / CapCut 草稿 |
-| [oh-story-dsh](https://github.com/zenstory-ai/oh-story-dsh) | DeepSeek Harness 社区插件：集成网文写作、短剧漫剧、小说改游戏与视频解说四个可视化工作台 |
-| [zenstory](https://github.com/zenstory-ai/zenstory) | 对话即创作的 AI 小说与短剧网页工作台（[app.zenstory.ai](https://app.zenstory.ai)） |
+| [oh-story-claudecode](https://github.com/zenstory-ai/oh-story-claudecode) | Bộ kỹ năng viết tiểu thuyết mạng: quét bảng xếp hạng, phân tích truyện, đề cương lớn/chi tiết, viết truyện dài/ngắn, theo dõi phục bút, khử "mùi AI" và tạo ảnh bìa |
+| [drama-skills](https://github.com/zenstory-ai/drama-skills) | Bộ kỹ năng sản xuất phim ngắn AI & truyện tranh chuyển động: phân tích nguyên tác & đối chiếu, kịch bản, thiết lập hình ảnh, storyboard, prompt ảnh/video, sản xuất sau xác nhận và dựng phim thành phẩm (kho này) |
+| [novel-to-game](https://github.com/zenstory-ai/novel-to-game) | Bộ kỹ năng chuyển thể tiểu thuyết thành game: đọc hiểu tách truyện, thiết kế gameplay & mỹ thuật, build code và kiểm thử mù, hỗ trợ web, game phim tương tác và mini-game WeChat/Douyin/TapTap |
+| [video-recap-skills](https://github.com/zenstory-ai/video-recap-skills) | Bộ kỹ năng thuyết minh/tóm tắt video AI: tự động cắt cảnh, xem hình viết lời bình, lồng tiếng hòa âm ghép phụ đề cứng thành phim, hỗ trợ xuất bản nháp Jianying / CapCut |
+| [oh-story-dsh](https://github.com/zenstory-ai/oh-story-dsh) | Plugin cộng đồng DeepSeek Harness: tích hợp bốn bàn làm việc trực quan cho viết tiểu thuyết mạng, phim ngắn/motion comic, chuyển thể tiểu thuyết thành game và thuyết minh video |
+| [zenstory](https://github.com/zenstory-ai/zenstory) | Bàn làm việc web sáng tác tiểu thuyết & phim ngắn AI theo kiểu trò chuyện ([app.zenstory.ai](https://app.zenstory.ai)) |
