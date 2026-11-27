@@ -1,45 +1,32 @@
-# Source release
+# Phát hành mã nguồn (Source release)
 
-This repository publishes a tracked-source archive through the reviewed shared
-ZenStory source-release controls. A stable tag binds the reviewed source, exact-commit
-CI results and public release assets.
+Kho lưu trữ này phát hành gói lưu trữ mã nguồn được theo dõi thông qua các cơ chế kiểm soát phát hành mã nguồn dùng chung của ZenStory đã qua rà soát. Một tag ổn định gắn kết mã nguồn đã rà soát, kết quả CI tại đúng commit đó và các tài sản phát hành công khai.
 
-## Contract
+## Quy ước (Contract)
 
-- `.release/policy.json` is source-bound and names the version file (`VERSION`),
-  the dated changelog, exact installable files, exclusions, and exact main CI jobs.
-- Pull requests run a read-only contract/archive validation.
-- `workflow_dispatch` is allowed only on `main` and never publishes. It also
-  proves the exact main commit's configured CI runs.
-- Only a stable `vX.Y.Z` tag push whose version and dated changelog agree can
-  publish. The tag commit must be on protected `main` with successful exact-SHA
-  CI. Assets are append-only; a same-name byte mismatch fails rather than
-  overwriting.
-- After GitHub source assets pass anonymous byte verification, a separate job
-  dispatches the existing ClawHub workflow with the exact tag and 40-character
-  source SHA. `CLAWHUB_QUEUED` means dispatch accepted, not published or
-  scan-clean.
+- `.release/policy.json` gắn chặt với mã nguồn và khai báo file phiên bản (`VERSION`),
+  changelog có ghi ngày, danh sách chính xác các file được cài đặt, các mục loại trừ và các job CI chính xác trên `main`.
+- Các Pull Request chạy bước kiểm tra hợp đồng/lưu trữ ở chế độ chỉ đọc.
+- `workflow_dispatch` chỉ được phép chạy trên `main` và không bao giờ phát hành bản chính thức. Nó cũng
+  chứng minh các job CI được cấu hình đã chạy trên đúng commit `main` đó.
+- Chỉ khi đẩy một tag ổn định `vX.Y.Z` có phiên bản và tiêu đề changelog khớp nhau thì mới có thể
+  phát hành. Commit gắn tag phải nằm trên nhánh `main` được bảo vệ với CI thành công tại đúng SHA đó.
+  Tài sản phát hành chỉ thêm mới (append-only); nếu trùng tên mà byte không khớp thì báo lỗi chứ không ghi đè.
+- Sau khi tài sản mã nguồn trên GitHub vượt qua bước xác minh byte ẩn danh, một job riêng biệt
+  sẽ kích hoạt workflow ClawHub hiện có với đúng tag và mã nguồn SHA 40 ký tự. `CLAWHUB_QUEUED` nghĩa là lệnh điều phối đã được tiếp nhận, chưa phải đã xuất bản hay quét sạch.
 
-## Release procedure
+## Quy trình phát hành
 
-1. Update `VERSION` and add a dated changelog heading.
-2. Merge through the existing product and ClawHub inventory checks.
-3. Run **Source release** manually on `main` as a nonpublishing dry-run.
-4. Create the reviewed stable tag from that exact green main commit and push it.
-5. Inspect the source-release manifest, anonymous asset verification, and the
-   ClawHub audit separately. Never infer ClawHub success from the dispatch job.
+1. Cập nhật `VERSION` và thêm tiêu đề changelog có ghi ngày.
+2. Merge thông qua các bước kiểm tra sản phẩm và kiểm kê ClawHub hiện có.
+3. Chạy thủ công **Source release** trên `main` dưới dạng chạy thử không phát hành (nonpublishing dry-run).
+4. Tạo tag ổn định đã rà soát từ đúng commit `main` xanh đó và đẩy lên.
+5. Kiểm tra riêng biệt manifest phát hành mã nguồn, kết quả xác minh tài sản ẩn danh và
+   báo cáo kiểm toán ClawHub. Không bao giờ suy diễn ClawHub đã thành công chỉ từ job điều phối.
 
-## Safe reruns and failures
+## Chạy lại an toàn và xử lý lỗi
 
-Rerun the same workflow attempt only after diagnosing the failing channel. An
-already uploaded asset is accepted only when its public bytes match the same
-candidate; no workflow deletes, replaces, or `--clobber`s release assets. A
-GitHub API/auth/network error is a failure, not proof that an asset is absent. A
-ClawHub handoff can be re-dispatched for the same exact tag/source, while its
-existing ownership, rights, version/hash, scan and anonymous-audit gates remain
-authoritative.
+Chỉ chạy lại cùng một lượt workflow sau khi đã chẩn đoán kênh bị lỗi. Một tài sản đã tải lên trước đó chỉ được chấp nhận khi byte công khai của nó khớp với cùng ứng viên; không có workflow nào xóa, thay thế hoặc dùng `--clobber` lên tài sản phát hành. Lỗi API/xác thực/mạng của GitHub là một lần thất bại, không phải bằng chứng cho thấy tài sản không tồn tại. Lệnh bàn giao ClawHub có thể được điều phối lại cho cùng một tag/mã nguồn chính xác, trong khi các cổng kiểm tra hiện có về quyền sở hữu, bản quyền, phiên bản/hash, quét mã và kiểm toán ẩn danh vẫn giữ nguyên hiệu lực quyết định.
 
-The caller currently pins shared source controls to `d098c09a27f8fe58ccf3a13a894ecc3804747b7c`.
-When upgrading controls, change all four references together and pass the
-source-release pin-consistency check before merging. The separate ClawHub writer pin is
-unchanged and remains independently reviewed.
+Lệnh gọi hiện tại ghim bộ kiểm soát mã nguồn dùng chung ở `d098c09a27f8fe58ccf3a13a894ecc3804747b7c`.
+Khi nâng cấp bộ kiểm soát, hãy đổi đồng loạt cả bốn tham chiếu và vượt qua bước kiểm tra tính nhất quán ghim phát hành mã nguồn trước khi merge. Mã ghim trình ghi ClawHub riêng biệt không đổi và vẫn được rà soát độc lập.

@@ -1,58 +1,58 @@
-# 开源 AI 短剧 / 漫剧工具怎么选：9 个项目按使用方式对比（2026）
+# Cách chọn công cụ làm phim ngắn / truyện tranh chuyển động AI mã nguồn mở: So sánh 9 dự án theo cách sử dụng (2026)
 
-选开源 AI 短剧或漫剧工具，先按使用方式分三类。第一类是装进 Claude Code、Codex 等编程 Agent 的 skill 包，第二类是下载就能用的桌面应用，第三类是用 Docker 自己部署的网页工作台。分好类后再核对四件事：它覆盖从剧本到成片的哪几个环节，图片和视频模型从哪里来、要不要自己付费，跨镜头的人物一致靠什么维持，许可证允不允许你的用法。
+Khi chọn công cụ làm phim ngắn hoặc truyện tranh chuyển động (motion comic) AI mã nguồn mở, trước tiên hãy chia theo cách sử dụng thành 3 nhóm. Nhóm thứ nhất là gói skill cài vào các Coding Agent như Claude Code, Codex; nhóm thứ hai là ứng dụng desktop tải về dùng ngay; nhóm thứ ba là bàn làm việc web tự triển khai bằng Docker. Phân loại xong hãy đối chiếu 4 điểm: công cụ phủ được những công đoạn nào từ kịch bản đến thành phẩm; mô hình ảnh và video lấy từ đâu, có phải tự trả phí không; tính nhất quán nhân vật xuyên cảnh dựa vào cơ chế gì; và giấy phép (license) có cho phép mục đích sử dụng của bạn không.
 
-> 利益相关：本文由 Drama Skills 的维护者编写，Drama Skills 也在对比之列。所有项目按同一组标准列出，事实取自各项目自己的仓库与 README，截至 2026-10-30；星标数和最近提交日期会变，引用前请回仓库核对。README 只是项目自述，表中“未说明”表示 README 没有写，不代表没有这项能力。
+> Lưu ý về lợi ích liên quan: Bài viết này do người duy trì Drama Skills biên soạn, và Drama Skills cũng nằm trong bảng so sánh. Mọi dự án được liệt kê theo cùng một bộ tiêu chí; thông tin lấy từ repository và README của từng dự án tính đến ngày 30/10/2026. Số sao (stars) và ngày commit gần nhất sẽ thay đổi, vui lòng kiểm tra lại tại repo trước khi trích dẫn. README chỉ là phần tự giới thiệu của dự án; mục "Không nêu rõ" trong bảng nghĩa là README không viết tới, không đồng nghĩa với việc không có tính năng đó.
 
-## 一、总表
+## I. Bảng tổng hợp
 
-| 项目 | 使用方式 | 许可证 | 星标 / 最近提交 | 覆盖环节 | 模型从哪来 | 跨镜一致性靠什么 |
+| Dự án | Cách sử dụng | Giấy phép | Sao / Commit gần nhất | Công đoạn bao phủ | Mô hình lấy từ đâu | Tính nhất quán xuyên cảnh dựa vào đâu |
 |---|---|---|---|---|---|---|
-| [Toonflow](https://github.com/HBAI-Ltd/Toonflow-app) | 桌面应用（Windows / macOS）和 Android 应用，也可 Docker 部署网页版；无限画布 + 内置 Agent | MIT（v1.0.8 之前为 AGPL-3.0，之后一段为 Apache-2.0 加附加条款） | 19,981 / 2026-10-27 | 剧本、分镜、角色与场景素材、图片、视频；剪辑与配音未说明 | 自配第三方 API，也可接本地 ComfyUI 和 LLM | README 未说明具体机制，可把参考图连到视频节点 |
-| [火宝短剧 huobao-drama](https://github.com/chatfire-AI/huobao-drama) | 网页应用，另有 Electron 桌面版和 Docker | CC BY-NC-SA 4.0（禁止商用） | 16,787 / 2026-10-25 | 小说改剧本、角色/场景/道具出图、分镜、视频、FFmpeg 加字幕并拼整集；配音未说明 | OpenAI 兼容接口、Gemini、火山；视频含 Seedance 2.0、MiniMax H3、Wan 3.0 | 每个资产生成一致性参考图，分镜里写 `@角色名` 自动对应参考图 |
-| [waoowaoo](https://github.com/waooAI/waoowaoo) | 自托管网页应用（Docker：Next.js、MySQL、Redis、Temporal、MinIO），README 标注 Preview | Elastic License 2.0（README 自述为源码可见，非 OSI 开源） | 14,721 / 2026-09-21 | 角色设定图、图片、视频；README 写明本版不含配乐和配音 | 只开放 OpenRouter，需自付费用 | README 未说明人物一致机制，写有参考图、首帧或首尾帧衔接镜头 |
-| [ViMax](https://github.com/HKUDS/ViMax) | 命令行 / 终端界面 + 本地网页 | MIT | 12,807 / 2026-09-30 | 点子/剧本/小说到视频：剧本、角色、分镜、图片、视频、拼装 | OpenAI 兼容 LLM、Nano Banana、Veo，更新日志里加入 GPT Image 2、Seedance 2.0 Fast | AutoCameo 用参考照片保持外观；每个关键帧生成 2 个候选再由视觉模型挑选 |
-| [DramaClaw](https://github.com/dramaclaw/dramaclaw) | 自托管网页应用（Docker）：无限画布 + 分集流水线 + 内置 Agent | Elastic License 2.0（要求界面标注 “Powered by DramaClaw”，不允许做成托管服务） | 6,658 / 2026-10-30 | 剧本、资产、分镜与首帧、图片、视频、配音、音乐、剪辑与字幕导出 | 所有推理走 OpenAI 兼容网关，可用官方网关或自带供应商；本机不跑模型 | 资产库维护跨集固定长相、角色立绘和每集换装造型；用 3D 场景与全景锁定空间（3D 预演标注内测） |
-| [shuohao-skills](https://github.com/eternityspring/shuohao-skills) | 编程 Agent skill 包（7 个），支持 Claude Code、Codex | Apache-2.0 | 5,733 / 2026-10-26 | 改编大纲、人物与美术设定、剧本、站位、分镜、角色参考图；不做视频生成与剪辑 | 写作用 Agent 自己的模型；参考图可走 ComfyUI、GPT Image 2 等 | character-refs 生成角色参考图交给分镜；美术设定写明固定外观特征 |
-| [Drama Skills](https://github.com/zenstory-ai/drama-skills)（我们） | 编程 Agent skill 包（12 个），支持 Claude Code、Codex，附本地创作台 | MIT | 3,560 / 2026-10-30 | 原著分析、对标拆解、分集剧本、视觉设定、分镜、图片/视频提示词、确认后生产（图、视频、配音、音乐）、剪辑成片、审查 | 写作用 Agent 自己的模型；生产阶段可选 Seedance、OpenAI GPT Image、MiniMax H3 视频、MiniMax 语音与音乐，需自付费用 | 把固定穿着写成可原样贴进提示词的造型短语并绑定参考图，由检查脚本自动核对引用 |
-| [LocalMiniDrama](https://github.com/xuanyustudio/LocalMiniDrama) | Windows 桌面应用（Electron），也可从源码以网页方式运行 | MIT | 2,287 / 2026-10-30 | 故事/剧本、角色/场景/道具图、分镜、图片、视频、合成 | 通义、火山（豆包 / Seedance 2.0）、可灵、Vidu、Gemini、OpenAI 兼容等；本地只有 Ollama 且只用于文本 | `@图片N` 多图参考，加尾帧衔接 |
-| [ai-anime-series](https://github.com/10291124jcjc-dotcom/ai-anime-series) | Agent skill + Python 脚本，2026-10-28 新建 | 脚本 MIT，其余 CC BY-NC 4.0 | 220 / 2026-10-28 | 固定角色的单元剧：剧本与镜头表、角色设定图、宫格故事板、视频、拼合集；无配音 | 即梦 / Dreamina（需会员），出图出视频在即梦里手动操作 | 三视图、表情、动作、剪影组成的角色设定图加故事板，编号后一起作为参考 |
+| [Toonflow](https://github.com/HBAI-Ltd/Toonflow-app) | Ứng dụng desktop (Windows / macOS) và Android, cũng có thể triển khai bản web qua Docker; canvas vô hạn + Agent tích hợp | MIT (trước v1.0.8 là AGPL-3.0, sau đó một giai đoạn là Apache-2.0 kèm điều khoản bổ sung) | 19.981 / 27-10-2026 | Kịch bản, storyboard, tư liệu nhân vật & bối cảnh, ảnh, video; dựng phim & lồng tiếng không nêu rõ | Tự cấu hình API bên thứ ba, cũng có thể nối ComfyUI và LLM cục bộ | README không nêu rõ cơ chế cụ thể, có thể nối ảnh tham chiếu vào node video |
+| [火宝短剧 huobao-drama](https://github.com/chatfire-AI/huobao-drama) | Ứng dụng web, có thêm bản desktop Electron và Docker | CC BY-NC-SA 4.0 (cấm thương mại) | 16.787 / 25-10-2026 | Chuyển thể tiểu thuyết thành kịch bản, xuất ảnh nhân vật/bối cảnh/đạo cụ, storyboard, video, FFmpeg chèn phụ đề & ghép trọn tập; lồng tiếng không nêu rõ | API tương thích OpenAI, Gemini, Volcano; video gồm Seedance 2.0, MiniMax H3, Wan 3.0 | Mỗi tài sản tạo ảnh tham chiếu nhất quán, trong storyboard viết `@TênNhânVật` tự động khớp ảnh tham chiếu |
+| [waoowaoo](https://github.com/waooAI/waoowaoo) | Ứng dụng web tự host (Docker: Next.js, MySQL, Redis, Temporal, MinIO), README ghi chú Preview | Elastic License 2.0 (README tự nêu là source-available, không phải mã nguồn mở chuẩn OSI) | 14.721 / 21-09-2026 | Ảnh thiết lập nhân vật, ảnh, video; README ghi rõ bản này không gồm nhạc nền và lồng tiếng | Chỉ mở OpenRouter, cần tự trả phí | README không nêu rõ cơ chế nhất quán nhân vật, có ghi dùng ảnh tham chiếu, khung đầu hoặc nối khung đầu-cuối |
+| [ViMax](https://github.com/HKUDS/ViMax) | Dòng lệnh / giao diện terminal + web cục bộ | MIT | 12.807 / 30-09-2026 | Từ ý tưởng/kịch bản/tiểu thuyết thành video: kịch bản, nhân vật, storyboard, ảnh, video, lắp ghép | LLM tương thích OpenAI, Nano Banana, Veo; changelog có thêm GPT Image 2, Seedance 2.0 Fast | AutoCameo dùng ảnh tham chiếu giữ ngoại hình; mỗi khung khóa tạo 2 phương án rồi mô hình thị giác chọn |
+| [DramaClaw](https://github.com/dramaclaw/dramaclaw) | Ứng dụng web tự host (Docker): canvas vô hạn + pipeline phân tập + Agent tích hợp | Elastic License 2.0 (yêu cầu giao diện ghi "Powered by DramaClaw", không được làm dịch vụ hosted) | 6.658 / 30-10-2026 | Kịch bản, tài sản, storyboard & khung đầu, ảnh, video, lồng tiếng, âm nhạc, dựng phim & xuất phụ đề | Mọi suy luận đi qua gateway tương thích OpenAI, dùng gateway chính thức hoặc tự mang nhà cung cấp; máy cục bộ không chạy mô hình | Thư viện tài sản duy trì diện mạo cố định xuyên tập, ảnh nhân vật và trang phục thay theo tập; dùng bối cảnh 3D & panorama khóa không gian (3D preview gắn nhãn beta nội bộ) |
+| [shuohao-skills](https://github.com/eternityspring/shuohao-skills) | Gói skill cho Coding Agent (7 skill), hỗ trợ Claude Code, Codex | Apache-2.0 | 5.733 / 26-10-2026 | Đề cương chuyển thể, thiết lập nhân vật & mỹ thuật, kịch bản, điều phối vị trí, storyboard, ảnh tham chiếu nhân vật; không tạo video & không dựng phim | Viết dùng mô hình của chính Agent; ảnh tham chiếu có thể chạy qua ComfyUI, GPT Image 2, v.v. | `character-refs` tạo ảnh tham chiếu nhân vật giao cho storyboard; thiết lập mỹ thuật ghi rõ đặc điểm ngoại hình cố định |
+| [Drama Skills](https://github.com/zenstory-ai/drama-skills) (chúng tôi) | Gói skill cho Coding Agent (12 skill), hỗ trợ Claude Code, Codex, kèm bàn làm việc cục bộ | MIT | 3.560 / 30-10-2026 | Phân tích nguyên tác, phân tích đối chiếu, kịch bản phân tập, thiết lập hình ảnh, storyboard, prompt ảnh/video, sản xuất sau xác nhận (ảnh, video, lồng tiếng, nhạc), dựng thành phẩm, kiểm duyệt | Viết dùng mô hình của chính Agent; giai đoạn sản xuất tùy chọn Seedance, OpenAI GPT Image, video MiniMax H3, giọng nói & nhạc MiniMax, cần tự trả phí | Viết trang phục cố định thành cụm từ tạo hình dán nguyên văn vào prompt và gắn ảnh tham chiếu, script kiểm tra tự động đối chiếu tham chiếu |
+| [LocalMiniDrama](https://github.com/xuanyustudio/LocalMiniDrama) | Ứng dụng desktop Windows (Electron), cũng có thể chạy bản web từ mã nguồn | MIT | 2.287 / 30-10-2026 | Truyện/kịch bản, ảnh nhân vật/bối cảnh/đạo cụ, storyboard, ảnh, video, ghép nối | Tongyi, Volcano (Doubao / Seedance 2.0), Kling, Vidu, Gemini, tương thích OpenAI, v.v.; cục bộ chỉ có Ollama và chỉ dùng cho văn bản | Tham chiếu đa ảnh `@图片N`, cộng nối khung hình cuối |
+| [ai-anime-series](https://github.com/10291124jcjc-dotcom/ai-anime-series) | Agent skill + script Python, tạo mới 28-10-2026 | Script dùng MIT, phần còn lại CC BY-NC 4.0 | 220 / 28-10-2026 | Phim nhiều tập nhân vật cố định: kịch bản & bảng cảnh, ảnh thiết lập nhân vật, storyboard dạng lưới, video, ghép tập; không có lồng tiếng | Jimeng / Dreamina (cần gói hội viên), xuất ảnh và video thao tác thủ công trên Jimeng | Ảnh thiết lập nhân vật gồm 3 góc nhìn, biểu cảm, động tác, bóng dáng cộng storyboard, đánh số rồi dùng chung làm tham chiếu |
 
-另有两个本月新建、星标还很少的项目：[ComfyUI-BBAIGC-MiniMax-H3](https://github.com/BBAIGC/ComfyUI-BBAIGC-MiniMax-H3) 是 ComfyUI 节点，README 宣称用本地 MiniMax H3 权重全本地生成，作者设备为 16GB 显存显卡加 64GB 内存，仓库未声明许可证；[fuxing-ai-drama-studio](https://github.com/ian09270927/fuxing-ai-drama-studio) 用自己的角色照片和录音做短剧，含声音克隆和对嘴，模型跑在 Google Colab 上。
+Ngoài ra còn có 2 dự án mới tạo trong tháng này, số sao còn ít: [ComfyUI-BBAIGC-MiniMax-H3](https://github.com/BBAIGC/ComfyUI-BBAIGC-MiniMax-H3) là node ComfyUI, README tuyên bố dùng trọng số MiniMax H3 cục bộ để tạo hoàn toàn tại máy (thiết bị của tác giả là card 16GB VRAM + 64GB RAM, repo chưa khai báo giấy phép); [fuxing-ai-drama-studio](https://github.com/ian09270927/fuxing-ai-drama-studio) dùng ảnh nhân vật và bản ghi âm của chính mình để làm phim ngắn, có nhân bản giọng nói và khớp khẩu hình, mô hình chạy trên Google Colab.
 
-## 二、按你的情况选
+## II. Chọn theo tình huống của bạn
 
-**想要一个打开就能用的应用**。看 Toonflow、LocalMiniDrama 和火宝短剧的桌面版。Toonflow 星标最多，画布式操作，模型来源最灵活；LocalMiniDrama 接入的国内模型最多（通义、豆包、可灵、Vidu）。三者生成图片和视频都要调用云端付费 API，“本地”指的是项目数据存在自己电脑上。火宝桌面版有一个 README 写明的限制：Seedance 引用本地参考图需要公网地址，桌面版会直接报错。
+**Muốn có một ứng dụng mở lên là dùng ngay**. Xem Toonflow, LocalMiniDrama và bản desktop của huobao-drama. Toonflow nhiều sao nhất, thao tác dạng canvas, nguồn mô hình linh hoạt nhất; LocalMiniDrama tích hợp nhiều mô hình nội địa Trung Quốc nhất (Tongyi, Doubao, Kling, Vidu). Cả ba khi tạo ảnh và video đều phải gọi API đám mây trả phí — "cục bộ" nghĩa là dữ liệu dự án lưu trên máy tính của bạn. Bản desktop của huobao-drama có một giới hạn được ghi rõ trong README: Seedance tham chiếu ảnh cục bộ cần địa chỉ public internet, chạy trên bản desktop sẽ báo lỗi ngay.
 
-**团队或工作室自己部署一套网页工作台**。看 DramaClaw、waoowaoo 和火宝短剧的 Docker 版。DramaClaw 覆盖环节最全，从剧本一直到配音、音乐和剪辑；waoowaoo 目前只接 OpenRouter，本版不含配乐和配音。两者都是 Elastic License 2.0，可以自用和二次开发，但不能把软件本身做成托管服务卖给别人。火宝是 CC BY-NC-SA 4.0，商用前要先联系作者。Toonflow 的服务端口没有登录鉴权，README 提醒服务器部署时要用防火墙或带认证的反向代理。
+**Nhóm hoặc studio tự triển khai một bàn làm việc web**. Xem DramaClaw, waoowaoo và bản Docker của huobao-drama. DramaClaw phủ nhiều công đoạn nhất, từ kịch bản đến tận lồng tiếng, âm nhạc và dựng phim; waoowaoo hiện chỉ nối OpenRouter, bản này chưa có nhạc nền và lồng tiếng. Cả hai đều dùng Elastic License 2.0, có thể tự dùng và phát triển tiếp, nhưng không được biến bản thân phần mềm thành dịch vụ hosted bán cho người khác. huobao-drama dùng CC BY-NC-SA 4.0, trước khi thương mại hóa cần liên hệ tác giả. Cổng dịch vụ của Toonflow không có xác thực đăng nhập, README nhắc khi triển khai trên server phải dùng tường lửa hoặc reverse proxy có xác thực.
 
-**已经在用 Claude Code 或 Codex 写东西**。看 Drama Skills、shuohao-skills 和 ai-anime-series。这类工具主体运行在代理对话里，不依赖重型 Web 控制台（Drama Skills 另附以只读结构视图为主的本地创作台），剧本和分镜用 Agent 当前的模型写，产出是文件夹里的 Markdown，便于逐条修改和版本管理。区别在覆盖范围：shuohao-skills 止步于分镜和角色参考图；Drama Skills 往后延伸到确认后生产、剪辑成片和审查；ai-anime-series 专做固定角色的单元剧，生成环节依赖在即梦里手动操作。
+**Đã quen dùng Claude Code hoặc Codex để viết**. Xem Drama Skills, shuohao-skills và ai-anime-series. Nhóm công cụ này chạy chủ yếu trong hội thoại Agent, không phụ thuộc Web console nặng nề (Drama Skills kèm thêm bàn làm việc cục bộ chủ yếu để xem cấu trúc chỉ đọc); kịch bản và storyboard viết bằng mô hình hiện tại của Agent, đầu ra là các file Markdown trong thư mục, rất tiện sửa từng mục và quản lý phiên bản. Điểm khác nằm ở phạm vi bao phủ: shuohao-skills dừng ở storyboard và ảnh tham chiếu nhân vật; Drama Skills đi tiếp tới sản xuất sau khi xác nhận, dựng thành phẩm và kiểm duyệt; ai-anime-series chuyên làm phim theo tập với nhân vật cố định, khâu tạo media dựa vào thao tác thủ công trên Jimeng.
 
-**想研究多智能体视频生成的做法**。看 ViMax。它是研究型框架，README 没有把自己定位成短剧或漫剧工具，但从小说生成视频（Novel2Video）和人物一致（AutoCameo）的实现可以参考。注意每个关键帧生成两个候选，会增加 API 费用。
+**Muốn nghiên cứu cách làm tạo video đa tác tử (multi-agent)**. Xem ViMax. Đây là framework hướng nghiên cứu, README không tự định vị là công cụ làm phim ngắn hay motion comic, nhưng phần chuyển tiểu thuyết thành video (Novel2Video) và giữ nhất quán nhân vật (AutoCameo) rất đáng tham khảo. Lưu ý mỗi khung khóa tạo 2 phương án ứng viên sẽ làm tăng chi phí API.
 
-## 三、选之前再核对三件事
+## III. Kiểm tra lại 3 việc trước khi chọn
 
-1. **许可证**。九个项目里只有 Toonflow、ViMax、Drama Skills、LocalMiniDrama 是 MIT，shuohao-skills 是 Apache-2.0，这五个对商用和二次分发限制最少。DramaClaw 和 waoowaoo 的 Elastic License 2.0 禁止对外提供托管服务；火宝短剧和 ai-anime-series 的非脚本部分是 CC 非商用许可。做商业短剧前，先确认你的用法在许可范围内。生成内容本身的版权和平台规则另算，与工具许可证无关。
-2. **成本在哪里**。这些工具本身免费，钱花在图片、视频和配音模型上。按秒计费的视频模型是大头，重跑一个镜头就多付一次。README 给了参考数字的只有个别项目，例如 Toonflow 一个案例的模型调用总费用约 130 元，Drama Skills 68 秒样片的视频生成约 40 元；各自的模型和镜头数不同，不能直接横比。
-3. **“本地”是哪一层**。能全本地生成视频的只有 ComfyUI 一类方案，需要大显存显卡和几十 GB 模型文件。其余项目说的本地或本机优先，多指剧本、素材和工程文件存在自己电脑上，生成仍然调用云端 API。
+1. **Giấy phép (License)**. Trong 9 dự án chỉ có Toonflow, ViMax, Drama Skills, LocalMiniDrama dùng MIT, và shuohao-skills dùng Apache-2.0 — 5 dự án này ít ràng buộc nhất cho mục đích thương mại và phân phối lại. Elastic License 2.0 của DramaClaw và waoowaoo cấm cung cấp dịch vụ hosted ra bên ngoài; phần không phải script của huobao-drama và ai-anime-series dùng giấy phép CC phi thương mại. Trước khi làm phim ngắn thương mại, hãy xác nhận cách dùng của bạn nằm trong phạm vi giấy phép cho phép. Bản quyền nội dung tạo ra và quy định của nền tảng phát hành tính riêng, không liên quan đến giấy phép công cụ.
+2. **Chi phí nằm ở đâu**. Bản thân các công cụ này miễn phí, tiền tốn ở mô hình ảnh, video và lồng tiếng. Mô hình video tính tiền theo giây là khoản lớn nhất, chạy lại một cảnh là trả thêm một lần tiền. Chỉ một vài dự án đưa ra con số tham khảo trong README, ví dụ một case của Toonflow tốn tổng cộng khoảng 130 RMB tiền gọi mô hình, còn video mẫu 68 giây của Drama Skills tốn khoảng 40 RMB tiền tạo video; mô hình và số cảnh của mỗi bên khác nhau nên không thể so sánh ngang trực tiếp.
+3. **"Cục bộ" (Local) là ở tầng nào**. Chỉ có các phương án kiểu ComfyUI mới tạo video hoàn toàn cục bộ được, đòi hỏi card đồ họa VRAM lớn và vài chục GB file mô hình. Các dự án còn lại khi nói "cục bộ" hoặc "local-first" phần lớn chỉ việc kịch bản, tư liệu và file dự án lưu trên máy tính của bạn, còn khâu tạo media vẫn gọi API đám mây.
 
-## 常见问题
+## Câu hỏi thường gặp
 
-**做 AI 漫剧需要显卡吗？**
+**Làm motion comic AI có cần card đồ họa (GPU) không?**
 
-用上表大多数项目都不需要，图片和视频由云端模型生成。只有在本机跑开源视频模型（例如 ComfyUI 加本地权重）才需要大显存显卡。
+Dùng đa số các dự án trong bảng trên đều không cần, ảnh và video do mô hình đám mây tạo. Chỉ khi chạy mô hình video mã nguồn mở ngay trên máy (ví dụ ComfyUI kèm trọng số cục bộ) mới cần card đồ họa VRAM lớn.
 
-**开源工具和即梦这类在线平台怎么取舍？**
+**Chọn thế nào giữa công cụ mã nguồn mở và nền tảng online như Jimeng?**
 
-在线平台开箱即用，模型和计费由平台决定，作品和素材存在服务方。开源工具能换模型、改流程，把剧本、分镜和素材留在自己手里，代价是要自己配 API、部署环境，并且自己承担模型费用。
+Nền tảng online mở lên là dùng ngay, mô hình và cách tính phí do nền tảng quyết định, tác phẩm và tư liệu nằm trên server của nhà cung cấp. Công cụ mã nguồn mở cho phép đổi mô hình, sửa quy trình, giữ kịch bản, storyboard và tư liệu trong tay mình, đánh đổi là phải tự cấu hình API, dựng môi trường và tự chịu chi phí mô hình.
 
-**人物在不同镜头里长得不一样，换工具能解决吗？**
+**Nhân vật ở các cảnh khác nhau trông không giống nhau, đổi công cụ có giải quyết được không?**
 
-工具只能把参考图和造型描述更稳定地带进每一次生成，最终一致程度还取决于视频模型本身。更可靠的做法是先定好角色设定图和一段固定的造型描述，在设定图、首帧与未锁图的提示词里统一沿用，详见[跨镜头角色一致性](character-consistency-across-shots.md)。
+Công cụ chỉ giúp đưa ảnh tham chiếu và mô tả tạo hình vào mỗi lần tạo ổn định hơn, mức độ đồng nhất cuối cùng vẫn phụ thuộc vào bản thân mô hình video. Cách làm đáng tin cậy hơn là chốt trước ảnh thiết lập nhân vật và một đoạn mô tả tạo hình cố định, dùng thống nhất trong ảnh thiết lập, khung hình đầu và các prompt chưa khóa ảnh — xem chi tiết tại [Tính nhất quán nhân vật xuyên cảnh](character-consistency-across-shots.md).
 
-## 相关
+## Liên quan
 
-- Drama Skills 的完整流程：[漫剧创作全流程指引](comic-drama-workflow.md)
-- 分镜怎么写：[短剧分镜脚本模板](short-drama-storyboard-script-template.md)
-- 视频提示词：[Seedance 提示词怎么写](seedance-prompt-writing.md)
-- 仓库地址：<https://github.com/zenstory-ai/drama-skills>
+- Quy trình đầy đủ của Drama Skills: [Hướng dẫn toàn bộ quy trình sáng tác truyện tranh chuyển động](comic-drama-workflow.md)
+- Cách viết storyboard: [Mẫu kịch bản storyboard phim ngắn](short-drama-storyboard-script-template.md)
+- Prompt video: [Cách viết prompt Seedance](seedance-prompt-writing.md)
+- Địa chỉ repo: <https://github.com/zenstory-ai/drama-skills>

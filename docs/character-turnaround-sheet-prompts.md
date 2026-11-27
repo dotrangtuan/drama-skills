@@ -1,162 +1,162 @@
-# 角色三视图提示词怎么写（附模板与 6 个范例）
+# Cách viết prompt bảng 3 góc nhìn nhân vật (kèm mẫu và 6 ví dụ)
 
-角色三视图提示词先写明后续镜头要靠这张参考图稳住什么，再写换衣服也不变的外观特征、唯一一套当前造型，以及正面、侧面、背面各靠哪个特征认人。光线按要对比的内容选，背景只求不干扰认人，并写明画面内无视图标签、箭头和图注。
+Prompt bảng 3 góc nhìn (turnaround sheet) nhân vật cần viết rõ trước các cảnh sau sẽ dựa vào ảnh tham chiếu này để giữ ổn định điều gì, sau đó mới viết các đặc điểm ngoại hình không đổi kể cả khi thay quần áo, duy nhất một bộ trang phục hiện tại, và từng góc chính diện, nghiêng, sau lưng dựa vào đặc điểm nào để nhận diện nhân vật. Ánh sáng chọn theo phần cần đối chiếu, phông nền chỉ cần không gây nhiễu việc nhận diện nhân vật, và ghi rõ trong ảnh không có nhãn góc nhìn, mũi tên hay chú thích ảnh.
 
-## 角色三视图提示词模板（可复制）
+## Mẫu prompt bảng 3 góc nhìn nhân vật (có thể sao chép)
 
-人物外观和造型由创作者在视觉设定里先定好；视图、光线、背景和排除项按这张图的用途来选，项目或创作者另定了版式时，按项目约定走。人物外观还没想准时，先把备选特征定具体，别靠空泛词句凑数。
+Ngoại hình và tạo hình nhân vật do người sáng tác chốt trước trong thiết lập hình ảnh; góc nhìn, ánh sáng, phông nền và mục loại trừ được chọn theo công dụng của tấm ảnh này; nếu dự án hoặc người sáng tác có quy ước bố cục riêng thì theo quy ước đó. Khi ngoại hình nhân vật chưa nghĩ kỹ, hãy chốt cụ thể các đặc điểm dự kiến trước, đừng dùng câu chữ sáo rỗng cho có.
 
-| 字段 | 写什么 | 依据 |
+| Trường | Viết gì | Căn cứ |
 |---|---|---|
-| 用途 | 后续镜头要靠这张图保持什么：认脸认体态、认这套衣服、认某个状态或某个局部细节 | 后续镜头的复用需要 |
-| 外观特征 | 少量换装后仍成立、看得见、彼此不重复的特征，如脸型轮廓、头身比例、局部胎记或痣、一组颜色或材质关系 | 视觉设定（已确认） |
-| 当前造型 | 从头到脚只写一套，先写剪裁、层次、领口袖口、材质和主次色，再写整体气质 | 视觉设定（已确认） |
-| 视图 | 按用途挑最少够用的视图；多视图并排时保持同一时刻、同一造型 | 按用途选，项目有固定版式时按项目约定走 |
-| 侧背认人特征 | 侧面和背面各靠哪个外观特征认人 | 从已确认的外观特征里挑，逐个视图核对 |
-| 光线 | 让要对比的结构看得清的光 | 按要对比的内容选 |
-| 背景 | 不抢主体、不干扰认人的纯色或简洁背景 | 按用途选，创作者可改 |
-| 保持与排除 | 这张图最容易多画出来或跑偏走样的东西 | 这张图的走样风险 |
+| Công dụng (用途) | Các cảnh sau dựa vào ảnh này để giữ gì: nhận mặt nhận dáng, nhận bộ quần áo này, nhận một trạng thái hay một chi tiết cục bộ nào đó | Nhu cầu tái sử dụng ở các cảnh sau |
+| Đặc điểm ngoại hình (外观特征) | Một ít đặc điểm vẫn đúng khi thay đồ, nhìn thấy được, không trùng lặp nhau, như dáng mặt, tỷ lệ đầu-thân, vết bớt/nốt ruồi cục bộ, một nhóm quan hệ màu sắc hoặc chất liệu | Thiết lập hình ảnh (đã xác nhận) |
+| Tạo hình hiện tại (当前造型) | Từ đầu đến chân chỉ viết một bộ: viết đường cắt, lớp áo, cổ áo tay áo, chất liệu và màu chính/phụ trước, rồi mới viết khí chất tổng thể | Thiết lập hình ảnh (đã xác nhận) |
+| Góc nhìn (视图) | Chọn số góc nhìn tối thiểu đủ dùng theo công dụng; khi xếp nhiều góc cạnh nhau phải giữ cùng một thời điểm, cùng một tạo hình | Chọn theo công dụng, nếu dự án có bố cục cố định thì theo quy ước dự án |
+| Đặc điểm nhận diện góc nghiêng & sau lưng | Góc nghiêng và sau lưng mỗi góc dựa vào đặc điểm ngoại hình nào để nhận ra người | Chọn từ các đặc điểm ngoại hình đã xác nhận, đối chiếu từng góc |
+| Ánh sáng (光线) | Nguồn sáng giúp nhìn rõ cấu trúc cần đối chiếu | Chọn theo nội dung cần đối chiếu |
+| Phông nền (背景) | Phông trơn hoặc đơn giản không tranh giành chủ thể, không gây nhiễu việc nhận diện | Chọn theo công dụng, người sáng tác có thể đổi |
+| Giữ & Loại trừ (保持与排除) | Những thứ tấm ảnh này dễ vẽ thừa hoặc bị lệch/biến dạng nhất | Rủi ro sai lệch của tấm ảnh này |
 
-### 可复制的三视图提示词骨架
+### Bộ khung prompt bảng 3 góc nhìn có thể sao chép
 
-1. 【项目风格标签】人物设定参考图，用于后续镜头认出〔角色名〕和〔这套造型／这个状态／某个部位〕。
-2. 外观特征：〔换衣服也不变的可见特征：脸型、发际、体型、永久痕迹、长期配饰〕。
-3. 当前造型：〔从头到脚只写一套：发型整理方式、上衣、下装、鞋、配饰及其佩戴位置〕。
-4. 视图：同一时刻、同一造型的〔正面／左或右侧面／背面〕全身视图并排，等高，自然站立，表情〔平静／克制〕；侧面选辨识特征所在的那一侧。
-5. 侧面与背面：〔哪几个特征在侧面、背面也要看得见，例如扎起头发后露出的后颈胎记、肩背轮廓〕。
-6. 光线：〔五官位置用均匀正面光；骨骼体积用侧光；布料纹理用大面积柔光；剪影用轮廓光〕。
-7. 背景：〔不干扰认人的纯色或简洁背景〕。
-8. 版面：画面内无视图标签、无引线箭头、无尺寸标注、无图注。
-9. 保持与排除：〔这张图最可能多画出来的东西，如第二套衣服、手持道具、新伤、通用美颜套话〕；不出现可读文字。
+1. 【Nhãn phong cách dự án】Ảnh tham chiếu thiết lập nhân vật, dùng cho các cảnh sau nhận ra 〔Tên nhân vật〕 và 〔bộ tạo hình này / trạng thái này / bộ phận nào đó〕.
+2. Đặc điểm ngoại hình: 〔Các đặc điểm nhìn thấy được không đổi dù thay đồ: dáng mặt, đường chân tóc, vóc dáng, dấu vết vĩnh viễn, phụ kiện đeo lâu dài〕.
+3. Tạo hình hiện tại: 〔Từ đầu đến chân chỉ viết một bộ: kiểu chải/buộc tóc, áo, quần/váy, giày, phụ kiện và vị trí đeo〕.
+4. Góc nhìn: Các góc toàn thân 〔chính diện / nghiêng trái hoặc phải / sau lưng〕 ở cùng một thời điểm, cùng một tạo hình đặt cạnh nhau, bằng chiều cao, đứng tự nhiên, biểu cảm 〔bình tĩnh / tiết chế〕; góc nghiêng chọn bên có đặc điểm nhận diện.
+5. Góc nghiêng và sau lưng: 〔Những đặc điểm nào ở góc nghiêng và sau lưng cũng phải nhìn thấy, ví dụ vết bớt sau gáy lộ ra khi buộc tóc, đường nét vai lưng〕.
+6. Ánh sáng: 〔Vị trí ngũ quan dùng ánh sáng chính diện đều; khối xương dùng ánh sáng nghiêng; vân vải dùng ánh sáng dịu diện rộng; bóng dáng (silhouette) dùng ánh sáng viền〕.
+7. Phông nền: 〔Phông trơn hoặc đơn giản không gây nhiễu việc nhận diện〕.
+8. Bố cục trang: Trong ảnh không có nhãn góc nhìn, không có mũi tên dẫn chú, không có số đo kích thước, không có chú thích ảnh.
+9. Giữ và loại trừ: 〔Những thứ tấm ảnh này dễ vẽ thừa nhất, như bộ quần áo thứ hai, đạo cụ cầm tay, vết thương mới, từ sáo rỗng làm đẹp chung chung〕; không xuất hiện chữ đọc được.
 
-填完删掉空项、括号和“外观特征：”“视图：”这类字段名，读起来像一段能直接交给画师的工作说明。多角色时每个角色单独写一条，只有身形对比图才把几个人放进同一张；角色名与视觉设定里的登记名一致。风格标签按项目统一前置，例如【真人风格，写实风格】或【国漫风，二次元画风】，设计描述本身不带风格词。
+Điền xong thì xóa các mục trống, dấu ngoặc và các tên trường như "Đặc điểm ngoại hình:", "Góc nhìn:", đọc lên như một đoạn mô tả công việc giao thẳng cho họa sĩ. Khi có nhiều nhân vật thì mỗi nhân vật viết riêng một dòng, chỉ ảnh so sánh vóc dáng mới đặt nhiều người vào cùng một tấm; tên nhân vật thống nhất với tên đăng ký trong thiết lập hình ảnh. Nhãn phong cách đặt thống nhất ở đầu theo dự án, ví dụ `【Phong cách người thật, tả thực】` hoặc `【Phong cách anime Trung, nét vẽ 2D】`, bản thân phần mô tả thiết kế không chèn từ phong cách.
 
-## 6 个角色三视图提示词范例
+## 6 ví dụ prompt bảng 3 góc nhìn nhân vật
 
-六个范例用同一部江边轮渡题材的[漫剧](https://zenstory.ai/zh/glossary/manju)：售票员苗秋禾二十出头，船老大宋满仓六十岁出头，两人的外观特征和造型已在视觉设定里确认。
+Cả 6 ví dụ dùng chung một bộ [truyện tranh chuyển động (manju)](https://zenstory.ai/zh/glossary/manju) đề tài bến phà ven sông: nhân viên bán vé Miêu Thu Hòa ngoài 20 tuổi, ông lái đò Tống Mãn Thương ngoài 60 tuổi; đặc điểm ngoại hình và tạo hình của cả hai đã được xác nhận trong thiết lập hình ảnh.
 
-### 范例 1：全身三视图（基础人物设定图）
+### Ví dụ 1: Bảng 3 góc nhìn toàn thân (ảnh thiết lập nhân vật cơ bản)
 
-> 【国漫风，二次元画风】人物设定参考图，用于后续镜头认出苗秋禾和她的售票造型。二十出头的女性，圆脸，下巴短，眉距略宽，左耳垂一颗小黑痣，肩窄，上背微圆。齐肩黑直发在脑后扎低马尾，露出后颈右侧一块指甲盖大小的浅褐胎记；藏青立领短外套拉链拉到胸口，内搭浅灰圆领针织衫，右小臂套一只橙色布袖套，深灰直筒裤，黑色平底帆布鞋。同一时刻、同一造型的正面、左侧面、背面全身视图并排，三者等高，自然站立，双手垂在身侧，表情平静。均匀柔和的正面光。浅米色纯色背景。画面内无视图标签、无引线箭头、无尺寸标注、无图注。不加首饰，不拿票夹或任何道具，不出现可读文字。
+> 【Phong cách anime Trung, nét vẽ 2D】Ảnh tham chiếu thiết lập nhân vật, dùng cho các cảnh sau nhận ra Miêu Thu Hòa và tạo hình bán vé của cô. Nữ ngoài 20 tuổi, mặt tròn, cằm ngắn, khoảng cách hai lông mày hơi rộng, dái tai trái có một nốt ruồi đen nhỏ, vai hẹp, lưng trên hơi khom tròn. Tóc đen thẳng dài ngang vai buộc đuôi ngựa thấp sau gáy, lộ vết bớt nâu nhạt cỡ móng tay ở bên phải sau gáy; khoác áo jacket ngắn cổ đứng màu xanh navy kéo khóa tới ngực, bên trong mặc áo len cổ tròn xám nhạt, cẳng tay phải đeo một ống tay áo vải màu cam, quần ống đứng xám đậm, giày vải đế bệt màu đen. Các góc toàn thân chính diện, nghiêng trái, sau lưng ở cùng một thời điểm và cùng tạo hình đặt cạnh nhau, cả ba bằng chiều cao, đứng tự nhiên, hai tay buông dọc thân, biểu cảm bình tĩnh. Ánh sáng chính diện dịu đều. Phông nền trơn màu be nhạt. Trong ảnh không có nhãn góc nhìn, không mũi tên dẫn chú, không ghi chú kích thước, không chú thích ảnh. Không thêm trang sức, không cầm kẹp vé hay bất kỳ đạo cụ nào, không xuất hiện chữ đọc được.
 
-全身三视图靠体态和轮廓认人：背面看上背弧度、马尾和后颈胎记，侧面看上背弧度和马尾；耳垂痣留给范例 2。袖套写明“右小臂”，三个视图就不会各戴各的。
+Bảng 3 góc nhìn toàn thân dựa vào dáng người và đường nét để nhận diện: nhìn sau lưng thấy độ cong lưng trên, đuôi ngựa và vết bớt sau gáy; nhìn nghiêng thấy độ cong lưng trên và đuôi ngựa; nốt ruồi ở dái tai để dành cho Ví dụ 2. Ống tay áo ghi rõ "cẳng tay phải" thì cả 3 góc sẽ không bị đeo lẫn bên.
 
-### 范例 2：头肩面部识别板
+### Ví dụ 2: Bảng nhận diện khuôn mặt đầu-vai
 
-> 【国漫风，二次元画风】苗秋禾头肩面部识别参考图：圆脸，下巴短，眉距略宽，左耳垂一颗小黑痣，齐肩黑直发扎低马尾，发际线完整露出。正面头肩与左侧面头肩两个视图（露出左耳垂）并排等高，表情平静。均匀的正面平光，浅米色背景。画面内无视图标签、无引线箭头、无图注。只画到领口，不表现服装全貌。
+> 【Phong cách anime Trung, nét vẽ 2D】Ảnh tham chiếu nhận diện khuôn mặt đầu-vai của Miêu Thu Hòa: mặt tròn, cằm ngắn, khoảng cách hai lông mày hơi rộng, dái tai trái có một nốt ruồi đen nhỏ, tóc đen thẳng dài ngang vai buộc đuôi ngựa thấp, lộ rõ đường chân tóc. Hai góc đầu-vai chính diện và nghiêng trái (lộ dái tai trái) đặt cạnh nhau bằng chiều cao, biểu cảm bình tĩnh. Ánh sáng phẳng chính diện đều, phông nền màu be nhạt. Trong ảnh không có nhãn góc nhìn, không mũi tên dẫn chú, không chú thích ảnh. Chỉ vẽ đến cổ áo, không thể hiện toàn bộ trang phục.
 
-平光让五官位置好对比，代价是脸部立体感变平；服装交给范例 1。
+Ánh sáng phẳng giúp dễ đối chiếu vị trí ngũ quan, đánh đổi là độ nổi khối khuôn mặt bị phẳng hơn; phần trang phục giao cho Ví dụ 1.
 
-### 范例 3：服装造型板（正面加背面）
+### Ví dụ 3: Bảng tạo hình trang phục (chính diện + sau lưng)
 
-> 【国漫风，二次元画风】宋满仓船上工作装参考图，用于核对衣服层次和挂件位置。六十岁出头的男性，个子矮，腿短，腰身粗，肩膀宽厚，方下巴，花白寸头。他穿褪色的深蓝帆布马甲，敞着怀，里面是洗白的军绿长袖衫，袖口卷到小臂中段，腰后右侧别一条旧白毛巾，黑色胶鞋，裤脚塞进鞋口。正面与背面全身视图并排等高，头身比例按他本人的矮壮体型，双臂自然下垂。大面积柔光，看清帆布磨白的纹理和毛巾的垂挂位置。浅灰背景。画面内无视图标签、无引线箭头、无图注。马甲上没有文字或标志。
+> 【Phong cách anime Trung, nét vẽ 2D】Ảnh tham chiếu trang phục làm việc trên tàu của Tống Mãn Thương, dùng để đối chiếu lớp áo và vị trí đồ cài. Nam ngoài 60 tuổi, dáng thấp, chân ngắn, eo to, vai rộng dày, cằm vuông, đầu húi cua muối tiêu. Ông mặc áo gile vải bạt xanh đậm bạc màu để phanh ngực, bên trong là áo dài tay xanh quân đội bạc màu xắn tay lên giữa cẳng tay, bên phải sau thắt lưng cài một chiếc khăn trắng cũ, giày cao su đen, ống quần nhét vào cổ giày. Hai góc toàn thân chính diện và sau lưng đặt cạnh nhau bằng chiều cao, tỷ lệ đầu-thân theo đúng vóc dáng thấp đậm của ông, hai tay buông tự nhiên. Ánh sáng dịu diện rộng, nhìn rõ vân vải bạt sờn bạc và vị trí rủ xuống của chiếc khăn. Phông nền xám nhạt. Trong ảnh không có nhãn góc nhìn, không mũi tên dẫn chú, không chú thích ảnh. Trên áo gile không có chữ hoặc logo.
 
-毛巾别在腰后，正面看不到，所以补背面；服装层次靠正背两面已够核对，侧面省掉。
+Khăn cài sau thắt lưng nên chính diện không thấy, vì vậy phải bổ sung mặt sau; lớp trang phục chỉ cần chính diện và sau lưng là đủ đối chiếu nên lược bỏ góc nghiêng.
 
-### 范例 4：状态板（同一造型加包扎）
+### Ví dụ 4: Bảng trạng thái (cùng tạo hình + băng bó)
 
-> 【国漫风，二次元画风】苗秋禾状态参考图，沿用她的售票造型：圆脸、耳垂痣、低马尾、右小臂袖套和整套衣服保持不变，只在右手掌缠一圈白纱布，结打在虎口一侧，四根手指露出。正面全身一个视图，右手自然抬到腰前，让包扎可见，表情平静。均匀柔光，浅米色背景。不加血迹或其他伤口，不换衣服，不出现可读文字。
+> 【Phong cách anime Trung, nét vẽ 2D】Ảnh tham chiếu trạng thái của Miêu Thu Hòa, giữ nguyên tạo hình bán vé của cô: mặt tròn, nốt ruồi dái tai, đuôi ngựa thấp, ống tay áo cẳng tay phải và toàn bộ quần áo giữ nguyên, chỉ quấn thêm một vòng băng gạc trắng quanh lòng bàn tay phải, nút thắt buộc ở phía hổ khẩu, lộ bốn ngón tay. Một góc chính diện toàn thân, tay phải giơ tự nhiên ngang trước eo để nhìn rõ chỗ băng bó, biểu cảm bình tĩnh. Ánh sáng dịu đều, phông nền màu be nhạt. Không thêm vết máu hay vết thương khác, không thay quần áo, không xuất hiện chữ đọc được.
 
-受伤起因和持续集数（第 6 集缆绳擦伤，持续到第 8 集）记在条目说明里，提示词正文只写画面变化和保持项。
+Nguyên nhân bị thương và số tập kéo dài (bị dây cáp cọ xước ở tập 6, kéo dài đến tập 8) ghi trong phần mô tả mục thiết lập; nội dung prompt chỉ viết phần thay đổi trên hình ảnh và phần giữ nguyên.
 
-### 范例 5：不合模板身材的角色（全身三视图）
+### Ví dụ 5: Nhân vật có vóc dáng không theo khuôn mẫu (3 góc nhìn toàn thân)
 
-> 【国漫风，二次元画风】人物设定参考图，用于后续镜头认出宋满仓本人。六十岁出头的男性，个子矮，腿短，腰身粗，肩膀宽厚，方下巴，花白寸头，右手小指缺了末节。他穿船上工作装：深蓝帆布马甲敞穿，军绿长袖衫卷袖，腰后右侧别一条旧白毛巾，黑色胶鞋。同一时刻、同一造型的正面、右侧面、背面全身视图并排等高，头身比例按他本人的矮壮体型，不拉长腿部，双臂自然下垂。高位斜侧光，让方下巴、肩背厚度和腰腹体积在侧面清楚可比。浅灰背景。画面内无视图标签、无引线箭头、无尺寸标注、无图注。
+> 【Phong cách anime Trung, nét vẽ 2D】Ảnh tham chiếu thiết lập nhân vật, dùng cho các cảnh sau nhận ra chính Tống Mãn Thương. Nam ngoài 60 tuổi, dáng thấp, chân ngắn, eo to, vai rộng dày, cằm vuông, đầu húi cua muối tiêu, ngón út tay phải khuyết đốt cuối. Ông mặc đồ làm việc trên tàu: áo gile vải bạt xanh đậm mặc phanh, áo dài tay xanh quân đội xắn tay, bên phải sau thắt lưng cài một chiếc khăn trắng cũ, giày cao su đen. Các góc toàn thân chính diện, nghiêng phải, sau lưng ở cùng thời điểm và cùng tạo hình đặt cạnh nhau, bằng chiều cao, tỷ lệ đầu-thân theo đúng vóc dáng thấp đậm của ông, không kéo dài chân, hai tay buông tự nhiên. Ánh sáng nghiêng chếch từ trên cao để cằm vuông, độ dày vai lưng và khối bụng eo dễ đối chiếu ở góc nghiêng. Phông nền xám nhạt. Trong ảnh không có nhãn góc nhìn, không mũi tên dẫn chú, không ghi chú kích thước, không chú thích ảnh.
 
-矮壮是他的辨识特征，直接写进视图句，免得通用美颜词里的“修长”把他拉高；侧光让肩背和腰腹体积更好对比。
+Thấp đậm là đặc điểm nhận diện của ông, viết thẳng vào câu mô tả góc nhìn để tránh bị các từ làm đẹp chung chung như "thon dài" kéo cao lên; ánh sáng nghiêng giúp dễ so sánh độ dày vai lưng và vòng eo.
 
-### 范例 6：剪影对比板（漫剧远景用）
+### Ví dụ 6: Bảng đối chiếu bóng dáng (dùng cho cảnh toàn/viễn cảnh trong motion comic)
 
-> 【国漫风，二次元画风】剪影对比参考图，用于远景和逆光镜头分清苗秋禾与宋满仓。两人并排，宋满仓比苗秋禾矮约半个头，各一个右侧面全身视图：苗秋禾窄肩，上背微圆，脑后低马尾在轮廓上形成一个小凸起；宋满仓矮而宽，肩背厚，寸头轮廓平，腰后毛巾在轮廓外垂出一角。深色纯色背景，轮廓光勾出外形与发型剪影。画面内无标签、无箭头、无图注。
+> 【Phong cách anime Trung, nét vẽ 2D】Ảnh tham chiếu đối chiếu bóng dáng (silhouette), dùng để phân biệt Miêu Thu Hòa và Tống Mãn Thương trong cảnh toàn và cảnh ngược sáng. Hai người đứng cạnh nhau, Tống Mãn Thương thấp hơn Miêu Thu Hòa khoảng nửa cái đầu, mỗi người một góc toàn thân nghiêng phải: Miêu Thu Hòa vai hẹp, lưng trên hơi khom tròn, đuôi ngựa thấp sau gáy tạo thành một chỗ nhô nhỏ trên đường viền; Tống Mãn Thương thấp và bề ngang rộng, vai lưng dày, đường viền đầu húi cua phẳng, khăn sau thắt lưng thò ra một góc ngoài đường viền. Phông nền trơn màu tối, ánh sáng viền phác họa rõ hình dáng ngoài và bóng dáng kiểu tóc. Trong ảnh không có nhãn, không mũi tên, không chú thích ảnh.
 
-轮廓光会把脸压进暗部，所以这张只做远景剪影对比，认脸仍靠范例 1 和 2。
+Ánh sáng viền sẽ dìm khuôn mặt vào vùng tối, nên tấm này chỉ dùng để đối chiếu bóng dáng ở cảnh xa; việc nhận mặt vẫn dựa vào Ví dụ 1 và 2.
 
-## 三视图提示词为什么先写用途
+## Tại sao prompt bảng 3 góc nhìn phải viết "Công dụng" trước
 
-用途决定后面每个字段怎么取舍：近景认脸做头肩面部板，全身调度里认衣服做全身板并补上必要的背面，跨镜头复用的伤势或特殊状态单独做状态板。背景和视图数量不属于人物自身设定，按用途挑。
+Công dụng quyết định cách chọn lọc từng trường phía sau: cảnh cận nhận mặt thì làm bảng đầu-vai, cảnh toàn điều phối diễn xuất nhận quần áo thì làm bảng toàn thân kèm mặt sau cần thiết, vết thương hoặc trạng thái đặc biệt tái sử dụng xuyên cảnh thì làm riêng bảng trạng thái. Phông nền và số lượng góc nhìn không thuộc thiết lập bản thân nhân vật, mà chọn theo công dụng.
 
-人物设定图要让后面的镜头认出同一个人此刻的这一套造型。一张基础设定图只画同一个人、同一套穿戴合拍的衣服，几套换装、几种情绪不挤进同一张；要对比两个角色的高矮胖瘦，另做对比板（见范例 6）；一次抬手、一个眼神属于单镜表演，交给分镜和[视频提示词](https://zenstory.ai/zh/drama-skills/seedance-prompts)。
+Ảnh thiết lập nhân vật nhằm giúp các cảnh sau nhận ra cùng một người trong đúng bộ tạo hình lúc này. Một ảnh thiết lập cơ bản chỉ vẽ một người, một bộ trang phục ăn khớp nhau, không nhồi nhiều bộ đồ hay nhiều sắc thái cảm xúc vào cùng một ảnh; muốn so sánh cao thấp béo gầy của hai nhân vật thì làm riêng bảng đối chiếu (xem Ví dụ 6); một lần giơ tay hay một ánh mắt thuộc diễn xuất từng cảnh đơn lẻ, giao cho storyboard và [prompt video](https://zenstory.ai/zh/drama-skills/seedance-prompts).
 
-## 三视图侧面和背面靠什么认人
+## Góc nghiêng và sau lưng của bảng 3 góc nhìn dựa vào đâu để nhận diện
 
-正面看得到整张脸，侧面只剩侧脸，背面看不到脸。逐个视图问一遍：观众凭什么认出这个人？
+Chính diện thấy cả khuôn mặt, góc nghiêng chỉ còn góc mặt nghiêng, sau lưng không thấy mặt. Hãy tự hỏi từng góc một: khán giả dựa vào đâu để nhận ra người này?
 
-- 正面：脸型、五官相对位置、正面可见的配饰。
-- 侧面：面部侧轮廓、上背弧度和站姿重心、发型剪影；痣或胎记只在它所在的那一侧看得见，要写明画左侧面还是右侧面。
-- 背面：发际形状和发型剪影、肩背宽窄与重心、后颈的永久痕迹。
+- Chính diện: dáng mặt, vị trí tương đối của ngũ quan, phụ kiện nhìn thấy từ phía trước.
+- Góc nghiêng: đường nét mặt nghiêng, độ cong lưng trên và trọng tâm dáng đứng, bóng dáng kiểu tóc; nốt ruồi hoặc vết bớt chỉ thấy ở bên có nó, nên phải ghi rõ vẽ nghiêng trái hay nghiêng phải.
+- Sau lưng: hình dạng chân tóc và bóng dáng kiểu tóc, độ rộng hẹp vai lưng và trọng tâm dáng đứng, dấu vết vĩnh viễn sau gáy.
 
-辨识特征得在对应视图里看得见。眉距、瞳色、唇形这类只在正脸看得清的细节撑不起侧面和背面；按这张图的实际用途，检查侧面和背面有没有能认出人的特征，不把“每面至少凑够一个”当成死指标。全身视图主要靠体态和轮廓认人，面部小标记留给近景和头肩板。
+Đặc điểm nhận diện phải nhìn thấy được trong góc tương ứng. Những chi tiết chỉ thấy rõ ở mặt chính diện như khoảng cách lông mày, màu mắt, dáng môi không gánh nổi góc nghiêng và sau lưng; hãy kiểm tra theo công dụng thực tế của tấm ảnh xem góc nghiêng và sau lưng có đặc điểm nhận diện được không, chứ đừng ép thành chỉ tiêu cứng "mỗi mặt ít nhất phải nhét đủ một thứ". Góc toàn thân chủ yếu dựa vào vóc dáng và đường nét để nhận diện, các dấu hiệu nhỏ trên mặt để dành cho cảnh cận và bảng đầu-vai.
 
-多视图并排常见的毛病是变脸、换衣服、配饰换边，比如右臂的袖套到了背面跑到左臂；把佩戴位置和相对大小写进几个视图共用的造型句里就能稳住。跨镜头的一致性做法见 [AI 短剧角色一致性](https://zenstory.ai/zh/drama-skills/character-consistency)。
+Lỗi thường gặp khi xếp nhiều góc cạnh nhau là biến mặt, đổi quần áo, đổi bên phụ kiện — ví dụ ống tay áo bên tay phải sang góc sau lưng lại nhảy sang tay trái; chỉ cần viết rõ vị trí đeo và kích thước tương đối vào câu mô tả tạo hình dùng chung cho các góc là giữ ổn định được. Cách giữ nhất quán xuyên cảnh xem thêm tại [Tính nhất quán nhân vật trong phim ngắn AI](https://zenstory.ai/zh/drama-skills/character-consistency).
 
-漫剧如果主要靠剪影认人，外观特征不换，只换画法：发际形状落到发型剪影的缺口上，体态落到肩背重心上。找不到可靠画法时先回到视觉设定调整特征，别临时换成另一张脸。
+Trong truyện tranh chuyển động nếu chủ yếu dựa vào bóng dáng (silhouette) để nhận người thì không đổi đặc điểm ngoại hình, chỉ đổi cách thể hiện: hình dạng chân tóc chuyển thành vết khuyết trên bóng tóc, vóc dáng chuyển thành trọng tâm vai lưng. Nếu không tìm được cách vẽ ổn định thì quay lại thiết lập hình ảnh để chỉnh đặc điểm, đừng tùy tiện đổi sang một gương mặt khác.
 
-## 三视图提示词要不要写“正面”“侧面”标签？
+## Có nên viết nhãn "Chính diện", "Góc nghiêng" lên bảng 3 góc nhìn không?
 
-标签不要画进图里。这张图之后要当参考图喂给模型，图上的字很容易被带进后面的镜头，提示词里再加“不要文字”也清不掉，只能先裁切、涂抹遮盖或换参考图。多视图并排时直接写“画面内无视图标签、无引线箭头、无尺寸标注、无图注”，再写清画几个视图、怎么并排、是否等高。
+Không được vẽ nhãn chữ lên ảnh. Tấm ảnh này sau đó sẽ đưa vào làm ảnh tham chiếu cho mô hình; chữ trên ảnh rất dễ bị lọt vào các cảnh quay phía sau, dù trong prompt có thêm "không chữ" cũng không xóa sạch được, chỉ còn cách cắt xén, bôi che hoặc đổi ảnh tham chiếu. Khi xếp nhiều góc cạnh nhau hãy viết thẳng "Trong ảnh không có nhãn góc nhìn, không mũi tên dẫn chú, không số đo kích thước, không chú thích ảnh", rồi ghi rõ vẽ mấy góc, xếp cạnh nhau thế nào, có bằng chiều cao không.
 
-## 三视图用什么光：按要比较的东西选
+## Bảng 3 góc nhìn dùng ánh sáng gì: chọn theo thứ cần đối chiếu
 
-每种光让一类结构看得清，同时压掉另一类，所以先问这张图要对比什么。
+Mỗi loại ánh sáng làm rõ một nhóm cấu trúc đồng thời làm mờ đi nhóm khác, nên trước hết phải hỏi tấm ảnh này dùng để đối chiếu cái gì.
 
-| 要对比什么 | 选什么光 | 代价 |
+| Cần đối chiếu gì | Chọn ánh sáng gì | Đánh đổi |
 |---|---|---|
-| 五官相对位置、妆面、服色和图案 | 均匀正面光 | 颧骨、鼻梁、下颌的立体感变平 |
-| 骨骼体积和轮廓起伏 | 侧光或高位斜侧光 | 暗侧细节丢失，左右不对称被放大 |
-| 布料纹理、肤质 | 大面积柔光 | 轮廓边缘变软 |
-| 磨损、金属反光、工艺痕迹 | 小面积硬光 | 明暗过渡变硬，表面瑕疵被放大 |
-| 发型剪影、服装廓形 | 轮廓光或逆光边缘光 | 面部信息被压掉，不能单独当基础认人图 |
+| Vị trí tương đối ngũ quan, lớp trang điểm, màu sắc & họa tiết trang phục | Ánh sáng chính diện đều | Độ nổi khối của gò má, sống mũi, hàm bị phẳng đi |
+| Khối xương và độ nhấp nhô đường nét | Ánh sáng nghiêng hoặc nghiêng chếch từ trên cao | Mất chi tiết phía tối, sự bất đối xứng trái phải bị phóng đại |
+| Vân vải, chất da | Ánh sáng dịu diện rộng | Đường viền mép bị mềm đi |
+| Vết sờn mòn, phản quang kim loại, dấu vết gia công | Ánh sáng gắt diện nhỏ | Chuyển tiếp sáng tối gắt, khuyết tật bề mặt bị phóng đại |
+| Bóng dáng kiểu tóc, phom dáng trang phục | Ánh sáng viền hoặc ánh sáng viền ngược sáng | Thông tin khuôn mặt bị dìm tối, không thể dùng riêng làm ảnh nhận mặt cơ bản |
 
-顶光让眼窝、鼻下、颌下的纵向结构更好对比，代价是暗区里的面部细节和服装层次会丢；底光颠倒日常明暗，做认人参考图时不用。状态板可以用场景里的实际光源，光线方向要和已定好的场景一致。
+Ánh sáng từ đỉnh đầu giúp dễ đối chiếu cấu trúc dọc ở hốc mắt, dưới mũi, dưới hàm, nhưng cái giá phải trả là chi tiết khuôn mặt và lớp trang phục trong vùng tối bị mất; ánh sáng từ dưới hắt lên làm đảo ngược sáng tối thông thường nên không dùng làm ảnh tham chiếu nhận diện. Bảng trạng thái có thể dùng nguồn sáng thực tế trong bối cảnh, hướng sáng phải thống nhất với bối cảnh đã chốt.
 
-光型只按要对比的内容挑，“女角色一律柔光、男角色一律侧光”这类按性别、年龄、贫富或题材套用的刻板默认套路，先删掉。强戏剧阴影若遮住脸或服装结构，就不适合直接当基础认人参考图。
+Loại ánh sáng chỉ chọn theo nội dung cần đối chiếu; hãy xóa ngay các thói quen rập khuôn theo giới tính, tuổi tác, giàu nghèo hay thể loại như "nữ luôn dùng sáng dịu, nam luôn dùng sáng nghiêng". Nếu bóng đổ kịch tính quá mạnh che khuất mặt hoặc cấu trúc quần áo thì không thích hợp dùng trực tiếp làm ảnh tham chiếu nhận diện cơ bản.
 
-## 三视图提示词里的九头身等模板词为什么会改掉角色
+## Tại sao các từ khuôn mẫu như "tỷ lệ 9 đầu" lại làm biến dạng nhân vật
 
-人物设定模板如果给每个角色都塞上“九头身、修长双腿、完美五官”这类通用美颜词，撞上已定外观不同的角色就会走样——人物设定优先，套话让位。宋满仓矮壮腿短，挂上“九头身”就成了另一个人；要是每张设定图都带同一串词，生图和视频模型还会把它误当成全剧统一画风。本来就身材修长的角色，也要靠他自己的体态特征把修长写具体。
+Nếu mẫu thiết lập nhân vật nhét cho mọi nhân vật những từ làm đẹp chung chung như "tỷ lệ 9 đầu, đôi chân thon dài, ngũ quan hoàn mỹ", thì khi đụng phải nhân vật có ngoại hình đã chốt khác biệt sẽ bị biến dạng ngay — thiết lập nhân vật phải ưu tiên hàng đầu, câu sáo rỗng phải nhường chỗ. Tống Mãn Thương thấp đậm chân ngắn mà gắn "tỷ lệ 9 đầu" vào là biến thành người khác ngay; và nếu tấm thiết lập nào cũng mang cùng một chuỗi từ đó, mô hình tạo ảnh/video còn hiểu nhầm đó là phong cách chung của cả phim. Ngay cả nhân vật vốn có dáng người thon dài cũng phải tả cụ thể sự thon dài dựa trên đặc điểm vóc dáng riêng của chính họ.
 
-排查办法：把一批角色的提示词摆在一起，找出逐字重复、又和角色本身无关的套话。能对应到角色视觉设定的留下，对应不上的删掉，或改写成这个角色真实的外观特征。
+Cách rà soát: đặt prompt của một loạt nhân vật cạnh nhau, tìm những câu sáo rỗng lặp lại từng chữ mà không liên quan đến bản thân nhân vật. Cái nào khớp với thiết lập hình ảnh của nhân vật thì giữ lại, cái nào không khớp thì xóa hoặc viết lại thành đặc điểm ngoại hình thật của nhân vật đó.
 
-“网红脸、顶级美女、8K、杰作”同理，既挤占提示词重心，又给不出具体的画面细节。审美词要么落到构图、材质或光线方向这类看得见的选择上，要么直接删掉。
+Các từ như "gương mặt hotgirl, mỹ nữ hàng đầu, 8K, kiệt tác" cũng tương tự: vừa chiếm chỗ trọng tâm prompt vừa không đưa ra được chi tiết hình ảnh cụ thể. Từ thẩm mỹ hoặc phải quy về lựa chọn nhìn thấy được như bố cục, chất liệu, hướng sáng, hoặc xóa thẳng.
 
-## 三视图提示词常见错误与改法
+## Lỗi thường gặp ở prompt bảng 3 góc nhìn và cách sửa
 
-- 一张图里出现两套衣服、两种发长或干湿并存：一张图只定一套造型，其他造型拆成独立条目。
-- 手持道具和当下表情写进了人物固定外观设定里：道具需要跨镜反复识别时才单独建图，单镜表情交给分镜；基础认人图常用平静表情，表情测试图可按用途画出几个神态，但不把不同剧情时刻的动作拼进同一个站姿里。
-- 表单字段直接贴进正文，比如“角色：船老大／年龄：60”：改写成连贯的自然描述。
-- 生成结果跑偏走样后原样重发同一段描述：先看是五官体态、构图、多余文字还是服装状态出了问题，再改对应的那一句。
+- Một tấm ảnh có hai bộ quần áo, hai độ dài tóc hoặc vừa khô vừa ướt: mỗi tấm chỉ chốt một tạo hình, tạo hình khác tách thành mục riêng.
+- Nhét đạo cụ cầm tay và biểu cảm nhất thời vào thiết lập ngoại hình cố định: đạo cụ chỉ lập ảnh riêng khi cần nhận diện lặp lại xuyên cảnh, biểu cảm từng cảnh giao cho storyboard; ảnh nhận diện cơ bản thường dùng biểu cảm bình tĩnh, ảnh thử biểu cảm có thể vẽ vài thần thái theo công dụng nhưng không ghép hành động của các thời điểm cốt truyện khác nhau vào cùng một dáng đứng.
+- Dán thẳng tên trường biểu mẫu vào nội dung, ví dụ "Nhân vật: Ông lái đò / Tuổi: 60": viết lại thành đoạn mô tả tự nhiên liền mạch.
+- Kết quả tạo ra bị lệch rồi gửi lại y nguyên đoạn mô tả cũ: hãy xem vấn đề nằm ở ngũ quan vóc dáng, bố cục, chữ thừa hay trạng thái trang phục, rồi sửa đúng câu tương ứng.
 
-发出前用这张清单过一遍：
+Trước khi gửi đi, rà qua bảng kiểm này:
 
-- [ ] 第一句写了用途和角色名
-- [ ] 外观特征在换衣服后仍然成立
-- [ ] 整张图只有一套造型
-- [ ] 每个视图都有看得见的认人特征
-- [ ] 光线对应要对比的内容
-- [ ] 写了画面内无标签、箭头、尺寸标注和图注
-- [ ] 没有与人物设定冲突的通用美颜套话
+- [ ] Câu đầu tiên đã ghi rõ công dụng và tên nhân vật
+- [ ] Đặc điểm ngoại hình vẫn đúng sau khi thay quần áo
+- [ ] Cả tấm ảnh chỉ có một bộ tạo hình
+- [ ] Mỗi góc nhìn đều có đặc điểm nhận diện nhìn thấy được
+- [ ] Ánh sáng tương ứng với nội dung cần đối chiếu
+- [ ] Đã ghi rõ trong ảnh không có nhãn, mũi tên, số đo kích thước và chú thích ảnh
+- [ ] Không có từ làm đẹp chung chung sáo rỗng xung đột với thiết lập nhân vật
 
-## 用 Drama Skills 怎么做
+## Làm thế nào với Drama Skills
 
-装好本仓库的 skill 后（对应 [short-drama-image-prompts](../skills/short-drama-image-prompts/SKILL.md)）：在 Claude Code 或 Antigravity 里说：“用 /short-drama-image-prompts 为 EP001 已确定的人物写三视图提示词”（Codex 里写作 `$short-drama-image-prompts`）。它会把带 `IMG-...` 编号的可复制提示词存进 `剧集/<EP>/图片提示词.md`，本身不直接出图；需要调用接口生成图片时转用 `short-drama-produce`，看过任务预览并明确确认后才会执行。
+Sau khi cài skill của repo này (tương ứng [short-drama-image-prompts](../skills/short-drama-image-prompts/SKILL.md)): trong Claude Code hoặc Antigravity hãy nói: "Dùng `/short-drama-image-prompts` viết prompt bảng 3 góc nhìn cho các nhân vật đã chốt của EP001" (trong Codex viết là `$short-drama-image-prompts`). Nó sẽ lưu các prompt có thể sao chép kèm mã `IMG-...` vào `剧集/<EP>/图片提示词.md`, bản thân skill không trực tiếp xuất ảnh; khi cần gọi API để tạo ảnh hãy chuyển sang `short-drama-produce`, và chỉ thực thi sau khi bạn xem bản xem trước tác vụ và xác nhận rõ ràng.
 
-## 常见问题
+## Câu hỏi thường gặp
 
-**三视图一定要白底吗？**
+**Bảng 3 góc nhìn có bắt buộc phải nền trắng không?**
 
-不用。Drama Skills 把白底三视图当作一种可选版式；浅灰、浅米等纯色或带环境的背景都可以，只要不干扰认人，也不把某场戏一次性的环境光和陈设写进人物固定外观设定里。
+Không. Drama Skills coi bảng 3 góc nhìn nền trắng là một kiểu bố cục tùy chọn; nền trơn màu xám nhạt, be nhạt hoặc nền có bối cảnh đều được, miễn là không gây nhiễu việc nhận diện và không đưa ánh sáng môi trường hay đồ đạc chỉ dùng một lần của một cảnh nào đó vào thiết lập ngoại hình cố định của nhân vật.
 
-**三视图提示词用中文还是英文写？**
+**Prompt bảng 3 góc nhìn viết bằng tiếng Trung hay tiếng Anh?**
 
-跟随项目设定。Drama Skills 的可复制提示词按项目配置 `short-drama.json` 里的提示词语言输出；没有 `short-drama.json` 时按已有提示词或项目文档语种推断，未指定时可用用户当前语言，同一批任务里保持同一种语言。
+Theo thiết lập của dự án. Prompt có thể sao chép của Drama Skills xuất theo ngôn ngữ prompt trong cấu hình `short-drama.json` của dự án; khi chưa có `short-drama.json` thì suy luận theo ngôn ngữ của các prompt hoặc tài liệu dự án hiện có, nếu chưa chỉ định thì dùng ngôn ngữ hiện tại của người dùng, và giữ thống nhất một ngôn ngữ trong cùng một lô tác vụ.
 
-**角色受伤或换衣服要重做三视图吗？**
+**Nhân vật bị thương hoặc thay quần áo có phải làm lại bảng 3 góc nhìn không?**
 
-基础三视图不用重做。换装或伤势会跨镜头出现、影响认人时，先在视觉设定里登记成新的造型或状态条目，再补写造型板（新衣服）或状态板（只写变化项和保持项）；只在单个镜头里出现的，直接写进那一镜的分镜。
+Không cần làm lại bảng 3 góc nhìn cơ bản. Khi việc thay đồ hoặc vết thương xuất hiện xuyên nhiều cảnh và ảnh hưởng đến việc nhận diện, trước tiên đăng ký thành mục tạo hình hoặc trạng thái mới trong thiết lập hình ảnh, rồi viết thêm bảng tạo hình (quần áo mới) hoặc bảng trạng thái (chỉ viết phần thay đổi và phần giữ nguyên); nếu chỉ xuất hiện trong một cảnh duy nhất thì viết thẳng vào storyboard của cảnh đó.
 
-## 相关
+## Liên quan
 
-- 站点原文（含更多示例与相关指南）：<https://zenstory.ai/zh/drama-skills/character-turnaround-prompt>
-- [参考板用途、单一造型与布光指南](../skills/short-drama-image-prompts/references/sheet-prompt-guide.md)
-- [换装造型板、状态板与局部改图](../skills/short-drama-image-prompts/references/variants-and-edits.md)
-- 仓库地址：<https://github.com/zenstory-ai/drama-skills>
+- Bài viết gốc trên website (kèm thêm ví dụ và hướng dẫn liên quan): <https://zenstory.ai/zh/drama-skills/character-turnaround-prompt>
+- [Hướng dẫn công dụng bảng tham chiếu, tạo hình đơn nhất và ánh sáng](../skills/short-drama-image-prompts/references/sheet-prompt-guide.md)
+- [Bảng thay trang phục, bảng trạng thái và chỉnh sửa cục bộ](../skills/short-drama-image-prompts/references/variants-and-edits.md)
+- Địa chỉ repo: <https://github.com/zenstory-ai/drama-skills>

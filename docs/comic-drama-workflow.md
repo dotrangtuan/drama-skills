@@ -1,164 +1,164 @@
-# 漫剧创作全流程指引
+# Hướng dẫn toàn bộ quy trình sáng tác truyện tranh chuyển động
 
-核心创作按需维护五份 Markdown 文档，分别记录剧本、视觉设定、分镜和提示词；进入剪辑合成或需要全集体检时，再补写对应的剪辑单或审查报告。
+Quá trình sáng tác cốt lõi duy trì 5 tài liệu Markdown theo nhu cầu để ghi nhận lần lượt kịch bản, thiết lập hình ảnh, storyboard và prompt; khi bước vào dựng ghép hoặc cần kiểm tra toàn tập thì viết bổ sung danh sách dựng hoặc báo cáo kiểm duyệt tương ứng.
 
-## 一眼看懂
+## Nhìn một lần là hiểu
 
 ```text
-点子 / 原著 / 现成剧本
+Ý tưởng / Nguyên tác / Kịch bản có sẵn
         │
-        ├─ 原著分析、对标拆解、故事开发（都可选）
+        ├─ Phân tích nguyên tác, phân tích đối chiếu, phát triển câu chuyện (đều tùy chọn)
         ▼
-      剧本.md
+      剧本.md (Kịch bản)
         ▼
-    视觉设定.md
+    视觉设定.md (Thiết lập hình ảnh)
       ├──────────────┐
       ▼              ▼
-图片提示词.md       分镜.md
-                      ▼
-                 视频提示词.md（动态漫剧）
+图片提示词.md       分镜.md (Storyboard)
+(Prompt ảnh)          ▼
+                 视频提示词.md (Prompt video - Motion comic động)
                       │
-                      └─ 静态漫剧：首帧画面切换 + 配音，可跳过
+                      └─ Motion comic tĩnh: chuyển khung hình đầu + lồng tiếng, có thể bỏ qua
       └──────────────┬──────────────┘
                      ▼
-              预览 → 明确确认 → 生产
+              Xem trước → Xác nhận rõ ràng → Sản xuất
                      ▼
-        剪辑单.md → 渲染导出成片（视频段 / 首帧静帧 + 配音）
+        剪辑单.md → Render xuất thành phẩm (đoạn video / ảnh tĩnh khung đầu + lồng tiếng)
 ```
 
-五份核心创作文档默认存放在 `剧集/<EP>/` 目录下：
+Năm tài liệu sáng tác cốt lõi mặc định được lưu trong thư mục `剧集/<EP>/`:
 
-1. `剧本.md`
-2. `视觉设定.md`
-3. `分镜.md`
-4. `图片提示词.md`
-5. `视频提示词.md`
+1. `剧本.md` (Kịch bản)
+2. `视觉设定.md` (Thiết lập hình ảnh)
+3. `分镜.md` (Storyboard)
+4. `图片提示词.md` (Prompt ảnh)
+5. `视频提示词.md` (Prompt video)
 
-每次只按当前要做的环节创建对应文档，不会预先建一堆空文件。拆分场次、设定条目和镜头时，Agent 会自动分批写完一整集，中途不需要你反复回复“继续”，也不会往项目目录里塞多余的 JSON 索引、覆盖表、审核表或交接摘要。
+Mỗi lần chỉ tạo tài liệu tương ứng với công đoạn đang làm, không tạo sẵn hàng loạt file trống. Khi tách phân cảnh, mục thiết lập và cảnh quay, Agent sẽ tự động chia lô viết trọn một tập, giữa chừng không cần bạn lặp lại "tiếp tục", và cũng không nhồi thêm các file JSON index, bảng bao phủ, bảng duyệt hay tóm tắt bàn giao thừa thãi vào thư mục dự án.
 
-> 下文示例统一使用宿主中立的技能名（如 `short-drama-write`）；实际调用时按所用 Agent 宿主加上对应前缀即可（Claude Code 与 Antigravity 写作 `/short-drama-write`，Codex 写作 `$short-drama-write`，其他支持 Agent Skill 规范的环境直接用技能名或自然语言触发）。
+> Các ví dụ dưới đây thống nhất dùng tên skill trung lập với nền tảng (như `short-drama-write`); khi gọi thực tế chỉ cần thêm tiền tố tương ứng với Agent đang dùng (Claude Code và Antigravity viết là `/short-drama-write`, Codex viết là `$short-drama-write`, các môi trường hỗ trợ chuẩn Agent Skill khác gọi thẳng tên skill hoặc kích hoạt bằng ngôn ngữ tự nhiên).
 
-## 0. 原著分析、对标拆解与故事开发（可选）
+## 0. Phân tích nguyên tác, phân tích đối chiếu & phát triển câu chuyện (tùy chọn)
 
-手头是长篇原著、需要先评估怎么改才用 `short-drama-novel-analyze`；需要梳理全剧核心看点、原著必保设定表或分集大纲时才用 `short-drama-develop`。如果手头已经有单集点子、故事梗概或现成剧本，直接从写剧本开始即可，不必为了凑齐流程回头补这两步。
+Chỉ dùng `short-drama-novel-analyze` khi trong tay có nguyên tác dài kỳ cần đánh giá trước cách chuyển thể; chỉ dùng `short-drama-develop` khi cần hệ thống hóa điểm hút chính toàn phim, bảng thiết lập bắt buộc giữ lại từ nguyên tác hoặc đề cương phân tập. Nếu đã có ý tưởng một tập, tóm tắt truyện hoặc kịch bản sẵn thì bắt đầu thẳng từ viết kịch bản, không cần quay lại làm bù hai bước này cho đủ quy trình.
 
-手上有想学的标杆剧时，先用 `short-drama-breakdown` 把客观节奏数据量出来（单集时长、平均镜长、有声占比、首集多长、集尾怎么留钩），再交给故事开发环节定本剧的节奏参考标准：
+Khi có bộ phim chuẩn muốn học hỏi, hãy dùng `short-drama-breakdown` đo ra các số liệu nhịp độ khách quan trước (thời lượng một tập, thời lượng trung bình mỗi cảnh, tỷ lệ có tiếng, tập đầu dài bao nhiêu, cuối tập giữ hook thế nào), rồi chuyển sang bước phát triển câu chuyện để chốt chuẩn nhịp độ cho phim của mình:
 
 ```text
-用 short-drama-breakdown 拆一下 输入/对标/ 里的 9 部标杆漫剧，看我该学什么
+Dùng short-drama-breakdown phân tích 9 bộ motion comic chuẩn trong 输入/对标/ xem tôi nên học gì
 ```
 
-参考原片和台词转写只放在本地 `输入/对标/` 目录里；本地私有的 `项目开发/对标拆解.md` 可记下参考剧名供创作者自己核查，但不能照抄原片台词，移交到原创剧本、提示词和公开材料时更绝不带入原片的剧名、角色名、原句台词或独有桥段。如果手里有自有或已获授权的参考视频，也可以直接用 `short-drama-breakdown` 把视频反推成标准《剧本.md》（按需继续还原全套五份文档）。写完剧本或分镜、剪出成片后，还可以再用它按同一套指标测一遍自己的稿子或成片，看看节奏差距补上了没有。
+Phim gốc tham chiếu và bản chép lời thoại chỉ để trong thư mục cục bộ `输入/对标/`; file nội bộ `项目开发/对标拆解.md` có thể ghi tên phim tham chiếu để người sáng tác tự đối chiếu, nhưng tuyệt đối không được chép lời thoại gốc, và khi chuyển sang kịch bản gốc, prompt hay tài liệu công khai thì càng không được mang tên phim gốc, tên nhân vật, câu thoại nguyên văn hay tình tiết độc quyền sang. Nếu có video tham chiếu tự sở hữu hoặc đã được cấp phép, bạn cũng có thể dùng `short-drama-breakdown` để dịch ngược thẳng video thành `《剧本.md》` chuẩn (và khôi phục tiếp đủ bộ 5 tài liệu nếu cần). Sau khi viết xong kịch bản, storyboard hoặc dựng xong thành phẩm, vẫn có thể dùng lại nó đo bản nháp hoặc thành phẩm của mình theo cùng bộ chỉ số để xem đã bù đắp được khoảng cách nhịp độ chưa.
 
-## 1. 初始化（按需）
+## 1. Khởi tạo (theo nhu cầu)
 
-需要统一配置项目语言、画幅比例、单集目标时长或生成模型时：
+Khi cần cấu hình thống nhất ngôn ngữ dự án, tỷ lệ khung hình, thời lượng mục tiêu mỗi tập hoặc mô hình tạo media:
 
 ```text
-用 short-drama 初始化一个都市逆袭竖屏漫剧项目，9:16
+Dùng short-drama khởi tạo một dự án motion comic dọc thể loại đô thị nghịch tập, 9:16
 ```
 
-初始化只定项目配置，不直接写故事。制作形态（动态或静态漫剧）与视觉定调（Lookdev）按需选用，不做视觉定调也能直接写提示词和拆分镜。
+Khởi tạo chỉ chốt cấu hình dự án, không viết thẳng câu chuyện. Hình thái sản xuất (motion comic động hay tĩnh) và định tông hình ảnh (Lookdev) chọn dùng theo nhu cầu; không làm Lookdev vẫn viết prompt và chia storyboard bình thường.
 
-## 2. 写 `剧本.md`
+## 2. Viết `剧本.md` (Kịch bản)
 
 ```text
-用 short-drama-write 写完 EP001：外卖员在高档餐厅被经理羞辱，亮出集团董事身份
+Dùng short-drama-write viết xong EP001: anh giao hàng bị quản lý sỉ nhục ở nhà hàng sang trọng, liền lộ thân phận chủ tịch hội đồng quản trị tập đoàn
 ```
 
-写一整集时一次成稿：先理顺前因后果与戏剧冲突，再把场头、动作、对白、画外音和关键音效写进唯一的 `剧本.md`，不另外拆分场卡、节拍表或台词录音表。剧本每一场都要让信息差、人物地位、关系、情绪或处境发生看得见的变化，方便直接拍成画面。
+Khi viết trọn một tập sẽ hoàn thành một mạch: làm thông suốt nhân quả và xung đột kịch trước, rồi viết tiêu đề cảnh, hành động, đối thoại, thoại ngoài hình (OS) và hiệu ứng âm thanh then chốt vào duy nhất file `剧本.md`, không tách riêng thẻ cảnh, bảng nhịp hay bảng thu âm thoại. Mỗi cảnh trong kịch bản đều phải tạo ra sự thay đổi nhìn thấy được về chênh lệch thông tin, địa vị nhân vật, quan hệ, cảm xúc hoặc tình thế để tiện quay/dựng thành hình ảnh.
 
-## 3. 写 `视觉设定.md`
+## 3. Viết `视觉设定.md` (Thiết lập hình ảnh)
 
 ```text
-用 short-drama-assets 从 EP001 拆完人物、造型、地点、道具和本集状态
+Dùng short-drama-assets tách xong nhân vật, tạo hình, địa điểm, đạo cụ và trạng thái tập này từ EP001
 ```
 
-重点记录跨镜头需要保持一致的外观设定。先分清是不是同一个人、同一个地方或同一件东西，再决定直接复用、新建条目还是记作换装/状态变化：换衣服、受伤、天气时段变化、门窗开合或手持状态改变记为同一条目的新造型或新状态；单镜里的临时站姿、眼神和走位留给分镜，不写进视觉设定，也不额外建出场流水账。需要跨镜锁死的外观细节，加上「连戏锁」和可直接贴进提示词的「锁定词」。
+Trọng tâm là ghi lại các thiết lập ngoại hình cần giữ nhất quán xuyên suốt các cảnh. Trước hết phân biệt xem có phải cùng một người, cùng một nơi hay cùng một món đồ không, rồi mới quyết định tái sử dụng trực tiếp, tạo mục mới hay ghi thành thay trang phục/thay đổi trạng thái: thay quần áo, bị thương, đổi thời tiết/thời điểm trong ngày, đóng/mở cửa sổ hay thay đổi trạng thái cầm nắm được ghi là tạo hình mới hoặc trạng thái mới của cùng một mục; tư thế đứng, ánh mắt và di chuyển nhất thời trong một cảnh đơn lẻ để lại cho storyboard, không viết vào thiết lập hình ảnh và cũng không lập thêm sổ theo dõi xuất hiện thừa thãi. Các chi tiết ngoại hình cần khóa cứng xuyên cảnh sẽ được gắn "khóa liên cảnh" (连戏锁) và "từ khóa cố định" (锁定词) có thể dán thẳng vào prompt.
 
-## 4. 写 `图片提示词.md`
+## 4. Viết `图片提示词.md` (Prompt ảnh)
 
 ```text
-用 short-drama-image-prompts 为 EP001 的角色、地点和关键道具写可直接复制的图片提示词
+Dùng short-drama-image-prompts viết prompt ảnh có thể sao chép ngay cho nhân vật, địa điểm và đạo cụ then chốt của EP001
 ```
 
-每条写清用途、固定外观特征、当前造型或状态、构图视角、光线材质和画面排除项，再给出一段可直接复制的提示词正文。图片提示词和分镜互不卡进度：只要 `视觉设定.md` 定好了，这两个环节可以同步推进。
+Mỗi mục ghi rõ công dụng, đặc điểm ngoại hình cố định, tạo hình hoặc trạng thái hiện tại, góc nhìn bố cục, ánh sáng chất liệu và các mục loại trừ trên hình ảnh, sau đó đưa ra một đoạn nội dung prompt sao chép dùng ngay. Prompt ảnh và storyboard không chặn tiến độ của nhau: hễ `视觉设定.md` đã chốt xong thì hai khâu này có thể chạy song song.
 
-## 5. 写 `分镜.md`
+## 5. Viết `分镜.md` (Storyboard)
 
 ```text
-用 short-drama-storyboard 完成 EP001 的正式分镜和每镜首帧提示词
+Dùng short-drama-storyboard hoàn thành storyboard chính thức và prompt khung hình đầu từng cảnh cho EP001
 ```
 
-先核对剧本每段内容由哪几个镜头拍出来，再逐镜写清镜头目的、来源场次、景别与机位、时长、场景空间与出场设定、「起点 → 动作 → 终点」以及对白音效安排，并在同一镜下写出「首帧提示词」（需要锁收尾画面时再补「尾帧提示词」）。只有重头戏确实存在几种各有千秋的拍法时，才会列出多套调度方案供挑选，普通场次直接出分镜成稿。
+Trước tiên đối chiếu xem mỗi đoạn nội dung trong kịch bản được quay bằng những cảnh nào, rồi viết từng cảnh rõ ràng: mục đích cảnh quay, phân cảnh nguồn, cỡ cảnh & góc máy, thời lượng, không gian bối cảnh & thiết lập xuất hiện, "Điểm đầu → Hành động → Điểm cuối", sắp xếp đối thoại/âm thanh, và viết ngay dưới cảnh đó "Prompt khung hình đầu" (bổ sung "Prompt khung hình cuối" khi cần khóa hình ảnh kết thúc). Chỉ những cảnh đinh thực sự có nhiều phương án quay mỗi kiểu hay một vẻ mới liệt kê nhiều phương án điều phối để chọn; các cảnh thông thường xuất thẳng bản storyboard hoàn chỉnh.
 
-首帧提示词定稿后，再对照画面补齐关联字段：必写的「出场设定」列出这一格画面里需要认出外貌、造型状态或空间布局的人物、场景和道具；选填的「图片提示词项」在关联设定图时填对应的 `IMG-...` 编号（未关联可省略或写 `无`）；「输入参考图」在走文生视频时可简写 `无`（兼容 `无（文生视频）`），挂图时用 `REF-...` 绑定项目里已有的真实图片，或用 `PLAN-...` 记下准备在外部生图/生视频工具里手动挂载的参考图，每张图都从十种固定用途中注明 `用途`（`外貌`、`主体`、`造型状态`、`空间布局`、`构图`、`尺度`、`效果`、`起始帧`、`结束帧`、`风格`）。
+Sau khi chốt prompt khung hình đầu, đối chiếu với khung hình để điền đủ các trường liên kết: trường bắt buộc "Thiết lập xuất hiện" (出场设定) liệt kê các nhân vật, bối cảnh và đạo cụ cần nhận diện ngoại hình, trạng thái tạo hình hoặc bố cục không gian trong khung hình này; trường tùy chọn "Mục prompt ảnh" (图片提示词项) điền mã `IMG-...` tương ứng khi có liên kết ảnh thiết lập (nếu không liên kết có thể bỏ qua hoặc ghi `无`); trường "Ảnh tham chiếu đầu vào" (输入参考图) có thể ghi gọn `无` (tương thích `无（文生视频）`) nếu đi theo hướng text-to-video, còn khi gắn ảnh thì dùng `REF-...` để liên kết ảnh thật đã có trong dự án, hoặc dùng `PLAN-...` để ghi lại ảnh tham chiếu dự kiến tự gắn thủ công trong công cụ tạo ảnh/video bên ngoài — mỗi ảnh đều phải ghi rõ `用途` (Công dụng) theo 10 công dụng cố định (`外貌`, `主体`, `造型状态`, `空间布局`, `构图`, `尺度`, `效果`, `起始帧`, `结束帧`, `风格`).
 
-## 6. 写 `视频提示词.md`
+## 6. Viết `视频提示词.md` (Prompt video)
 
 ```text
-用 short-drama-video-prompts 把 EP001 的分镜逐镜写成可直接复制的视频提示词
+Dùng short-drama-video-prompts viết storyboard từng cảnh của EP001 thành prompt video có thể sao chép ngay
 ```
 
-每条从本镜起始画面出发，把分镜里的「起点 → 动作 → 终点」写成具体的动态过程：动作起因、肢体接触、落点位置、人物反应、运镜轨迹、声音节点和清楚的收尾画面。真实参考图已经交代清楚的静态长相可适当精简；已绑定「起始帧」，或挂了对应设定的「主体」「造型状态」参考图时，免贴静态 `LOCK-...` 锁定词（没挂这类参考图的文生或图生视频提示词仍原样保留锁定词）。动作收在本镜终点内，不抢拍下一镜；需要紧接上一段视频续拍时，按目标模型接口挂上一段实际生成的视频或截取的尾帧图。同场相邻短镜需要合并在一次视频生成里完成时，可在保留逐镜 `MOTION-...` 的基础上，于文末增补 `GROUP-...` 多镜合生分组；需要跨镜头铺配乐时，可在同一份文档里单列配乐章节（歌词只用创作者提供或确认过的文本）。如果做的是“首帧画面切换 + 配音”的静态漫剧，这一步直接跳过，拿着分镜首帧和图片提示词去预览出图，再按第 8 步合成成片即可。
+Mỗi mục xuất phát từ khung hình mở đầu của cảnh đó, viết "Điểm đầu → Hành động → Điểm cuối" trong storyboard thành quá trình chuyển động cụ thể: nguyên nhân động tác, tiếp xúc cơ thể, vị trí dừng, phản ứng nhân vật, quỹ đạo chuyển máy, điểm âm thanh và khung hình kết thúc rõ ràng. Diện mạo tĩnh đã được ảnh tham chiếu thật thể hiện rõ có thể rút gọn bớt; khi đã gắn "khung hình đầu" (起始帧) hoặc gắn ảnh tham chiếu "chủ thể" (主体) / "trạng thái tạo hình" (造型状态) của thiết lập tương ứng thì miễn dán từ khóa cố định tĩnh `LOCK-...` (các prompt text-to-video hoặc image-to-video chưa gắn nhóm ảnh tham chiếu này vẫn giữ nguyên văn từ khóa cố định). Hành động thu gọn trong điểm kết thúc của cảnh này, không quay lấn sang cảnh sau; khi cần quay nối tiếp sát ngay đoạn video trước đó thì gắn video thực tế đã tạo ở đoạn trước hoặc ảnh cắt khung hình cuối theo đúng interface của mô hình mục tiêu. Khi các cảnh ngắn liền kề cùng bối cảnh cần gộp vào một lần tạo video, có thể giữ nguyên từng `MOTION-...` riêng lẻ và bổ sung nhóm tạo gộp nhiều cảnh `GROUP-...` ở cuối tài liệu; khi cần trải nhạc nền xuyên suốt nhiều cảnh, có thể mở riêng một mục nhạc nền ngay trong cùng tài liệu này (lời bài hát chỉ dùng văn bản do người sáng tác cung cấp hoặc đã xác nhận). Nếu làm motion comic tĩnh kiểu "chuyển khung hình đầu + lồng tiếng", bước này bỏ qua luôn, cầm khung hình đầu của storyboard và prompt ảnh đi xem trước xuất ảnh rồi sang bước 8 ghép thành phẩm.
 
-## 7. 生产：预览后明确确认
+## 7. Sản xuất: Xem trước rồi mới xác nhận rõ ràng
 
 ```text
-用 short-drama-produce 预览 EP001 的这批图片/视频任务；等我确认后再执行
+Dùng short-drama-produce xem trước lô tác vụ ảnh/video này của EP001; đợi tôi xác nhận rồi mới thực thi
 ```
 
-每次调用接口生成图片、视频、配音或配乐，都按四步走：
+Mỗi lần gọi API tạo ảnh, video, lồng tiếng hoặc nhạc nền đều đi theo 4 bước:
 
-1. 根据当前提示词文档生成范围明确的待执行任务（支持单镜与 `GROUP-*` 多镜合生分组），产物默认存进 `剧集/<EP>/制作成果/`；
-2. 先运行 `prepare`（整批任务用 `prepare-batch`）列出本次准确数量、提示词正文、参考图、参数、输出路径与生成接口；
-3. 你核对预览清单无误后明确确认；
-4. 运行 `run`（整批任务用 `run-batch`，中断后可断点续跑）正式调用外部生成接口。
+1. Từ tài liệu prompt hiện tại tạo ra các tác vụ có phạm vi rõ ràng (hỗ trợ cả cảnh đơn và nhóm tạo gộp `GROUP-*`), sản phẩm mặc định lưu vào `剧集/<EP>/制作成果/`;
+2. Chạy `prepare` trước (cả lô dùng `prepare-batch`) để liệt kê chính xác số lượng lần này, nội dung prompt, ảnh tham chiếu, thông số, đường dẫn đầu ra và API tạo media;
+3. Bạn kiểm tra bảng xem trước không có sai sót rồi xác nhận rõ ràng;
+4. Chạy `run` (cả lô dùng `run-batch`, nếu gián đoạn có thể chạy tiếp từ điểm dừng) để chính thức gọi API bên ngoài.
 
-只要改过提示词、参考图、参数或输出路径，或者失败后准备重跑，都会重新展示预览请你确认。后台保存的任务状态与核验记录只用来防重复扣费和查账，不会混进你的创作文档。
+Hễ có sửa prompt, ảnh tham chiếu, thông số hoặc đường dẫn đầu ra, hoặc chuẩn bị chạy lại sau khi lỗi, hệ thống đều hiển thị lại bản xem trước để bạn xác nhận. Trạng thái tác vụ và nhật ký đối chiếu lưu ngầm chỉ dùng để chống trừ tiền trùng và tra soát, không bị trộn vào tài liệu sáng tác của bạn.
 
-## 8. 剪辑成片
+## 8. Dựng phim thành phẩm
 
 ```text
-用 short-drama-edit 把 EP001 已生产的镜头剪成成片
+Dùng short-drama-edit dựng các cảnh đã sản xuất của EP001 thành phim hoàn chỉnh
 ```
 
-动态漫剧从生成的视频片段里挑好入出点剪接。静态漫剧按四步合成：
+Motion comic động chọn điểm vào/điểm ra từ các đoạn video đã tạo để cắt ghép. Motion comic tĩnh ghép theo 4 bước:
 
-1. 生成各镜头的首帧图片，逐张看片挑定；
-2. 用 `short-drama-produce` 的配音（TTS）功能按《剧本.md》逐句生成台词音频，同样先预览、确认再生成；
-3. 写《剪辑单.md》：每镜一段，`来源` 填 `SHOT-...` 及其首帧图片，按配音实际有声长度排定 `时长`，写清 `运镜`、`配音` 与同步 `字幕`，需要时加上 `画面文字` 和 `音效`；
-4. 先跑 `check` 校验剪辑单，通过后用 `render` 渲染导出成片，最后跑 `verify` 核验成片音画参数。
+1. Tạo ảnh khung hình đầu của từng cảnh, xem từng tấm để chọn bản ưng ý;
+2. Dùng tính năng lồng tiếng (TTS) của `short-drama-produce` để tạo audio lời thoại từng câu theo `《剧本.md》`, cũng xem trước và xác nhận rồi mới tạo;
+3. Viết `《剪辑单.md》`: mỗi cảnh một đoạn, `来源` điền `SHOT-...` cùng ảnh khung hình đầu của nó, xếp `时长` theo độ dài thực tế có tiếng của file lồng tiếng, ghi rõ `运镜`, `配音` và `字幕` đồng bộ, khi cần thì thêm `画面文字` và `音效`;
+4. Chạy `check` kiểm tra danh sách dựng trước, đạt rồi thì dùng `render` để render xuất thành phẩm, cuối cùng chạy `verify` kiểm tra thông số hình/tiếng của thành phẩm.
 
-具体写法、音画对齐与动静混剪见[剪辑与静帧合成指南](../skills/short-drama-edit/references/editing-guide.md)（视频片段与静帧画面按需混剪时，在剪辑单里标明所选静帧来源即可）。
+Cách viết chi tiết, căn khớp âm-hình và dựng trộn động-tĩnh xem tại [Hướng dẫn dựng phim và ghép ảnh tĩnh](../skills/short-drama-edit/references/editing-guide.md) (khi cần dựng xen kẽ đoạn video và ảnh tĩnh, chỉ cần ghi rõ nguồn ảnh tĩnh đã chọn trong danh sách dựng).
 
-## 9. 审查与交付（按需）
+## 9. Kiểm duyệt và Bàn giao (theo nhu cầu)
 
-需要做全集体检时再调用 `short-drama-review`。审查意见写入 `审查/<EP>-审查.md`，直接按场次、镜头和提示词编号标出问题位置；已经看准的小毛病直接改原稿就行，日常创作不必每步都多绕一轮审查。整理交付包时，只打包你指定的创作文档和成片素材，自动剔除本地私有输入、密钥和后台任务记录。
+Chỉ gọi `short-drama-review` khi cần tổng kiểm tra toàn tập. Ý kiến kiểm duyệt ghi vào `审查/<EP>-审查.md`, chỉ rõ vị trí vấn đề theo đúng phân cảnh, mã cảnh quay và mã prompt; các lỗi nhỏ đã nhìn ra rõ ràng thì sửa thẳng vào bản gốc là được, sáng tác hằng ngày không cần bước nào cũng đi vòng thêm một lượt kiểm duyệt. Khi đóng gói bàn giao, chỉ đóng gói các tài liệu sáng tác và tư liệu thành phẩm bạn chỉ định, tự động loại bỏ file đầu vào nội bộ, khóa API và nhật ký tác vụ ngầm.
 
-## 常见卡点
+## Các điểm hay vướng
 
-| 卡点 | 处理方式 |
+| Điểm vướng | Cách xử lý |
 |---|---|
-| 漫剧人物单张好看，但每镜不像同一个人 | 回到 `视觉设定.md` 把人物「外观特征」写具体，必要时加上「连戏锁」；分镜里虽然可以引用同一个 `IMG-...` 提示词编号对齐写法，但只有生成任务真正把对应的参考实图（如人物设定图或已核验角度一致的参考帧）传进参考图列表时，模型才会照着同一张脸画 |
-| 二维画面有画风、没叙事重点 | 参考[关键帧构图与漫剧视觉指南](../skills/short-drama-storyboard/references/keyframe-craft.md)，先定准画面主体和观众第一眼该看哪儿，再加画风描述 |
-| 分镜漏拍剧情或把同一动作连拍两遍 | 按场次逐句核对对白、动作、音效和画面文字落到了哪一镜，直接拆镜、并镜或修改分镜稿 |
-| 首帧提示词写了某个角色，出场设定里却漏了他 | 对照定稿的首帧提示词补齐「出场设定」；如果提示词正文用英文拼音点名，建议给《视觉设定.md》对应人物补上 `提示词名称` 方便对照（`creator_markdown_check.py` 会核查 `提示词名称` 语法并在跨语种提示词缺项时输出软 `WARNING` 提醒，跨文档的角色/资产出场覆盖 `SHT-26 · reviewed_invariant` 则由 `short-drama-review` 结合上下文审查） |
-| 指定了目标视频模型，却拿到文生视频提示词 | 指定模型不代表要做文生视频。先把模型写进项目的 `production_profile`，分镜就会按画面里的人物、场景、道具和起始帧查找项目实图，挂成带 `用途` 的 `REF-...`；暂时还没生成的图默认记成 `PLAN-...` 挂图计划，照样出图生视频提示词，不会擅自改成文生视频 |
-| 打算在外部网页工具里自己生图，却被要求先在本地生成参考图 | 图片不放进本地项目也能出图生视频提示词：分镜会把每镜要挂的参考图记成 `PLAN-...`（标明对应哪条 `IMG-...` 设定图或哪一镜 `SHOT-...` 首帧，`顺序` 就是上传挂图的先后次序）。视频提示词照常生成，只是这类未放入实图的镜头不能直接交给本地 `short-drama-produce` 调接口跑 |
-| 分镜擅自改了已定稿的剧本 | 每镜「来源」必须对应《剧本.md》里的真实场次，剧本每场戏要么有对应镜头，要么列进《分镜.md》的「未拍场次」说明原因，这两项由 `creator_markdown_check.py` 确定性核对；提示词中角色开口台词是否擅改或漏溯至上游剧本（`VID-25 · reviewed_invariant`）则由 `short-drama-review` 结合上下文审查 |
-| 首帧画面提前画出了动作结束后的结果 | 「首帧提示词」只画镜头开场那一刻的状态，中间的动作过程和收尾画面留给视频提示词 |
-| 中英文提示词混用 | 图片与分镜首帧提示词跟随项目配置的 `format.prompt_language`；视频提示词优先跟随目标模型配置的 `video_prompt_language`，人物开口说的台词语言仍以剧本为准 |
-| 做静态漫剧却多写了一份视频提示词 | 静态漫剧靠首帧画面切换加配音就能直接预览出图并剪辑合成，不用为了凑齐五份文件硬写视频提示词 |
-| 准备调用接口生成，心里没底怕跑错扣费 | 先用 `short-drama-produce` 跑预览，看清本次生成的准确数量、提示词正文、参考图、参数、输出路径和生成接口后，再拍板确认 |
+| Nhân vật motion comic từng tấm đều đẹp, nhưng mỗi cảnh lại không giống cùng một người | Quay lại `视觉设定.md` viết cụ thể "Đặc điểm ngoại hình" (外观特征) của nhân vật, khi cần thì thêm "Khóa liên cảnh" (连戏锁); trong storyboard tuy có thể tham chiếu cùng mã prompt `IMG-...` để đồng bộ cách viết, nhưng chỉ khi tác vụ tạo media thực sự truyền đúng ảnh tham chiếu thật tương ứng (như ảnh thiết lập nhân vật hoặc khung tham chiếu đã kiểm tra khớp góc) vào danh sách ảnh tham chiếu thì mô hình mới vẽ theo cùng một khuôn mặt |
+| Hình ảnh 2D có phong cách vẽ đẹp nhưng thiếu trọng tâm kể chuyện | Tham khảo [Hướng dẫn bố cục khung hình khóa và thị giác motion comic](../skills/short-drama-storyboard/references/keyframe-craft.md), chốt trước chủ thể khung hình và điểm đầu tiên khán giả cần nhìn vào rồi mới thêm mô tả nét vẽ |
+| Storyboard quay thiếu tình tiết kịch bản hoặc quay một động tác thành hai lần | Đối chiếu từng câu trong từng phân cảnh xem đối thoại, hành động, hiệu ứng âm thanh và chữ trên màn hình đã rơi vào cảnh nào, rồi tách cảnh, gộp cảnh hoặc sửa thẳng bản storyboard |
+| Prompt khung hình đầu có viết một nhân vật nhưng mục thiết lập xuất hiện lại sót | Đối chiếu lại prompt khung hình đầu đã chốt để bổ sung đủ "Thiết lập xuất hiện" (出场设定); nếu nội dung prompt gọi tên bằng tiếng Anh/pinyin, nên bổ sung `提示词名称` (Tên trong prompt) cho nhân vật tương ứng trong `《视觉设定.md》` để dễ đối chiếu (`creator_markdown_check.py` sẽ kiểm tra cú pháp `提示词名称` và xuất cảnh báo mềm `WARNING` khi prompt đa ngôn ngữ bị thiếu mục, còn kiểm tra độ phủ nhân vật/tài sản xuyên tài liệu `SHT-26 · reviewed_invariant` sẽ do `short-drama-review` rà soát theo ngữ cảnh) |
+| Đã chỉ định mô hình video mục tiêu nhưng lại nhận được prompt text-to-video | Chỉ định mô hình không có nghĩa là làm text-to-video. Hãy ghi mô hình vào `production_profile` của dự án trước, storyboard sẽ tự tìm ảnh thật trong dự án theo nhân vật, bối cảnh, đạo cụ và khung hình đầu trong cảnh để gắn thành `REF-...` kèm `用途`; ảnh nào chưa tạo tạm thời mặc định ghi thành kế hoạch gắn ảnh `PLAN-...`, vẫn xuất prompt image-to-video bình thường chứ không tự ý đổi sang text-to-video |
+| Định tự tạo ảnh ở công cụ web ngoài, nhưng lại bị yêu cầu phải tạo ảnh tham chiếu cục bộ trước | Không bỏ ảnh vào dự án cục bộ vẫn xuất được prompt image-to-video: storyboard sẽ ghi ảnh tham chiếu cần gắn của mỗi cảnh thành `PLAN-...` (ghi rõ ứng với `IMG-...` nào hoặc khung hình đầu `SHOT-...` nào, `顺序` là thứ tự tải ảnh lên). Prompt video vẫn tạo bình thường, chỉ là những cảnh chưa có ảnh thật trong dự án thì không thể giao thẳng cho `short-drama-produce` cục bộ gọi API chạy được |
+| Storyboard tự ý sửa kịch bản đã chốt | `来源` của mỗi cảnh bắt buộc phải ứng với phân cảnh thật trong `《剧本.md》`, mỗi cảnh trong kịch bản hoặc phải có cảnh quay tương ứng, hoặc phải liệt kê vào mục "Phân cảnh chưa quay" (未拍场次) của `《分镜.md》` kèm lý do — hai mục này được `creator_markdown_check.py` kiểm tra xác định; còn việc lời thoại nhân vật trong prompt có tự ý sửa hoặc thiếu truy nguyên về kịch bản gốc hay không (`VID-25 · reviewed_invariant`) do `short-drama-review` rà soát theo ngữ cảnh |
+| Khung hình đầu đã vẽ luôn kết quả sau khi hành động kết thúc | "Prompt khung hình đầu" chỉ vẽ trạng thái ngay khoảnh khắc mở đầu cảnh quay; quá trình động tác ở giữa và khung hình kết thúc để lại cho prompt video |
+| Lẫn lộn prompt tiếng Trung và tiếng Anh | Prompt ảnh và khung hình đầu storyboard theo `format.prompt_language` trong cấu hình dự án; prompt video ưu tiên theo `video_prompt_language` của mô hình mục tiêu; ngôn ngữ lời thoại nhân vật nói ra vẫn lấy theo kịch bản |
+| Làm motion comic tĩnh mà vẫn viết thừa một bản prompt video | Motion comic tĩnh chỉ cần chuyển khung hình đầu cộng lồng tiếng là xem trước xuất ảnh và dựng ghép thành phẩm được ngay, không cần cố viết thêm prompt video cho đủ 5 file |
+| Sắp gọi API tạo media, thấy lo sợ chạy nhầm bị trừ tiền oan | Dùng `short-drama-produce` chạy xem trước (preview) trước, kiểm tra kỹ số lượng chính xác, nội dung prompt, ảnh tham chiếu, thông số, đường dẫn đầu ra và API tạo media lần này rồi mới chốt xác nhận |
 
-## 什么时候停
+## Khi nào dừng lại
 
-日常配合创作时，Agent 只在三种情况下停下来等你回复：你交代的这一步已经写完；遇到缺少关键设定、不同选法会大幅改变剧情或画面走向的问题需要你拍板；即将调用外部付费接口生成素材前需要你确认预览。其余分场、分镜批次都会一气呵成写完，最后向你汇总已完成内容、关键创作决定、待拍板事项以及下一步建议。
+Khi phối hợp sáng tác hằng ngày, Agent chỉ dừng lại chờ bạn phản hồi trong 3 trường hợp: đã viết xong bước bạn giao; gặp vấn đề thiếu thiết lập then chốt hoặc các lựa chọn khác nhau sẽ làm đổi mạnh hướng đi cốt truyện/hình ảnh cần bạn chốt; chuẩn bị gọi API trả phí bên ngoài để tạo tư liệu cần bạn xác nhận bản xem trước. Toàn bộ các lượt tách phân cảnh, tách storyboard còn lại đều sẽ được viết liền mạch một lèo, cuối cùng tổng hợp lại cho bạn những nội dung đã hoàn thành, các quyết định sáng tác then chốt, những việc chờ bạn chốt và gợi ý bước tiếp theo.
 
-## 相关
+## Liên quan
 
-- 项目主页：<https://zenstory.ai/zh/drama-skills>
-- 三视图提示词模板：<https://zenstory.ai/zh/drama-skills/character-turnaround-prompt>
-- Seedance 视频提示词写法：<https://zenstory.ai/zh/drama-skills/seedance-prompts>
-- 分镜脚本怎么写：<https://zenstory.ai/zh/drama-skills/script-to-storyboard>
+- Trang chủ dự án: <https://zenstory.ai/zh/drama-skills>
+- Mẫu prompt bảng 3 góc nhìn: <https://zenstory.ai/zh/drama-skills/character-turnaround-prompt>
+- Cách viết prompt video Seedance: <https://zenstory.ai/zh/drama-skills/seedance-prompts>
+- Cách viết kịch bản storyboard: <https://zenstory.ai/zh/drama-skills/script-to-storyboard>

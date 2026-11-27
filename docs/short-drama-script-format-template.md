@@ -1,133 +1,133 @@
-# 短剧剧本格式模板：场景、动作和对白怎么分
+# Mẫu định dạng kịch bản phim ngắn: Cách chia phân cảnh, hành động và đối thoại
 
-一个项目先选定一种剧本格式，然后按同一套写法标出集数和场次，让看得见的动作单独成段，每句对白都写明说话人；音效、画面文字和连戏备注只在制作必须知道时才加。下面给出可复制的 Markdown 骨架和一段原创示例，也说明用 AI 整理旧稿后要对照原稿查什么。
+Một dự án hãy chọn cố định một định dạng kịch bản trước, sau đó đánh dấu số tập và phân cảnh theo cùng một cách viết, tách hành động nhìn thấy được thành đoạn riêng, mỗi câu đối thoại đều ghi rõ người nói; hiệu ứng âm thanh, chữ trên màn hình và ghi chú liên cảnh chỉ thêm khi khâu sản xuất bắt buộc phải biết. Dưới đây cung cấp bộ khung Markdown có thể sao chép và một đoạn ví dụ gốc, đồng thời giải thích cần đối chiếu gì với bản gốc sau khi dùng AI sắp xếp lại bản thảo cũ.
 
-## 先定格式，再填集名和场次
+## Chốt định dạng trước, rồi mới điền tên tập và phân cảnh
 
-同一个项目只保留一份可编辑的剧本作为全剧唯一的剧情定稿。分镜、提示词和制作清单都直接照它来，不在后续环节各自改戏。本仓库用的 Markdown 格式由五类行组成：
+Cùng một dự án chỉ giữ lại một bản kịch bản có thể chỉnh sửa làm bản chốt cốt truyện duy nhất của toàn phim. Storyboard, prompt và danh sách sản xuất đều lấy trực tiếp theo nó, không tự ý sửa cốt truyện ở các công đoạn sau. Định dạng Markdown dùng trong repo này gồm 5 loại dòng:
 
-| 行 | 示例 | 作用 |
+| Dòng | Ví dụ | Vai trò |
 |---|---|---|
-| 集标题 | `# EP001 【集名】` | 稳定的集 ID，改集名时 ID 不变 |
-| 场景标题 | `## EP001-SC001 内 · 社区服务台 · 傍晚` | 场景 ID、内景或外景、地点，以及对拍摄有用的时段 |
-| 动作 | `林遥把登记回执推回窗口。` | 观众能看见、演员能演出来的行为 |
-| 对白 | `林遥：我五点前交过。` | 角色名在前，台词在后，说话人始终明确 |
-| 制作标签 | `[画面文字] 登记时间：16:52` | 只记观众必须看清的画面文字或制作必需的信息 |
+| Tiêu đề tập | `# EP001 【Tên tập】` | ID tập ổn định, khi đổi tên tập thì ID không đổi |
+| Tiêu đề phân cảnh | `## EP001-SC001 内 · 社区服务台 · 傍晚` (Trong · Quầy dịch vụ cộng đồng · Chiều tối) | ID phân cảnh, nội cảnh hoặc ngoại cảnh, địa điểm, và thời điểm hữu ích cho việc quay |
+| Hành động | `Lâm Dao đẩy lại phiếu biên nhận qua cửa sổ quầy.` | Hành vi khán giả nhìn thấy được, diễn viên diễn ra được |
+| Đối thoại | `Lâm Dao: Tôi đã nộp trước năm giờ.` | Tên nhân vật ở trước, lời thoại ở sau, người nói luôn rõ ràng |
+| Thẻ sản xuất | `[画面文字] Thời gian ghi nhận: 16:52` | Chỉ ghi chữ trên màn hình khán giả bắt buộc phải đọc rõ hoặc thông tin bắt buộc cho sản xuất |
 
-可复制的空白骨架，标签行按需选用，不要求全填：
+Bộ khung trống có thể sao chép; các dòng thẻ chọn dùng theo nhu cầu, không bắt buộc điền hết:
 
 ```md
-# EP001 【集名】
+# EP001 【Tên tập】
 
-## EP001-SC001 内 · 地点 · 时间/天气
+## EP001-SC001 内 · Địa điểm · Thời gian/Thời tiết
 
-（可见、可表演的动作）
+（Hành động nhìn thấy được, diễn ra được）
 
-角色名（可选的表演提示）：台词
+Tên nhân vật（Gợi ý diễn xuất tùy chọn）：Lời thoại
 
-[OS] 角色名：同一场景里画外说话人的台词
+[OS] Tên nhân vật：Lời thoại của người nói ngoài khung hình trong cùng phân cảnh
 
-[VO] 角色名：不在现场的主观声音或旁白叙述
+[VO] Tên nhân vật：Âm thanh chủ quan hoặc lời dẫn chuyện không có mặt tại hiện trường
 
-[SFX] 会改变注意力、行动或剧情信息的声音
+[SFX] Âm thanh làm thay đổi sự chú ý, hành động hoặc thông tin cốt truyện
 
-[画面文字] 显示位置：观众必须读清的准确文字
+[画面文字] Vị trí hiển thị：Chữ chính xác khán giả bắt buộc phải đọc rõ
 
-[连续性] 前文已建立、后面容易漏掉的状态
+[连续性] Trạng thái đã thiết lập ở trước, phía sau dễ bị sót
 
-[转场] 有叙事作用的转场
+[转场] Chuyển cảnh có vai trò tự sự
 ```
 
-场景标题里的空间写内、外或内外；时间和天气只在影响行动、表演或跨场连戏时才写。景别、镜头运动、焦段和视频生成参数不写进故事剧本，逐镜拍法另看[分镜脚本怎么写](short-drama-storyboard-script-template.md)。稳定的场次编号和统一标题方便后续分镜对应引用，本身不决定这场戏写得好不好。
+Không gian trong tiêu đề phân cảnh ghi `内` (Nội), `外` (Ngoại) hoặc `内外` (Nội ngoại); thời gian và thời tiết chỉ ghi khi ảnh hưởng đến hành động, diễn xuất hoặc tính liên cảnh xuyên phân cảnh. Cỡ cảnh, chuyển động máy quay, tiêu cự và thông số tạo video không viết vào kịch bản truyện; cách quay từng cảnh xem riêng tại [Cách viết kịch bản storyboard](short-drama-storyboard-script-template.md). Mã phân cảnh ổn định và tiêu đề thống nhất giúp storyboard phía sau dễ tham chiếu đối ứng, chứ bản thân chúng không quyết định cảnh này viết hay hay dở.
 
-## 把可见动作和角色对白分开写
+## Tách riêng hành động nhìn thấy được và lời thoại nhân vật
 
-动作段写正在发生、能演出来或看得见的事；动作重心、剧情信息或人物站位一变就另起一段。对白写成 `角色名（可选提示）：台词`。括号里的提示只写演员能做出来的具体动作选择（例如压低声音免得门外的人听见），不要堆砌愤怒、悲伤、激动这类抽象情绪词。
+Đoạn hành động viết những việc đang diễn ra, diễn được hoặc nhìn thấy được; hễ trọng tâm hành động, thông tin cốt truyện hoặc vị trí đứng của nhân vật thay đổi thì xuống đoạn mới. Đối thoại viết thành `Tên nhân vật（Gợi ý tùy chọn）：Lời thoại`. Gợi ý trong ngoặc chỉ viết lựa chọn hành động cụ thể mà diễn viên làm được (ví dụ hạ thấp giọng kẻo người ngoài cửa nghe thấy), đừng chất đống các từ cảm xúc trừu tượng như phẫn nộ, bi thương, kích động.
 
-| 原写法 | 建议写法 | 原因 |
+| Cách viết cũ | Cách viết gợi ý | Lý do |
 |---|---|---|
-| `抽屉里的东西：一张回执。` | `抽屉半开，露出一张回执。` | 行首短语加冒号，容易被误判成角色台词 |
-| `她很紧张地看着柜台。` | `她把回执压在手心，手指停在签名处。` | 用看得见的动作把情绪演出来 |
-| `办事员：（叹气）你先等等。` | `办事员（把复印件收回文件夹）：你先等等。` | 括号提示给到和当下局面相关的具体动作 |
+| `Thứ trong ngăn kéo: một tờ biên nhận.` | `Ngăn kéo hé mở, lộ ra một tờ biên nhận.` | Cụm từ đầu dòng kèm dấu hai chấm dễ bị hiểu nhầm thành lời thoại nhân vật |
+| `Cô ấy căng thẳng nhìn quầy.` | `Cô ấy ép tờ biên nhận vào lòng bàn tay, ngón tay khựng lại ở chỗ ký tên.` | Dùng hành động nhìn thấy được để diễn ra cảm xúc |
+| `Nhân viên: (Thở dài) Cô đợi chút đã.` | `Nhân viên (cất bản sao lại vào bìa hồ sơ): Cô đợi chút đã.` | Gợi ý trong ngoặc đưa ra hành động cụ thể gắn với cục diện hiện tại |
 
-对白有没有张力，取决于说话人的目的、人物关系、潜台词和这场交锋改变了什么；本场目标和对手筹码在构思阶段就要定好，剧本格式只负责把定下来的剧情写清楚。
+Đối thoại có căng thẳng hay không phụ thuộc vào mục đích của người nói, quan hệ nhân vật, ẩn ý (subtext) và màn đối đầu này làm thay đổi điều gì; mục tiêu phân cảnh và con bài của đối thủ phải chốt ở giai đoạn lên ý tưởng, định dạng kịch bản chỉ phụ trách viết rõ ràng cốt truyện đã chốt.
 
-## 制作标签只标必需的信息
+## Thẻ sản xuất chỉ đánh dấu thông tin bắt buộc
 
-在本仓库的 Markdown 格式里，六个制作标签的用法如下：
+Trong định dạng Markdown của repo này, cách dùng của 6 thẻ sản xuất như sau:
 
-| 标签 | 用于 | 不要用来 |
+| Thẻ | Dùng cho | Không dùng để |
 |---|---|---|
-| `[OS]` | 同一场景中画外说话人的对白 | 代替明确的说话人姓名 |
-| `[VO]` | 不在现场的主观心声或旁白叙述 | 偷懒替代本该拍成画面的可见动作 |
-| `[SFX]` | 会改变人物注意、行动或剧情信息的声音 | 罗列无关紧要的全部环境底声 |
-| `[画面文字]` | 观众必须读清的显示位置（如手机屏幕、回执单）和准确文字 | 重复普通的道具外观描写 |
-| `[连续性]` | 后面容易漏掉、又影响剧情连贯的状态 | 把整套人物设定再抄一遍 |
-| `[转场]` | 有明确叙事用意的转场衔接 | 提前写成完整的后期剪辑单 |
+| `[OS]` | Đối thoại của người nói ngoài khung hình trong cùng một phân cảnh | Thay thế tên họ rõ ràng của người nói |
+| `[VO]` | Tiếng lòng chủ quan hoặc lời dẫn chuyện không có mặt tại hiện trường | Lười biếng thay thế cho hành động nhìn thấy được vốn phải quay thành hình |
+| `[SFX]` | Âm thanh làm thay đổi sự chú ý, hành động của nhân vật hoặc thông tin cốt truyện | Liệt kê toàn bộ âm nền môi trường không quan trọng |
+| `[画面文字]` | Vị trí hiển thị khán giả bắt buộc đọc rõ (như màn hình điện thoại, phiếu biên nhận) và chữ chính xác | Lặp lại mô tả ngoại hình đạo cụ thông thường |
+| `[连续性]` | Trạng thái phía sau dễ sót và ảnh hưởng đến mạch truyện liền lạc | Chép lại toàn bộ bộ thiết lập nhân vật |
+| `[转场]` | Nối chuyển cảnh có dụng ý tự sự rõ ràng | Viết trước thành danh sách dựng hậu kỳ hoàn chỉnh |
 
-有些团队习惯用另一种片场制作稿格式：行首 `△` 写环境或空镜，`▲` 写人物动作，角色名后的 `OS` 常用来表示内心独白。同一个 `OS`，在那套片场制作稿格式里是内心独白，在上面的 Markdown 格式里则是画外对白。两套都能用，开稿前定好项目用哪一套，同一份剧本里不要混用；也不必把其中任何一套当成全行业唯一的标准。
+Một số đội ngũ quen dùng định dạng bản thảo sản xuất tại trường quay kiểu khác: đầu dòng `△` viết môi trường hoặc cảnh trống, `▲` viết hành động nhân vật, `OS` sau tên nhân vật thường dùng để chỉ độc thoại nội tâm. Cùng một ký hiệu `OS`, trong định dạng trường quay đó là độc thoại nội tâm, còn trong định dạng Markdown ở trên lại là đối thoại ngoài khung hình. Cả hai bộ đều dùng được, trước khi mở bản thảo hãy chốt dự án dùng bộ nào, đừng trộn lẫn trong cùng một kịch bản; cũng không cần coi bất kỳ bộ nào là chuẩn duy nhất của toàn ngành.
 
-## 原创示例：服务台复核登记时间
+## Ví dụ gốc: Đối chiếu lại thời gian đăng ký tại quầy dịch vụ
 
-下面是一段为演示格式写的虚构片段，没有拍摄过：
+Dưới đây là một đoạn hư cấu viết để minh họa định dạng, chưa từng quay:
 
 ```md
-# EP001 【回执复核】
+# EP001 【Đối chiếu biên nhận】
 
-## EP001-SC001 内 · 社区服务台 · 傍晚
+## EP001-SC001 内 · Quầy dịch vụ cộng đồng · Chiều tối
 
-林遥把那张手写回执拍回窗口台面，食指点住右上角写的“18:10”。
+Lâm Dao đặt mạnh tờ biên nhận viết tay lên mặt quầy cửa sổ, ngón trỏ chỉ chặt vào dòng "18:10" viết ở góc trên bên phải.
 
-林遥：看清楚，我是五点前交的材料，你给我写成六点过十分，存心卡我截止时间是吧？
+Lâm Dao: Nhìn cho kỹ, tôi nộp hồ sơ trước năm giờ, anh lại ghi cho tôi thành sáu giờ mười, cố tình gài tôi quá hạn đúng không?
 
-[OS] 走廊里的同事：别吵了，系统后台的机打回执刚吐出来。
+[OS] Đồng nghiệp ngoài hành lang: Đừng cãi nữa, tờ biên nhận in từ hệ thống backend vừa chạy ra kìa.
 
-办事员转身从打印机扯下热敏回执，扫了一眼，递向林遥。
+Nhân viên quay người xé tờ biên nhận giấy nhiệt từ máy in, liếc qua một cái rồi đưa về phía Lâm Dao.
 
-[画面文字] 机打回执首行：提交时间 16:52
+[画面文字] Dòng đầu biên nhận in máy: Thời gian nộp 16:52
 
-[画面文字] 机打回执次行：补打时间 18:10
+[画面文字] Dòng hai biên nhận in máy: Thời gian in bù 18:10
 
-办事员把机打回执塞到林遥手里。
+Nhân viên nhét tờ biên nhận in máy vào tay Lâm Dao.
 
-[连续性] 林遥右手攥着机打回执；那张手写回执仍摊在窗口台面上。
+[连续性] Tay phải Lâm Dao nắm chặt tờ biên nhận in máy; tờ biên nhận viết tay kia vẫn trải trên mặt quầy cửa sổ.
 ```
 
-场景标题交代何时何地，动作行写看得见的行为，角色名锁定说话人；画外台词和画面文字只在推进剧情时出现，最后一行记下交接之后两张回执各在哪里。后面做分镜时如果要改动这些剧情细节，先回剧本改好，不要在分镜或提示词里悄悄改掉。
+Tiêu đề phân cảnh nêu rõ lúc nào ở đâu, dòng hành động viết hành vi nhìn thấy được, tên nhân vật khóa chặt người nói; thoại ngoài khung hình và chữ trên màn hình chỉ xuất hiện khi đẩy cốt truyện, dòng cuối cùng ghi rõ sau khi bàn giao thì hai tờ biên nhận mỗi tờ nằm ở đâu. Phía sau khi làm storyboard nếu muốn sửa các chi tiết cốt truyện này thì quay lại kịch bản sửa trước, đừng lén sửa trong storyboard hay prompt.
 
-## 用 AI 整理旧剧本后，对照原稿复核
+## Đối chiếu lại bản gốc để rà soát sau khi dùng AI sắp xếp kịch bản cũ
 
-把原稿、选定的格式说明和角色名单一起交给 AI，只让它做排版与结构整理：标出集名和场头标题，拆开动作段与对白行，按规则补上必需的制作标签。格式没交代清楚、说话人不明或原文有歧义的地方，让它标成待确认，不要瞎猜。
+Đưa bản gốc, hướng dẫn định dạng đã chọn và danh sách nhân vật cho AI cùng lúc, chỉ yêu cầu nó làm công việc dàn trang và sắp xếp cấu trúc: đánh dấu tên tập và tiêu đề phân cảnh, tách đoạn hành động với dòng đối thoại, bổ sung các thẻ sản xuất bắt buộc theo quy tắc. Những chỗ định dạng chưa nói rõ, người nói không rõ ràng hoặc nguyên văn có chỗ hiểu đa nghĩa thì bảo nó đánh dấu là chờ xác nhận, đừng đoán bừa.
 
-复核时对照原稿重点查四件事：说话人有没有张冠李戴；动作和对白的先后顺序有没有乱；有没有把原稿的心理描写擅自改成 `[VO]` 或 `[OS]` 台词；场次、时间和物件交接有没有被多写或漏掉。格式整理完，仍需作者自己核对原意有没有走样。分集节奏和事件顺序在大纲阶段定，这一步只管把每场戏清清楚楚落到剧本纸面上。
+Khi rà soát lại, đối chiếu với bản gốc tập trung kiểm tra 4 việc: người nói có bị gắn nhầm tên không; thứ tự trước sau của hành động và đối thoại có bị loạn không; có tự ý sửa miêu tả tâm lý của bản gốc thành thoại `[VO]` hay `[OS]` không; phân cảnh, thời gian và việc bàn giao đồ vật có bị viết thừa hoặc sót không. Sắp xếp định dạng xong, chính tác giả vẫn phải kiểm tra xem ý gốc có bị sai lệch không. Nhịp độ phân tập và thứ tự sự kiện chốt ở giai đoạn đề cương, bước này chỉ phụ trách đưa từng phân cảnh lên mặt giấy kịch bản thật rõ ràng.
 
-## 用本仓库的 skill 怎么做
+## Làm thế nào với skill của repo này
 
-对应的 skill 是 [short-drama-write](../skills/short-drama-write/SKILL.md)，它按本仓库的 Markdown 格式编写或整理 `剧集/EP001/剧本.md`，也能直接读取上面提到的三角符号片场制作稿格式。在 Claude Code 或 Antigravity 里输入 `/short-drama-write`，在 Codex 里输入 `$short-drama-write`，整理旧稿时可以这样说：
+Skill tương ứng là [short-drama-write](../skills/short-drama-write/SKILL.md), nó viết hoặc sắp xếp `剧集/EP001/剧本.md` theo định dạng Markdown của repo này, đồng thời cũng đọc trực tiếp được định dạng bản thảo trường quay ký hiệu tam giác đã nêu ở trên. Trong Claude Code hoặc Antigravity nhập `/short-drama-write`, trong Codex nhập `$short-drama-write`, khi sắp xếp bản thảo cũ có thể nói như sau:
 
-> 按本项目的 Markdown 剧本格式整理我给的原稿，只整理集名与场头标题、可见动作、角色对白和必要的制作标签。严格按原稿和角色名单来，别自己加人物、加戏、改台词原意或乱补道具交接；OS/VO 含义或说话人拿不准的地方列出来问我，整理完顺手列一下改动点方便我核对。
+> Sắp xếp bản gốc tôi đưa theo định dạng kịch bản Markdown của dự án này, chỉ sắp xếp lại tên tập và tiêu đề phân cảnh, hành động nhìn thấy được, đối thoại nhân vật và các thẻ sản xuất cần thiết. Làm chặt chẽ theo bản gốc và danh sách nhân vật, đừng tự ý thêm nhân vật, thêm cảnh diễn, sửa ý gốc lời thoại hay tự bổ sung việc giao nhận đạo cụ; những chỗ chưa chắc nghĩa OS/VO hoặc chưa rõ người nói thì liệt kê ra hỏi tôi, sắp xếp xong tiện tay liệt kê các điểm thay đổi để tôi đối chiếu.
 
-## 常见问题
+## Câu hỏi thường gặp
 
-**△ 和 ▲ 是短剧剧本的固定行业标准吗？**
+**△ và ▲ có phải tiêu chuẩn ngành cố định của kịch bản phim ngắn không?**
 
-不是。它们是一部分团队常用的片场制作稿格式约定，本仓库的 Markdown 格式不用这组符号。开稿前选定一套格式，照那套符号规则写到底就行。
+Không phải. Chúng là quy ước định dạng bản thảo sản xuất tại trường quay mà một bộ phận đội ngũ hay dùng, định dạng Markdown của repo này không dùng bộ ký hiệu đó. Trước khi mở bản thảo chọn cố định một bộ định dạng rồi viết theo đúng quy tắc ký hiệu đó đến cùng là được.
 
-**剧本里的 OS 和 VO 有什么区别？**
+**OS và VO trong kịch bản khác nhau thế nào?**
 
-看项目采用哪套格式。本仓库的 Markdown 格式里，`[OS]` 是同一场景里画外说话人的对白，`[VO]` 是不在现场的主观心声或旁白；三角符号片场格式则常把角色名后的 `OS` 当成内心独白。项目开头写明用哪一套就行，别在同一场戏里混用两套定义。
+Tùy vào bộ định dạng mà dự án áp dụng. Trong định dạng Markdown của repo này, `[OS]` là đối thoại của người nói ngoài khung hình trong cùng một phân cảnh, `[VO]` là tiếng lòng chủ quan hoặc lời dẫn chuyện không có mặt tại hiện trường; còn định dạng trường quay ký hiệu tam giác thường coi `OS` sau tên nhân vật là độc thoại nội tâm. Đầu dự án ghi rõ dùng bộ nào là được, đừng trộn lẫn hai định nghĩa trong cùng một phân cảnh.
 
-**剧本里要写景别、推拉摇移和焦段吗？**
+**Trong kịch bản có cần viết cỡ cảnh, đẩy/kéo/lia/di chuyển và tiêu cự không?**
 
-本仓库的剧本格式把镜头语言留给分镜阶段，剧本只管场次划分、可见动作、角色对白和必要的制作提示。如果团队习惯在剧本里带机位提示，在项目约定里提前说清即可。
+Định dạng kịch bản của repo này để ngôn ngữ ống kính cho giai đoạn storyboard, kịch bản chỉ quản phần chia phân cảnh, hành động nhìn thấy được, đối thoại nhân vật và các gợi ý sản xuất cần thiết. Nếu đội ngũ quen kèm gợi ý góc máy trong kịch bản thì cứ thống nhất rõ trước trong quy ước dự án.
 
-**AI 能直接把旧剧本转换成新格式吗？**
+**AI có thể chuyển đổi thẳng kịch bản cũ sang định dạng mới không?**
 
-可以先让 AI 出一版格式整理稿，但一定要留着原稿逐项核对。说话人、动作先后、台词用字、时间和道具去向都可能在转换时走样，拿不准的地方由作者拍板，别让模型自己脑补。
+Có thể cho AI xuất trước một bản sắp xếp định dạng, nhưng nhất định phải giữ lại bản gốc để đối chiếu từng mục. Người nói, thứ tự hành động, chữ nghĩa lời thoại, thời gian và hướng đi của đạo cụ đều có thể bị sai lệch khi chuyển đổi; chỗ nào chưa chắc chắn thì do tác giả chốt, đừng để mô hình tự suy diễn bù vào.
 
-## 相关
+## Liên quan
 
-- 站点原文（含更多示例与相关指南）：<https://zenstory.ai/zh/drama-skills/vertical-drama-script-format>
-- [Markdown 剧本格式、标签与整理规则](../skills/short-drama-write/references/screenplay-format.md)
-- [三角符号片场制作稿格式与 OS 用法](../skills/short-drama-write/references/production-format-dialect.md)
-- 仓库地址：<https://github.com/zenstory-ai/drama-skills>
+- Bài viết gốc trên website (kèm thêm ví dụ và hướng dẫn liên quan): <https://zenstory.ai/zh/drama-skills/vertical-drama-script-format>
+- [Định dạng kịch bản Markdown, thẻ và quy tắc sắp xếp](../skills/short-drama-write/references/screenplay-format.md)
+- [Định dạng bản thảo trường quay ký hiệu tam giác và cách dùng OS](../skills/short-drama-write/references/production-format-dialect.md)
+- Địa chỉ repo: <https://github.com/zenstory-ai/drama-skills>

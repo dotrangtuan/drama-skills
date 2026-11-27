@@ -1,123 +1,123 @@
-# Seedance提示词怎么写：起点、动作顺序、终点三步写法
+# Cách viết prompt Seedance: Quy trình 3 bước Điểm đầu, Thứ tự hành động, Điểm cuối
 
-Seedance 提示词先写开场定格画面，再按先后顺序写清动作和收尾画面，注明镜头怎么动、声音在哪一刻响。Drama Skills 的 Seedance 2.5 多镜合生写法采用连续整数秒区间；官方指南也支持按镜头序号分段。Seedance 2.0 写法采用动作先后顺序加镜头序号（官方说明精确时间码支持不稳定）。提示词方案、参考图对应关系与实际生成出来的成片要分开核对，别指望光写上时间码、卡字数或加一句“无字幕”就能保证一次成片到位。
+Prompt Seedance viết khung hình tĩnh mở đầu trước, sau đó viết rõ hành động theo trình tự trước sau và khung hình kết thúc, ghi chú máy quay di chuyển thế nào và âm thanh vang lên vào khoảnh khắc nào. Cách viết tạo gộp nhiều cảnh trên Seedance 2.5 của Drama Skills dùng các khoảng giây nguyên liên tiếp; tài liệu hướng dẫn chính thức cũng hỗ trợ chia đoạn theo số thứ tự cảnh quay. Cách viết trên Seedance 2.0 dùng trình tự hành động trước sau kèm số thứ tự cảnh quay (tài liệu chính thức nêu rõ việc hỗ trợ mã thời gian chính xác chưa ổn định). Phương án prompt, quan hệ tương ứng ảnh tham chiếu và thành phẩm video tạo ra thực tế cần kiểm tra tách biệt, đừng trông mong chỉ viết thêm mã thời gian, ép số chữ hay thêm một câu "không phụ đề" là đảm bảo ra phim chuẩn ngay trong một lần.
 
-## Seedance提示词要写哪几项？七项清单
+## Prompt Seedance cần viết những mục nào? Bảng kiểm 7 mục
 
-下面按 Drama Skills 的动作提示词写法整理成七项自查表，帮你把分镜定好的内容写具体；表里例句仅示范写法，生成后仍需看成片核对效果。
+Dưới đây tổng hợp theo cách viết prompt hành động của Drama Skills thành bảng tự kiểm 7 mục, giúp bạn viết cụ thể các nội dung đã chốt ở storyboard; câu ví dụ trong bảng chỉ minh họa cách viết, sau khi tạo vẫn cần xem thành phẩm để kiểm tra hiệu quả.
 
-| 项目 | 怎么写 |
+| Hạng mục | Cách viết |
 |---|---|
-| 起始画面 | 要点：人物姿势、朝向、双手位置与手持物。例：她坐在窗边椅上，左手握着半杯凉茶。漏写后果：模型自己乱选开场状态，接不上前一镜。 |
-| 动作顺序 | 要点：动作起因、主体、朝向与肢体接触。例：听见敲门后，她先放下茶杯，再从椅子上起身。漏写后果：几个动作挤在同一秒发生，先后顺序全乱。 |
-| 动作落点 | 要点：停在哪个接触点或参照位置。例：杯底碰到桌面，手指松开；人最后停在门前。漏写后果：只写“往前走”却没写停在哪儿。不必给每镜硬编角度或厘米数。 |
-| 同步变化 | 要点：只有确实同时发生、互不打架的变化才写“与此同时”。例：她放杯的同时，窗帘被风吹起一角。漏写后果：本该同步的画面脱节；没有同步动作时直接略过，别为了填表硬加一阵风或路人。 |
-| 收尾画面 | 要点：最终站位、姿态、视线、双手与物件位置。例：她站在门前，双手空着，茶杯留在桌上。漏写后果：结尾跑偏，接不上下一镜。 |
-| 运镜 | 要点：固定机位，或写清何时起动、往哪移、停在什么景别。例：固定中景，完整拍下放杯与起身。漏写后果：没写清机位，模型随机乱晃镜头。 |
-| 声音 | 要点：有台词时按声音先后顺序逐字写清，标明谁在什么时刻开口。例：站到门前后，{她用中文说：“那我自己去。”}。无台词镜写明环境底声或安静无声。漏写后果：台词重读、吞字或口型错位。 |
+| Khung hình đầu | Trọng tâm: tư thế nhân vật, hướng quay, vị trí hai tay và vật cầm trên tay. VD: Cô ấy ngồi trên ghế bên cửa sổ, tay trái cầm nửa ly trà nguội. Hậu quả nếu thiếu: mô hình tự chọn bừa trạng thái mở đầu, không nối được với cảnh trước. |
+| Thứ tự hành động | Trọng tâm: nguyên nhân hành động, chủ thể, hướng và tiếp xúc cơ thể. VD: Nghe thấy tiếng gõ cửa, cô đặt ly trà xuống trước rồi mới đứng dậy khỏi ghế. Hậu quả nếu thiếu: vài động tác dồn chung vào cùng một giây, thứ tự trước sau loạn hết. |
+| Điểm dừng hành động | Trọng tâm: dừng ở điểm tiếp xúc hoặc vị trí tham chiếu nào. VD: Đáy ly chạm mặt bàn, các ngón tay buông ra; người cuối cùng dừng trước cửa. Hậu quả nếu thiếu: chỉ viết "đi về phía trước" mà không viết dừng ở đâu. Không cần cảnh nào cũng gượng ép bịa số đo góc độ hay từng centimet. |
+| Biến đổi đồng bộ | Trọng tâm: chỉ viết "cùng lúc đó" cho những biến đổi thực sự xảy ra đồng thời và không đá nhau. VD: Cùng lúc cô đặt ly, rèm cửa bị gió thổi bay lên một góc. Hậu quả nếu thiếu: hình ảnh đáng lẽ đồng bộ bị rời rạc; nếu không có động tác đồng bộ thì bỏ qua luôn, đừng cố nhét thêm cơn gió hay người qua đường cho đủ bảng. |
+| Khung hình kết thúc | Trọng tâm: vị trí đứng cuối cùng, tư thế, hướng nhìn, hai tay và vị trí đồ vật. VD: Cô đứng trước cửa, hai tay trống không, ly trà vẫn nằm trên bàn. Hậu quả nếu thiếu: đoạn kết bị lệch, không nối sang cảnh sau được. |
+| Chuyển máy | Trọng tâm: máy cố định, hoặc viết rõ lúc nào bắt đầu chạy, di chuyển về đâu, dừng ở cỡ cảnh nào. VD: Trung cảnh cố định, quay trọn vẹn cảnh đặt ly và đứng dậy. Hậu quả nếu thiếu: không viết rõ vị trí máy, mô hình tự rung lắc ống kính ngẫu nhiên. |
+| Âm thanh | Trọng tâm: khi có lời thoại thì viết từng chữ theo trình tự âm thanh trước sau, ghi rõ ai mở lời vào lúc nào. VD: Sau khi đứng tới trước cửa, `{Cô nói bằng tiếng Trung: "Vậy tôi tự đi."}`. Cảnh không thoại ghi rõ âm nền môi trường hoặc yên tĩnh không tiếng. Hậu quả nếu thiếu: thoại bị đọc lặp, nuốt chữ hoặc lệch khẩu hình. |
 
-可按需套用这句起草骨架：`从［开场定格画面］开始；接着［按先后顺序的动作与接触］；必要时与此同时［互不打架的同步变化］；最终停在［收尾画面］。镜头［固定构图，或移动轨迹与起止时机］。声音［逐字台词、音效先后顺序或环境底声］。`
+Có thể áp dụng bộ khung phác thảo này khi cần: `Bắt đầu từ [Khung hình tĩnh mở đầu]; tiếp theo [Hành động và tiếp xúc theo thứ tự trước sau]; khi cần cùng lúc đó [Biến đổi đồng bộ không xung đột]; cuối cùng dừng ở [Khung hình kết thúc]. Máy quay [Bố cục cố định, hoặc quỹ đạo di chuyển và thời điểm bắt đầu/dừng]. Âm thanh [Lời thoại từng chữ, thứ tự hiệu ứng âm thanh hoặc âm nền môi trường].`
 
-复制使用前把方括号换成这一镜的具体内容，删掉用不上的分句；这只是正文句式参考，完整文档字段以 `视频提示词.md` 为准。
+Trước khi sao chép sử dụng, hãy thay dấu ngoặc vuông bằng nội dung cụ thể của cảnh này và xóa các mệnh đề không dùng tới; đây chỉ là mẫu câu tham khảo cho phần nội dung chính, các trường đầy đủ của tài liệu lấy theo `视频提示词.md`.
 
-## Seedance视频提示词的核心：起点、动作顺序、终点
+## Cốt lõi của prompt video Seedance: Điểm đầu, Thứ tự hành động, Điểm cuối
 
-起点和终点在分镜阶段就已定好，视频提示词不改头尾设定，专心写清中间怎么动：谁在什么起因下做了什么，最后停在哪儿。分镜怎么定起止，见[已有剧本怎样直接做分镜](https://zenstory.ai/zh/drama-skills/script-to-storyboard)；开场定格画面的写法见[首帧提示词](https://zenstory.ai/zh/glossary/dongjie-guanjianzhen)。
+Điểm đầu và điểm cuối đã được chốt ở giai đoạn storyboard, prompt video không sửa thiết lập đầu-cuối mà tập trung viết rõ phần chuyển động ở giữa: ai làm gì do nguyên nhân gì, và cuối cùng dừng ở đâu. Cách chốt đầu-cuối ở storyboard xem tại [Cách làm thẳng storyboard từ kịch bản có sẵn](https://zenstory.ai/zh/drama-skills/script-to-storyboard); cách viết khung hình tĩnh mở đầu xem tại [Prompt khung hình đầu](https://zenstory.ai/zh/glossary/dongjie-guanjianzhen).
 
-### 起点：用此刻的静态状态写
+### Điểm đầu: viết bằng trạng thái tĩnh ngay lúc này
 
-起点写成镜头开场那一瞬间的定格画面——如果写成“他正要推门”，其实已经把后面的动作提前塞进起点了。只写动作起步前必须交代清楚的事：身体重心和朝向、视线落点、哪只手拿着什么，以及离门、桌子或旁人有多远。
+Điểm đầu viết thành khung hình đứng yên ngay khoảnh khắc mở đầu cảnh quay — nếu viết "anh ta sắp đẩy cửa", thực chất bạn đã nhét hành động phía sau vào điểm đầu rồi. Chỉ viết những thứ bắt buộc phải làm rõ trước khi động tác bắt đầu: trọng tâm cơ thể và hướng quay, điểm rơi ánh mắt, tay nào đang cầm gì, và cách cửa, bàn hay người bên cạnh bao xa.
 
-如果已经挂了真实的本镜起始帧图片，且图里把人物外观和构图交代清楚了，提示词正文可以省掉重复的外貌描写，只保留和本镜动作直接相关的双手、手持物、接触点与视线。如果只挂了人物外貌参考图或场景空镜图，这些图不等于本镜的开场构图，人物站位和当下状态仍要写清楚。文生视频没有参考图，人物长相、服装、场景陈设、构图和光线都要写进正文。跨镜头稳住同一张脸的做法见[AI 短剧角色跨镜一致](https://zenstory.ai/zh/drama-skills/character-consistency)。
+Nếu đã gắn ảnh khung hình đầu thật của chính cảnh này, và trong ảnh đã thể hiện rõ ngoại hình nhân vật cùng bố cục, phần nội dung prompt có thể lược bỏ mô tả ngoại hình lặp lại, chỉ giữ lại hai tay, vật cầm, điểm tiếp xúc và ánh mắt liên quan trực tiếp đến hành động của cảnh này. Nếu chỉ gắn ảnh tham chiếu ngoại hình nhân vật hoặc ảnh bối cảnh trống, những ảnh này không bằng bố cục mở đầu của cảnh này nên vị trí đứng và trạng thái hiện tại của nhân vật vẫn phải viết rõ. Với text-to-video không có ảnh tham chiếu thì gương mặt, trang phục, bài trí bối cảnh, bố cục và ánh sáng đều phải viết vào nội dung. Cách giữ ổn định cùng một khuôn mặt xuyên cảnh xem tại [Nhất quán nhân vật xuyên cảnh trong phim ngắn AI](https://zenstory.ai/zh/drama-skills/character-consistency).
 
-### 连续动作与表演：用触发串起来
+### Hành động liên tục & diễn xuất: xâu chuỗi bằng tác nhân kích hoạt
 
-每一步写清谁、做什么、朝哪边、碰到什么、停在什么状态，再用因果先后串起来：先听见或看见什么，眼神转过去，手上的活停住，最后身体才动起来。“缓缓、自然、电影感”这类词告诉不了模型动作往哪走、走多远；人物情绪要落到呼吸、眼神、停顿或手部小动作上，比如把“紧张地等”写成“手指停在杯沿，呼吸变浅，目光两次扫向门口”。
+Mỗi bước viết rõ ai, làm gì, về phía nào, chạm vào đâu, dừng ở trạng thái nào, rồi xâu chuỗi lại theo trình tự nhân quả trước sau: nghe thấy hoặc nhìn thấy gì trước, ánh mắt chuyển qua, việc trên tay khựng lại, rồi cơ thể mới chuyển động. Những từ như "từ từ, tự nhiên, đậm chất điện ảnh" không cho mô hình biết động tác đi hướng nào, đi bao xa; cảm xúc nhân vật phải quy về hơi thở, ánh mắt, khoảng ngừng hoặc tiểu tiết bàn tay — ví dụ thay vì viết "chờ đợi căng thẳng", hãy viết "ngón tay khựng lại trên mép ly, nhịp thở nông đi, ánh mắt hai lần liếc về phía cửa".
 
-每镜尽量围绕一个核心变化来组织动作和反应；只要先后层次清楚，写连贯的几步动作也没问题，不硬卡动作个数。如果几个互不相干的变化挤在一起看不清，再回分镜拆成两镜。
+Mỗi cảnh cố gắng xoay quanh một biến đổi cốt lõi để tổ chức hành động và phản ứng; miễn là thứ tự trước sau rõ ràng thì viết vài bước hành động liền mạch cũng không sao, không ép cứng số lượng động tác. Nếu vài biến đổi không liên quan dồn chung vào một chỗ khiến khó nhìn rõ, hãy quay lại storyboard tách thành hai cảnh.
 
-### 摄影机与声音：机位要有动机，声音排成一条时间线
+### Máy quay và âm thanh: vị trí máy phải có động cơ, âm thanh xếp thành một dòng thời gian
 
-机位要么固定不动，要么只走一条有明确用意的轨迹：什么时刻起动、往哪边推拉摇移、最后停在什么景别。Seedance 同一次生成画面和声音时，把这一镜里的对白、画外音和音效按先后顺序排成一条清楚的声音时间线，有声节点之间回到写明的环境底声或安静状态。
+Máy quay hoặc cố định không nhúc nhích, hoặc chỉ đi một quỹ đạo có chủ đích rõ ràng: khởi động vào lúc nào, đẩy/kéo/lia/di chuyển về hướng nào, cuối cùng dừng ở cỡ cảnh gì. Khi Seedance tạo đồng thời cả hình và tiếng, hãy xếp đối thoại, thoại ngoài hình (OS) và hiệu ứng âm thanh trong cảnh này theo trình tự trước sau thành một dòng thời gian âm thanh rõ ràng; giữa các điểm có tiếng thì quay về âm nền môi trường hoặc trạng thái yên tĩnh đã ghi rõ.
 
-### 终点：写完逐项对照
+### Điểm cuối: viết xong đối chiếu từng mục
 
-写完提示词后，拿结尾跟分镜的「终点」逐项核对：人物姿态、站位、视线、双手、手持物。全部对得上才算定稿；漏了哪项补哪项，如果真要改结尾状态，先回分镜改好再同步过来，不在视频提示词里另起炉灶。
+Viết xong prompt, mang phần kết đi đối chiếu từng mục với "Điểm cuối" của storyboard: tư thế nhân vật, vị trí đứng, ánh mắt, hai tay, vật cầm trên tay. Khớp hết mới tính là bản chốt; thiếu mục nào bổ sung mục đó, nếu thực sự muốn sửa trạng thái kết thúc thì quay lại sửa storyboard trước rồi mới đồng bộ sang đây, không tự ý bày ra phương án khác trong prompt video.
 
-提示词写齐了，只代表文字方案接住了分镜；视频生成出来后，还要看成片逐段检查中段动作顺不顺、手拿东西准不准、台词有没有吞字，光看最后一帧截图不够。
+Prompt viết đủ mới chỉ là phương án chữ đã đỡ được storyboard; sau khi tạo ra video, vẫn phải xem thành phẩm kiểm tra từng đoạn xem hành động ở giữa có mượt không, tay cầm đồ có chuẩn không, thoại có bị nuốt chữ không — chỉ nhìn ảnh chụp khung hình cuối cùng là không đủ.
 
-## Seedance 2.5：时间轴与镜头序号怎样选
+## Seedance 2.5: Chọn giữa dòng thời gian và số thứ tự cảnh quay như thế nào
 
-截至 2026-09-30 核对的[火山引擎 2.5 指南](https://docs.volcengine.com/docs/ark/seedance-2-5-prompt-guide?lang=zh)，可以用镜头序号或时间轴组织多镜头情节；时间戳按秒描述，单段塞进太多内容容易漏拍或生硬切断，写太少又容易让模型自己乱加戏。
+Theo [Hướng dẫn Volcano Engine 2.5](https://docs.volcengine.com/docs/ark/seedance-2-5-prompt-guide?lang=zh) được đối chiếu tính đến 30-09-2026, có thể dùng số thứ tự cảnh quay hoặc dòng thời gian để tổ chức tình tiết nhiều cảnh; mốc thời gian mô tả theo giây, nhét quá nhiều nội dung vào một đoạn dễ bị mất nhịp hoặc cắt gắt, viết quá ít lại dễ khiến mô hình tự bịa thêm diễn xuất.
 
-Drama Skills 的 2.5 多镜合生配置采用连续整数秒区间，例如 `镜头 1 [0:00–0:05]：`。这是本套件的统一写法：总时长定好后，各段首尾相接不留空档，最后一段终点正好对齐总时长；并非所有 2.5 提示词都非这样写不可，短单镜直接按动作先后和触发词写就行。
+Cấu hình tạo gộp nhiều cảnh bản 2.5 của Drama Skills dùng các khoảng giây nguyên liên tiếp, ví dụ `镜头 1 [0:00–0:05]：`. Đây là cách viết thống nhất của bộ công cụ: sau khi chốt tổng thời lượng, các đoạn nối đuôi nhau khít không chừa khoảng trống, điểm cuối đoạn cuối cùng khớp đúng tổng thời lượng; không phải mọi prompt 2.5 đều bắt buộc viết thế này, cảnh đơn ngắn chỉ cần viết thẳng theo trình tự hành động và từ kích hoạt là được.
 
-- 逐段核对起止秒数，别写成“中间空两秒、末尾超两秒、加起来刚好相等”，把要演的动作、台词和反应安放在各自的秒段里。
-- 一段里塞太多动作容易漏拍或硬切，写太少模型又容易自由发挥；发现松紧不对就回头调整分段或镜长。
-- 时间轴只是排期计划，出片后仍要对照实际视频检查切点准不准、台词有没有赶词或吞尾音、收尾画面到没到位。
-- 每次提到参考素材都顺手写明它的用途，如 `人物 @图片1`、`参考 @视频1 的表演节奏`，图片和视频编号按当次实际上传顺序核对。
-- 收尾画面要求严时，可按分镜终点补做一张尾帧图，提交时把首尾两张图分别挂到 `first_frame` 和 `last_frame`；注意中间的过渡动作仍要看成片验收。
-- 局部改片时写清“保留 A、B，只把 C 改成……”；视频续接则接着输入视频的实际最后一刻往下写，提交前核对原视频和尾帧文件是否真挂上了。
+- Đối chiếu số giây bắt đầu/kết thúc của từng đoạn, đừng viết kiểu "giữa trống 2 giây, cuối lố 2 giây, cộng lại vừa khít", hãy xếp các hành động, lời thoại và phản ứng cần diễn vào đúng khoảng giây của chúng.
+- Một đoạn nhồi quá nhiều động tác dễ bị mất nhịp hoặc cắt gắt, viết ít quá mô hình lại dễ tự do phát huy; thấy độ giãn/dồn chưa ổn thì quay lại chỉnh phân đoạn hoặc độ dài cảnh.
+- Dòng thời gian chỉ là kế hoạch sắp lịch, sau khi ra phim vẫn phải đối chiếu video thực tế xem điểm cắt có chuẩn không, thoại có bị đọc gấp hay nuốt âm cuối không, khung hình kết thúc có tới nơi chưa.
+- Mỗi lần nhắc đến tư liệu tham chiếu đều ghi tiện công dụng của nó, như `Nhân vật @图片1`, `Tham khảo nhịp diễn xuất của @视频1`, số thứ tự ảnh và video đối chiếu theo đúng thứ tự tải lên thực tế của lần đó.
+- Khi yêu cầu khắt khe về khung hình kết thúc, có thể làm thêm một ảnh khung hình cuối theo đúng điểm cuối của storyboard, khi gửi lệnh thì gắn hai ảnh đầu-cuối vào `first_frame` và `last_frame`; lưu ý động tác chuyển tiếp ở giữa vẫn phải xem thành phẩm để nghiệm thu.
+- Khi sửa cục bộ đoạn phim, viết rõ "Giữ nguyên A, B, chỉ đổi C thành……"; khi quay nối tiếp video thì viết tiếp từ khoảnh khắc cuối cùng thực tế của video đầu vào, trước khi gửi nhớ kiểm tra lại xem file video gốc và ảnh khung cuối đã thực sự được gắn lên chưa.
 
-官方指南也提醒过，写上“不要字幕”并不能百分百杜绝画面冒字。提示词里照常保留无字幕要求，出片后仍要肉眼检查参考图和成片画面里有没有夹带多余文字。
+Hướng dẫn chính thức cũng đã nhắc rằng việc viết "không phụ đề" không thể ngăn 100% chữ tự nhảy ra trên hình. Trong prompt vẫn giữ yêu cầu không phụ đề như bình thường, sau khi xuất phim vẫn phải kiểm tra bằng mắt thường xem ảnh tham chiếu và khung hình thành phẩm có bị dính chữ thừa hay không.
 
-## Seedance 2.0 视频提示词怎么写：动作顺序加镜头序号
+## Cách viết prompt video Seedance 2.0: Thứ tự hành động + Số thứ tự cảnh quay
 
-截至 2026-09-30 核对的[火山引擎 2.0 指南](https://docs.volcengine.com/docs/ark/seedance-2-0-prompt-guide?lang=zh)，官方推荐按事件先后写“镜头 1、镜头 2”，并说明精确时间码支持不稳定——它并非完全不认时间戳，只是没法靠时间码锁死切镜点。
+Theo [Hướng dẫn Volcano Engine 2.0](https://docs.volcengine.com/docs/ark/seedance-2-0-prompt-guide?lang=zh) được đối chiếu tính đến 30-09-2026, tài liệu chính thức khuyến nghị viết "Cảnh 1, Cảnh 2" theo trình tự sự việc trước sau, và nêu rõ hỗ trợ mã thời gian chính xác chưa ổn định — không phải hoàn toàn không nhận timestamp, mà là không thể dùng timestamp để khóa cứng điểm cắt cảnh.
 
-Drama Skills 的 2.0 模型配置据此采用“动作先后顺序 + 镜头序号”，分镜里的秒数只作内部时长估算。单镜不用标序号；多镜合生时逐镜写清谁、在哪儿、做什么、镜头怎么拍。提示词正文语言按项目选定的模型配置走，人物开口说的台词语言按剧本走。
+Cấu hình mô hình 2.0 của Drama Skills theo đó sử dụng "Thứ tự hành động trước sau + Số thứ tự cảnh quay", số giây trong storyboard chỉ dùng để ước lượng thời lượng nội bộ. Cảnh đơn không cần đánh số thứ tự; khi tạo gộp nhiều cảnh thì viết rõ từng cảnh ai, ở đâu, làm gì, máy quay thế nào. Ngôn ngữ nội dung prompt theo cấu hình mô hình đã chọn của dự án, ngôn ngữ lời thoại nhân vật nói ra theo kịch bản.
 
-本套件把对白统一标成 `{角色用中文说：“逐字台词”}`，音效标成 `<声音>`，配乐标成 `（音乐）`；这是本套件的统一标法，不是官方唯一固定写法。不要字幕的要求直接写进正文末尾，出片后仍要检查画面里有没有多出乱码或字幕。
+Bộ công cụ thống nhất đánh dấu đối thoại thành `{Nhân vật nói bằng tiếng Trung: "Lời thoại từng chữ"}`, hiệu ứng âm thanh thành `<Âm thanh>`, nhạc nền thành `(Âm nhạc)`; đây là cách đánh dấu thống nhất của bộ công cụ, không phải cách viết cố định duy nhất của hãng. Yêu cầu không phụ đề viết thẳng vào cuối nội dung chính, sau khi ra phim vẫn phải kiểm tra xem trên hình có bị lọt chữ rác hay phụ đề không.
 
-每次提到参考素材都写明用途，例如 `人物 @图片1`。要接着上一段成片往下续拍时，写清续接动作，并按所用续接方式核对上一段生成的真实视频或截取的尾帧是否挂好。如果对切镜时间点要求极严，与其赌多镜合生的切点，不如拆成单镜分别生成后再剪辑。
+Mỗi lần nhắc tới tư liệu tham chiếu đều ghi rõ công dụng, ví dụ `Nhân vật @图片1`. Khi muốn quay nối tiếp đoạn thành phẩm trước, viết rõ động tác nối tiếp và kiểm tra xem video thật đã tạo ở đoạn trước hoặc ảnh cắt khung hình cuối đã gắn đúng theo phương thức nối tiếp đang dùng chưa. Nếu yêu cầu cực kỳ khắt khe về mốc thời gian cắt cảnh, thà tách thành từng cảnh đơn tạo riêng rồi dựng còn hơn đánh cược vào điểm cắt của tạo gộp nhiều cảnh.
 
-## Seedance提示词示例：同一组镜头的 2.5 版和 2.0 版
+## Ví dụ prompt Seedance: Bản 2.5 và bản 2.0 của cùng một nhóm cảnh
 
-设定：末班公交进站，司机正要熄火，最后一排传来手机震动。分镜两镜共 8 秒：镜头 1 司机回头，5 秒；镜头 2 空座上的手机，3 秒。文生视频，不要字幕。
+Thiết lập: Xe buýt chuyến cuối vào bến, tài xế sắp tắt máy thì hàng ghế cuối vang lên tiếng điện thoại rung. Storyboard 2 cảnh tổng cộng 8 giây: Cảnh 1 tài xế ngoái đầu lại, 5 giây; Cảnh 2 điện thoại trên ghế trống, 3 giây. Text-to-video, không phụ đề.
 
-2.5 版的时间段首尾相接，到 `0:08` 正好对齐总时长；文生视频要写出司机的长相和穿着，台词只在声音时间线里出现一次：
+Bản 2.5 có các đoạn thời gian nối đuôi nhau khít đến `0:08` khớp tổng thời lượng; text-to-video phải viết rõ ngoại hình và trang phục tài xế, lời thoại chỉ xuất hiện một lần trong dòng thời gian âm thanh:
 
-> 镜头 1 [0:00–0:05]：夜里的末班公交停在终点站，车厢灯全亮。四十岁上下的男司机穿深蓝色工作服，坐在驾驶座，右手捏着插在锁孔里的钥匙，左手搭在方向盘上，视线落在前挡风玻璃。车厢后部传来震动声，他的视线先移到车内后视镜；接着右手松开钥匙，上身向他自身右后方转，直到能看向最后一排；与此同时，车外站台的灯箱熄灭；最终他侧身定住，左手仍搭在方向盘上，看向最后一排，随即开口，口型与台词同步。固定中近景，从前门一侧平视，全程不动，让观众看清他松开钥匙的那只手。
-> 镜头 2 [0:05–0:08]：同一节车厢的最后一排，空座位上一部手机屏幕朝上亮着，随震动在座面中央轻微挪动，保持在座面上；随后震动停下，屏幕仍亮着。固定近景，略俯拍座面。
-> 声音时间线：全程底声是发动机怠速的低鸣；司机转头前，车厢后部响起<手机震动声>；司机定住后：{司机用中文说：“谁的手机？”}；镜头 2 开头<手机震动声>再响一次，停下后回到怠速低鸣。全程无字幕、无对白文字叠加。
+> 镜头 1 [0:00–0:05]：Xe buýt chuyến cuối ban đêm dừng tại bến cuối, đèn trong khoang bật sáng trưng. Nam tài xế tầm bốn mươi tuổi mặc đồng phục công nhân màu xanh đậm ngồi ở ghế lái, tay phải nắm chìa khóa cắm trong ổ khóa, tay trái đặt trên vô lăng, ánh mắt nhìn ra kính chắn gió trước. Phía sau khoang xe vang lên tiếng rung, ánh mắt ông chuyển lên gương chiếu hậu trong xe trước; tiếp theo tay phải buông chìa khóa, thân trên xoay về phía sau bên phải của chính ông cho đến khi nhìn tới được hàng ghế cuối; cùng lúc đó, hộp đèn ở trạm chờ ngoài xe tắt phụt; cuối cùng ông giữ nguyên tư thế xoay nửa người, tay trái vẫn đặt trên vô lăng, nhìn về hàng ghế cuối rồi mở lời, khẩu hình khớp với lời thoại. Trung cận cảnh cố định, góc ngang tầm mắt từ phía cửa trước, giữ nguyên suốt không di chuyển để khán giả nhìn rõ bàn tay ông buông chìa khóa.
+> 镜头 2 [0:05–0:08]：Ở hàng ghế cuối cùng của chính khoang xe đó, trên ghế trống có một chiếc điện thoại màn hình ngửa lên đang sáng, dịch chuyển nhẹ ngay giữa mặt ghế theo nhịp rung và vẫn nằm trên mặt ghế; sau đó tiếng rung dừng lại, màn hình vẫn sáng. Cận cảnh cố định, góc hơi chếch từ trên xuống mặt ghế.
+> 声音时间线 (Dòng thời gian âm thanh)：Âm nền xuyên suốt là tiếng rền trầm của động cơ chạy không tải; trước khi tài xế quay đầu, phía sau khoang xe vang lên `<tiếng điện thoại rung>`; sau khi tài xế dừng hẳn tư thế: `{Tài xế nói bằng tiếng Trung: "Điện thoại của ai đấy?"}`; đầu cảnh 2 `<tiếng điện thoại rung>` vang lên thêm một lần, sau khi dừng lại quay về tiếng động cơ chạy không tải. Toàn bộ không phụ đề, không chữ đối thoại chèn lên hình.
 
-Seedance 2.0 版只改两处：去掉方括号里的时间段，改成 `镜头1：`、`镜头2：`；在镜头 1 的起点句后面补一句“开头保持一拍”。改完的开头如下：
+Bản Seedance 2.0 chỉ sửa 2 chỗ: bỏ khoảng thời gian trong ngoặc vuông, đổi thành `镜头1：`、`镜头2：` (Cảnh 1:, Cảnh 2:); sau câu điểm đầu của Cảnh 1 bổ sung một câu "Giữ nguyên một nhịp ở đầu cảnh" (开头保持一拍). Phần mở đầu sau khi sửa như sau:
 
-> 镜头1：夜里的末班公交停在终点站，车厢灯全亮。……视线落在前挡风玻璃。开头保持一拍。车厢后部传来震动声……
+> 镜头1：Xe buýt chuyến cuối ban đêm dừng tại bến cuối, đèn trong khoang bật sáng trưng. …… ánh mắt nhìn ra kính chắn gió trước. Giữ nguyên một nhịp ở đầu cảnh. Phía sau khoang xe vang lên tiếng rung……
 
-其余内容照 2.5 版保留。本套件的 2.0 提示词正文不写时间戳，5 秒、3 秒只作内部时长估算。如果对切镜点要求很准，可以把两镜拆开单独生成后再剪接；但拆成单镜提交前要先核对平台接口的最短时长限制（比如合生里原本只占 3 秒的子镜头，拆出来单独提交可能低于平台单次生成的最短秒数，需要先调整镜长）。
+Phần còn lại giữ nguyên theo bản 2.5. Nội dung chính prompt 2.0 của bộ công cụ không viết timestamp, 5 giây và 3 giây chỉ dùng để ước lượng thời lượng nội bộ. Nếu yêu cầu rất chuẩn về điểm cắt cảnh, có thể tách 2 cảnh ra tạo riêng rồi ghép khi dựng; nhưng trước khi gửi tách cảnh đơn phải kiểm tra giới hạn thời lượng tối thiểu của API nền tảng (ví dụ cảnh con vốn chỉ chiếm 3 giây trong tạo gộp, nếu tách ra gửi riêng có thể thấp hơn số giây tối thiểu cho một lần tạo đơn của nền tảng nên cần chỉnh lại độ dài cảnh trước).
 
-## Seedance提示词常见错误与改法
+## Lỗi thường gặp ở prompt Seedance và cách sửa
 
-- **通篇空泛形容词**：把“缓缓、电影感”换成具体的移动方向、肢体接触落点和最终姿态。
-- **所有动作挤在同一刻**：从动作起因开始按先后串起来，“与此同时”只留给互不打架的同步变化。
-- **正文混进文件名、版本号、锁定编号**：这些内部标记容易被模型当成画面文字画出来，只留在提示词外面的条目说明栏里，别贴进可复制正文。
-- **台词塞不下就硬催语速或乱删字**：回分镜拉长镜长或拆成两镜；真要精简台词就回剧本改。
-- **文生视频只写一句“保持原有外观”**：文生视频没挂参考图，模型不知道“原有外观”长什么样，需把人物长相、服装、场景陈设和光线写进正文。
+- **Cả bài toàn tính từ sáo rỗng**: Đổi "từ từ, đậm chất điện ảnh" thành hướng di chuyển cụ thể, điểm chạm cơ thể và tư thế cuối cùng.
+- **Mọi động tác dồn vào cùng một khoảnh khắc**: Xâu chuỗi theo thứ tự từ nguyên nhân động tác, chỉ dành "cùng lúc đó" cho những biến đổi đồng thời không đá nhau.
+- **Lẫn tên file, số phiên bản, mã khóa vào nội dung chính**: Các ký hiệu nội bộ này rất dễ bị mô hình vẽ thành chữ lên hình; chỉ để ở cột ghi chú mục bên ngoài prompt, đừng dán vào phần nội dung sao chép.
+- **Thoại nhét không vừa liền ép đọc nhanh hoặc xóa bớt chữ bừa bãi**: Quay lại storyboard kéo dài thời lượng cảnh hoặc tách thành 2 cảnh; nếu thực sự cần rút gọn thoại thì quay lại kịch bản sửa.
+- **Text-to-video chỉ viết mỗi câu "giữ nguyên ngoại hình cũ"**: Text-to-video không gắn ảnh tham chiếu nên mô hình không biết "ngoại hình cũ" trông ra sao, phải viết rõ gương mặt, trang phục, bài trí bối cảnh và ánh sáng vào nội dung chính.
 
-## 用 Drama Skills 怎么做
+## Làm thế nào với Drama Skills
 
-装好本仓库的 skill 后（对应 [short-drama-video-prompts](../skills/short-drama-video-prompts/SKILL.md)）：在 Claude Code 或 Antigravity 里说：“用 /short-drama-video-prompts 把 EP001 的分镜一镜一条写成视频提示词”（Codex 里写作 `$short-drama-video-prompts`）；还没有分镜就先用 `short-drama-storyboard`。项目配置里还没定目标模型时，直接说“按 Seedance 2.5 写”，它会先通过 `short-drama` 记进项目配置再出稿；参考图还没备齐时，会先查项目里已有的实图，你也可以自己准备参考图，用 `PLAN-...` 挂图计划照常往下写提示词。只有明确不用参考图时才走文生视频；还缺关键参考图时会列出缺口清单等你拍板。
+Sau khi cài skill của repo này (tương ứng [short-drama-video-prompts](../skills/short-drama-video-prompts/SKILL.md)): trong Claude Code hoặc Antigravity hãy nói: "Dùng `/short-drama-video-prompts` viết storyboard của EP001 thành từng prompt video một" (trong Codex viết là `$short-drama-video-prompts`); nếu chưa có storyboard thì dùng `short-drama-storyboard` trước. Khi trong cấu hình dự án chưa chốt mô hình mục tiêu, cứ nói thẳng "Viết theo Seedance 2.5", nó sẽ tự ghi vào cấu hình dự án qua `short-drama` rồi mới xuất bản thảo; khi ảnh tham chiếu chưa đủ, nó sẽ tìm ảnh thật sẵn có trong dự án trước, bạn cũng có thể tự chuẩn bị ảnh tham chiếu và dùng kế hoạch gắn ảnh `PLAN-...` để viết tiếp prompt bình thường. Chỉ khi xác định rõ không dùng ảnh tham chiếu mới chạy text-to-video; nếu còn thiếu ảnh tham chiếu then chốt sẽ liệt kê danh sách thiếu để bạn chốt.
 
-## 常见问题
+## Câu hỏi thường gặp
 
-**Seedance提示词写多少字合适？**
+**Prompt Seedance viết bao nhiêu chữ là hợp lý?**
 
-没有适合所有镜头的固定字数。本套件把短单镜两百字左右当作少写废话的参考经验，既不是模型上限，也不是质量门槛；多镜合生、文生视频和长台词镜头自然会写得更长。删掉重复的机位套话和空泛形容词，把人物特征、连续动作、逐字台词、音效和收尾画面写扎实，别为了凑短字数删掉关键剧情动作。
+Không có số chữ cố định phù hợp cho mọi cảnh. Bộ công cụ coi mức khoảng hai trăm chữ cho một cảnh đơn ngắn là kinh nghiệm tham khảo để bớt viết rườm rà, chứ không phải giới hạn trên của mô hình hay ngưỡng chất lượng; các cảnh tạo gộp nhiều cảnh, text-to-video và cảnh thoại dài tự nhiên sẽ viết dài hơn. Hãy xóa các câu sáo rỗng lặp đi lặp lại về máy quay và tính từ chung chung, viết chắc tay đặc điểm nhân vật, hành động liên tục, lời thoại từng chữ, hiệu ứng âm thanh và khung hình kết thúc; đừng vì cố ép ngắn chữ mà xóa mất động tác cốt truyện quan trọng.
 
-**Seedance 2.0 能用时间戳吗？**
+**Seedance 2.0 có dùng được timestamp không?**
 
-官方 2.0 指南说明精确时间码支持不稳定，倒不是完全不认时间戳，只是切点容易飘。所以 Drama Skills 的 2.0 配置改用“动作先后顺序 + 镜头序号”，秒数只留作内部时长估算；精准切点靠生成后剪辑下刀把关。
+Hướng dẫn chính thức của bản 2.0 nêu rõ việc hỗ trợ mã thời gian chính xác chưa ổn định — không phải hoàn toàn không nhận timestamp, mà là điểm cắt dễ bị trôi. Vì vậy cấu hình 2.0 của Drama Skills đổi sang dùng "Thứ tự hành động trước sau + Số thứ tự cảnh quay", số giây chỉ giữ lại để ước lượng thời lượng nội bộ; điểm cắt chuẩn xác dựa vào khâu dựng phim sau khi tạo để cắt gọt.
 
-**Seedance 2.5 首尾帧怎么用？**
+**Khung hình đầu-cuối của Seedance 2.5 dùng thế nào?**
 
-首帧、尾帧两个槽位各挂一张图；收尾状态要求严时，照着分镜终点补做一张尾帧图。这两张帧图同样占图片序号，正文里的 `@图片N` 按实际挂图顺序连续往下数。首尾帧能不能同时再混挂其他人物或场景参考图，要看所用接口的当期文档并实测确认，中间的过渡动作仍要看成片验收。
+Gắn mỗi slot đầu, cuối một tấm ảnh; khi yêu cầu chặt chẽ về trạng thái kết thúc, làm thêm một ảnh khung hình cuối theo đúng điểm cuối của storyboard. Hai ảnh khung hình này cũng chiếm số thứ tự ảnh, `@图片N` trong nội dung chính đếm nối tiếp theo đúng thứ tự gắn ảnh thực tế. Còn việc khung hình đầu-cuối có thể gắn kèm thêm ảnh tham chiếu nhân vật hoặc bối cảnh khác cùng lúc hay không thì cần xem tài liệu hiện hành của API đang dùng và chạy thử xác nhận, động tác chuyển tiếp ở giữa vẫn phải xem thành phẩm để nghiệm thu.
 
-## 相关
+## Liên quan
 
-- 站点原文（含更多示例与相关指南）：<https://zenstory.ai/zh/drama-skills/seedance-prompts>
-- [起点、连续动作、参考帧与声音](../skills/short-drama-video-prompts/references/video-prompt-guide.md)
-- [Seedance 2.5 提示词写法](../skills/short-drama-video-prompts/references/seedance-2.5.md)
-- [Seedance 2.0 提示词写法](../skills/short-drama-video-prompts/references/seedance-2.0.md)
-- [视频提示词技能说明](../skills/short-drama-video-prompts/SKILL.md)
-- 仓库地址：<https://github.com/zenstory-ai/drama-skills>
+- Bài viết gốc trên website (kèm thêm ví dụ và hướng dẫn liên quan): <https://zenstory.ai/zh/drama-skills/seedance-prompts>
+- [Điểm đầu, hành động liên tục, khung tham chiếu và âm thanh](../skills/short-drama-video-prompts/references/video-prompt-guide.md)
+- [Cách viết prompt Seedance 2.5](../skills/short-drama-video-prompts/references/seedance-2.5.md)
+- [Cách viết prompt Seedance 2.0](../skills/short-drama-video-prompts/references/seedance-2.0.md)
+- [Hướng dẫn kỹ năng prompt video](../skills/short-drama-video-prompts/SKILL.md)
+- Địa chỉ repo: <https://github.com/zenstory-ai/drama-skills>

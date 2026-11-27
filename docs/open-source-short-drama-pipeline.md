@@ -1,82 +1,82 @@
-# An open-source AI short-drama pipeline: script, visual settings, storyboard, prompts, then production
+# Quy trình làm phim ngắn AI mã nguồn mở: kịch bản, thiết lập hình ảnh, storyboard, prompt rồi mới sản xuất
 
-Drama Skills (`zenstory-ai/drama-skills`) is an MIT-licensed set of 12 agent skills for Claude Code, Codex, and Antigravity that takes a short drama or motion comic (漫剧) from idea or novel to per-episode script, visual design sheet, storyboard with first-frame prompts, and copy-ready image and video prompts. The core episode stages write Markdown into `剧集/<EP>/`; media generation runs only after the creator explicitly confirms a previewed batch. Optional provider interfaces cover Seedance, OpenAI GPT Image, MiniMax H3 video, MiniMax speech and MiniMax Music.
+Drama Skills (`zenstory-ai/drama-skills`) là bộ 12 agent skill mã nguồn mở theo giấy phép MIT dành cho Claude Code, Codex và Antigravity, giúp đưa một bộ phim ngắn hoặc truyện tranh chuyển động (motion comic / 漫剧) từ ý tưởng hoặc tiểu thuyết thành kịch bản phân tập, bảng thiết lập hình ảnh, storyboard kèm prompt khung hình đầu, cùng các prompt ảnh và video sẵn sàng sao chép. Các giai đoạn cốt lõi của từng tập ghi file Markdown vào `剧集/<EP>/`; việc tạo media chỉ chạy sau khi người sáng tác xác nhận rõ ràng lô tác vụ đã xem trước. Các interface nhà cung cấp tùy chọn bao gồm Seedance, OpenAI GPT Image, video MiniMax H3, giọng nói MiniMax Speech và nhạc MiniMax Music.
 
-中文全流程：[漫剧创作全流程指引](comic-drama-workflow.md)
+Hướng dẫn quy trình đầy đủ: [Hướng dẫn toàn bộ quy trình sáng tác truyện tranh chuyển động](comic-drama-workflow.md)
 
-## What "generator" means here
+## "Trình tạo" ở đây có nghĩa là gì
 
-Each stage owns a creative decision and records it in the corresponding document:
+Mỗi giai đoạn phụ trách một quyết định sáng tác và ghi lại vào tài liệu tương ứng:
 
 ```text
-idea / novel / existing script
+ý tưởng / tiểu thuyết / kịch bản có sẵn
         │
-        ├─ novel analysis, benchmark breakdown, story development (all optional)
+        ├─ phân tích tiểu thuyết, phân tích phim đối chiếu, phát triển câu chuyện (đều tùy chọn)
         ▼
-      剧本.md            episode script
+      剧本.md            kịch bản phân tập
         ▼
-    视觉设定.md          visual design sheet: character looks, variants, continuity locks
+    视觉设定.md          bảng thiết lập hình ảnh: ngoại hình nhân vật, biến thể, khóa liên cảnh
       ├──────────────┐
       ▼              ▼
-图片提示词.md       分镜.md   storyboard with first-frame prompts per shot
+图片提示词.md       分镜.md   storyboard kèm prompt khung hình đầu từng cảnh
                       ▼
-                 视频提示词.md   per-shot video prompts (skip for static motion comics)
+                 视频提示词.md   prompt video từng cảnh (bỏ qua nếu làm motion comic tĩnh)
                       │
-              preview → explicit confirmation → production → edit → review
+              xem trước → xác nhận rõ ràng → sản xuất → dựng phim → kiểm duyệt
 ```
 
-The five core Markdown documents hold each episode's creative decisions. Editing and requested review add their own cut list or findings; they do not replace those source documents.
+Năm tài liệu Markdown cốt lõi lưu giữ các quyết định sáng tác của mỗi tập. Khâu dựng phim và kiểm duyệt (khi được yêu cầu) sẽ bổ sung danh sách dựng hoặc báo cáo phát hiện lỗi riêng; chúng không thay thế các tài liệu nguồn trên.
 
-## The 12 skills
+## 12 kỹ năng (skills)
 
-| Skill | Role |
+| Kỹ năng | Vai trò |
 |---|---|
-| `short-drama` | Initialise or continue a project, guide the next stage, visual lookdev, local dashboard |
-| `short-drama-novel-analyze` | Read-only analysis of a long novel: chapter index, adaptation value, per-chapter function, episode candidates |
-| `short-drama-develop` | Source-grounded adaptation plan, core conflict & pacing setup, episode outline, director's statement, genre and hook guides |
-| `short-drama-write` | Shootable per-episode script with clear cause-and-effect beats; also formats an existing script without rewriting it |
-| `short-drama-assets` | Characters and looks, locations and views, props and states, continuity locks (locked look phrases) |
-| `short-drama-image-prompts` | Lookdev style frames, character/location/prop reference-board prompts |
-| `short-drama-storyboard` | Shot list with dramatic purpose, spatial continuity, first-frame prompts |
-| `short-drama-video-prompts` | Per-shot action progression, performance, camera, sound, `GROUP-*` multi-shot groups, opening and end frames; timeline music plan |
-| `short-drama-produce` | Previews and runs confirmed single or batched image, video (including `GROUP-*` groups), TTS or music jobs through external provider interfaces with resume support |
-| `short-drama-edit` | In and out points (single shots or `GROUP-*` clips), shot order, dialogue completeness, subtitles, loudness, render |
-| `short-drama-breakdown` | Measures benchmark dramas and compares them with the project's own plan or footage on the same yardstick; also reverse-engineers reference videos into standard scripts, visual settings, and prompts |
-| `short-drama-review` | Structural and continuity review; writes findings, does not edit source files |
+| `short-drama` | Khởi tạo hoặc tiếp tục dự án, điều hướng giai đoạn tiếp theo, định tông hình ảnh (lookdev), bàn làm việc cục bộ |
+| `short-drama-novel-analyze` | Phân tích chỉ đọc một tiểu thuyết dài: chỉ mục chương, giá trị chuyển thể, vai trò từng chương, đề xuất phân tập |
+| `short-drama-develop` | Kế hoạch chuyển thể bám nguyên tác, thiết lập xung đột cốt lõi & nhịp độ, đề cương phân tập, lời đạo diễn, hướng dẫn thể loại & hook |
+| `short-drama-write` | Kịch bản phân tập quay được với các nhịp nhân quả rõ ràng; cũng có thể định dạng lại kịch bản có sẵn mà không viết lại nội dung |
+| `short-drama-assets` | Nhân vật và tạo hình, địa điểm và góc nhìn, đạo cụ và trạng thái, khóa liên cảnh (các cụm từ tạo hình được khóa cố định) |
+| `short-drama-image-prompts` | Khung hình phong cách định tông (lookdev), prompt bảng tham chiếu nhân vật/địa điểm/đạo cụ |
+| `short-drama-storyboard` | Danh sách cảnh quay kèm mục đích kịch tính, tính liên tục không gian, prompt khung hình đầu |
+| `short-drama-video-prompts` | Diễn biến hành động từng cảnh, diễn xuất, chuyển máy, âm thanh, nhóm gộp nhiều cảnh `GROUP-*`, khung mở đầu và kết thúc; kế hoạch nhạc nền theo dòng thời gian |
+| `short-drama-produce` | Xem trước và chạy các tác vụ ảnh, video (gồm cả nhóm `GROUP-*`), TTS hoặc nhạc đã xác nhận qua interface nhà cung cấp bên ngoài có hỗ trợ chạy tiếp từ điểm dừng |
+| `short-drama-edit` | Điểm vào và điểm ra (cảnh đơn hoặc clip `GROUP-*`), thứ tự cảnh, tính đầy đủ lời thoại, phụ đề, độ lớn âm thanh, render |
+| `short-drama-breakdown` | Đo lường phim chuẩn đối chiếu và so sánh với kế hoạch hoặc tư liệu của dự án trên cùng thước đo; đồng thời dịch ngược video tham chiếu thành kịch bản, thiết lập hình ảnh và prompt chuẩn |
+| `short-drama-review` | Kiểm duyệt cấu trúc và tính liên tục; ghi nhận các phát hiện, không tự ý sửa file nguồn |
 
-## What makes it hold together across shots
+## Điều gì giúp mọi thứ ăn khớp xuyên suốt các cảnh
 
-Three mechanisms, all in plain Markdown files:
+Ba cơ chế, tất cả đều nằm trong file Markdown thuần túy:
 
-- **Continuity locks** (`连戏锁`). The visual design sheet locks only appearance details that do not change with the plot (a fixed earring, a coat colour and cut) and leaves changing state to per-shot notes. Each **locked phrase** (`锁定词`) is written as a short noun phrase that can be pasted into prompts unchanged.
-- **Prompts, plans and references**. `IMG-*` identifies a prompt entry. `PLAN-*` tells the creator what to attach in an external generation tool. `REF-*` binds a real image file in the project. Both plans and references work when writing video prompts; running jobs through this pack's production tool requires readable `REF-*` files on disk.
-- **First-frame prompts plus on-screen settings**. Each shot writes its exact opening-frame image (`首帧提示词`), then lists every character, location and prop in that frame whose appearance, look state or spatial layout must stay consistent (`出场设定`). Anything named in the first-frame prompt must appear in `出场设定`.
+- **Khóa liên cảnh** (`连戏锁`). Bảng thiết lập hình ảnh chỉ khóa các chi tiết ngoại hình không đổi theo cốt truyện (một chiếc khuyên tai cố định, màu sắc và kiểu dáng chiếc áo khoác) và để phần trạng thái thay đổi cho ghi chú từng cảnh. Mỗi **từ khóa cố định** (`锁定词`) được viết thành cụm danh từ ngắn để dán nguyên văn vào prompt.
+- **Prompt, kế hoạch và tham chiếu**. `IMG-*` định danh một mục prompt. `PLAN-*` cho người sáng tác biết cần gắn ảnh gì trong công cụ tạo media bên ngoài. `REF-*` liên kết một file ảnh thật trong dự án. Cả kế hoạch lẫn tham chiếu đều dùng được khi viết prompt video; còn để chạy tác vụ qua công cụ sản xuất của bộ skill này thì cần có file `REF-*` đọc được trên ổ đĩa.
+- **Prompt khung hình đầu cộng thiết lập xuất hiện**. Mỗi cảnh viết chính xác hình ảnh khung mở đầu (`首帧提示词`), sau đó liệt kê mọi nhân vật, địa điểm và đạo cụ trong khung hình đó cần giữ nhất quán về ngoại hình, trạng thái tạo hình hoặc bố cục không gian (`出场设定`). Bất kỳ mục nào được gọi tên trong prompt khung hình đầu đều phải xuất hiện trong `出场设定`.
 
-Details in [跨镜一致性](character-consistency-across-shots.md) (Chinese).
+Chi tiết xem tại [Làm thế nào để đảm bảo nhân vật nhất quán xuyên tập, xuyên cảnh](character-consistency-across-shots.md).
 
-## Production and review boundaries
+## Ranh giới sản xuất và kiểm duyệt
 
-- Media production calls external provider interfaces only after you explicitly confirm the previewed batch. A preview, a "continue", or a budget note does not grant that confirmation.
-- Review records findings and revision requests; the creator makes the final creative decisions.
-- Language: skill files and canonical document filenames are Chinese; creator-facing notes and reviews follow `short-drama.json#/language` (or the user's current language). Image and first-frame prompts follow the project's `format.prompt_language`; video prompts use the target model profile's `video_prompt_language` when set, falling back to `format.prompt_language`. Spoken dialogue stays in the script's language.
+- Khâu sản xuất media chỉ gọi interface nhà cung cấp bên ngoài sau khi bạn xác nhận rõ ràng lô tác vụ đã xem trước. Một bản xem trước, một câu "tiếp tục", hay một ghi chú ngân sách không được tính là xác nhận.
+- Kiểm duyệt ghi lại các phát hiện và yêu cầu chỉnh sửa; người sáng tác là người đưa ra quyết định sáng tác cuối cùng.
+- Ngôn ngữ: file skill và tên tài liệu chuẩn dùng tiếng Trung; ghi chú và báo cáo kiểm duyệt hướng tới người sáng tác tuân theo `short-drama.json#/language` (hoặc ngôn ngữ hiện tại của người dùng). Prompt ảnh và khung hình đầu tuân theo `format.prompt_language` của dự án; prompt video dùng `video_prompt_language` của cấu hình mô hình mục tiêu khi có thiết lập, nếu không sẽ lùi về `format.prompt_language`. Lời thoại nhân vật giữ nguyên ngôn ngữ của kịch bản.
 
-## Install and first request
+## Cài đặt và yêu cầu đầu tiên
 
 ```bash
 npx skills add zenstory-ai/drama-skills -y -g
 ```
 
-Then, in an agent, in an empty project folder (add your host's skill prefix when invoking—`/` in Claude Code / Antigravity, `$` in Codex, or plain skill names in other Agent Skill runtimes):
+Sau đó, trong Agent tại một thư mục dự án trống (thêm tiền tố skill của môi trường bạn dùng — `/` trong Claude Code / Antigravity, `$` trong Codex, hoặc tên skill trực tiếp trong các runtime Agent Skill khác):
 
 ```text
-用 short-drama 初始化一个都市打脸题材的短剧项目，竖屏 9:16
-用 short-drama-write 写第 1 集：外卖员在高档餐厅被经理羞辱，亮出集团董事身份
+Dùng short-drama khởi tạo một dự án phim ngắn thể loại đô thị vả mặt, khung hình dọc 9:16
+Dùng short-drama-write viết tập 1: anh giao hàng bị quản lý sỉ nhục ở nhà hàng sang trọng, liền lộ thân phận chủ tịch hội đồng quản trị tập đoàn
 ```
 
-A complete public example of one episode, from script to prompts, is in [`examples/creator-first/EP001/`](../examples/creator-first/EP001/).
+Một ví dụ công khai hoàn chỉnh của một tập phim, từ kịch bản đến prompt, nằm tại [`examples/creator-first/EP001/`](../examples/creator-first/EP001/).
 
-## Related
+## Liên quan
 
-- Repository: [zenstory-ai/drama-skills](https://github.com/zenstory-ai/drama-skills) (formerly `worldwonderer/drama-skills`; old links redirect)
-- Site guides: [Novel to short drama](https://zenstory.ai/drama-skills/novel-to-short-drama), [Character consistency](https://zenstory.ai/drama-skills/character-consistency)
-- Sibling projects: web-fiction writing (`oh-story-claudecode`), novel to game (`novel-to-game`), video recap (`video-recap-skills`), DeepSeek Harness plugin (`oh-story-dsh`), web workbench (`zenstory`)
+- Kho lưu trữ: [zenstory-ai/drama-skills](https://github.com/zenstory-ai/drama-skills) (trước đây là `worldwonderer/drama-skills`; các link cũ tự chuyển hướng)
+- Hướng dẫn trên website: [Novel to short drama](https://zenstory.ai/drama-skills/novel-to-short-drama), [Character consistency](https://zenstory.ai/drama-skills/character-consistency)
+- Các dự án cùng hệ sinh thái: viết tiểu thuyết mạng (`oh-story-claudecode`), chuyển thể tiểu thuyết thành game (`novel-to-game`), tóm tắt/thuyết minh video (`video-recap-skills`), plugin DeepSeek Harness (`oh-story-dsh`), bàn làm việc web (`zenstory`)
